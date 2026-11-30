@@ -92,6 +92,9 @@
   // A page with two or more models opens as a gallery of product images. Each tile links to the
   // same page with ?model=<id>, which shows only that model's full card (a page of its own: own URL,
   // back link, previous / next). The cards are not copied anywhere: the view just hides the others.
+  // The server puts a guess of the view on <body> before first paint (cls-fixes.mjs, "pg-view-early"); it is dropped here
+  // and the real view set in the same task, so nothing is painted in between. pg-view-ready ends the early state.
+  document.body.classList.remove('pg-view-gallery', 'pg-view-model');
   var view = (function () {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.pg-prod--desk[id]'));
     if (cards.length < 2) return null;
@@ -316,6 +319,7 @@
     current.parentNode.insertBefore(pager, current.nextSibling);
     return { mode: 'model', urlOf: urlOf, current: current };
   })();
+  document.body.classList.add('pg-view-ready');
 
   // ---- reveal ----
   if (reduce || !('IntersectionObserver' in window)) {

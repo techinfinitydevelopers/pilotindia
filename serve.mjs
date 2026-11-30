@@ -20,6 +20,8 @@ initSlugs(ROOT, REPO);
 // catalogue downloads need the short form first (leads.mjs)
 import { initLeads, handleLeadPost, handleEnquiryPost, isCatalogue, hasAccess, gatePage, catalogueList } from './leads.mjs';
 import { qrPage } from './catalogue-page.mjs';
+// layout-stability (CLS) fixes: blog post header written into the HTML, series pages pick their view before first paint
+import { withPostHeader, withSeriesEarlyView, withHeadStyles } from './cls-fixes.mjs';
 await initLeads(REPO, ROOT);
 import { initVisits, trackVisit } from './visits.mjs';
 await initVisits(REPO).catch(e => console.warn('visits: init failed: ' + e.message));
@@ -98,7 +100,7 @@ function serveFile(req, res, fp, extra = {}) {
   const ext = path.extname(fp).toLowerCase();
   const st = fs.statSync(fp);
   // "-l1": pages carry the injected form script, so their validator changes with it
-  const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + (ext === '.html' ? '-l5-u' + slugVersion() : '') + '"';
+  const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + (ext === '.html' ? '-l6-u' + slugVersion() : '') + '"';
   const headers = {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'ETag': etag,
@@ -114,7 +116,7 @@ function serveFile(req, res, fp, extra = {}) {
   const origin = process.env.SITE_URL ? process.env.SITE_URL.replace(/\/+$/, '') : (req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http') + '://' + req.headers.host;
   if (ext === '.html') {
     const rel = path.relative(ROOT, fp).split(path.sep).join('/');
-    body = Buffer.from(withAbsoluteUrls(rewriteHtml(withLeadGate(body).toString('utf8'), rel), origin, cleanUrlOf(rel), rel), 'utf8');
+    body = Buffer.from(withAbsoluteUrls(rewriteHtml(withSeriesEarlyView(withPostHeader(withHeadStyles(withLeadGate(body).toString('utf8'))), req.url), rel), origin, cleanUrlOf(rel), rel), 'utf8');
   }
   if (COMPRESSIBLE.has(ext) && body.length > 1024) {
     const accept = String(req.headers['accept-encoding'] || '');

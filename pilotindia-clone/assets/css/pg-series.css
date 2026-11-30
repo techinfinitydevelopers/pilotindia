@@ -1632,3 +1632,9 @@ body.pg-series { overflow-x: clip !important; }
    phone card past the screen edge (card audit, 2026-11-18) ---- */
 .pg-series .pg-prod .et_pb_text_inner table { max-width: 100% !important; }
 .pg-series .pg-prod .et_pb_text_inner table[style*="height"] { height: auto !important; }
+
+/* layout stability (2026-11-30): while the view is only the server's early guess (body.pg-view-early, cls-fixes.mjs) the main
+   content keeps at least a screen of height, so the footer is not drawn up the page and then pushed down when the gallery or the
+   model card is built. pg-series.js adds pg-view-ready when it has set the real view. */
+body.pg-view-early:not(.pg-view-ready) #main-content,
+body.pg-view-early:not(.pg-view-ready) .elementor-element.e-parent:has(.pg-prod) { min-height: 100vh; }   /* legacy-series: the series sits in an Elementor container */

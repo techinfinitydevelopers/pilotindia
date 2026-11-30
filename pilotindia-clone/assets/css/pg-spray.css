@@ -179,3 +179,8 @@ body:has(.pg-spray-track.is-pin) { overflow-x: clip !important; overflow-y: visi
   .bento--lines .bento__h2 { font-size: clamp(28px, min(4.8vw, 5.2vh), 44px); }
   .bento--lines .bento__head { margin-bottom: clamp(20px, 4.5vh, 48px); }
 }
+
+/* the mascot's stage reaches past the section (room above the title, and below) and, being a big canvas on its own layer, painted
+   stray black and white blocks over the top of the next section (the "black line" under the lines section). The section clips it:
+   nothing of the stage can show outside the section any more. */
+.pg-spray-on.bento--lines { overflow: hidden; }

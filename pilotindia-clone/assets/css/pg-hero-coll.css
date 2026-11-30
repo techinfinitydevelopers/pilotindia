@@ -212,3 +212,29 @@
    ended, the card dropped back under the pointer and lifted again, flickering. While hovered, an invisible strip below the card
    covers the gap the lift opens, so the pointer stays on the card. */
 .pi-coll .pi-coll__card:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+
+/* ---- every collection tray: equal cards, small side margins (2026-11-27; was mixed sizes 2026-11-24) ----
+   Spray guns: six series as two rows of three; the other product pages: three series in one row. Every card is the same size
+   (three equal columns, equal row height), the tray runs nearly edge to edge, and the card picture takes all the room above
+   the text. Phones keep the swipe row. */
+@media (min-width: 768px) {
+  .pi-coll[style*="--n:"] { width: 100%; }
+  .pi-sg-hero .pi-coll[style*="--n:"] { padding-left: clamp(14px, 1.6vw, 28px) !important; padding-right: clamp(14px, 1.6vw, 28px) !important; }   /* pg-gutters.css sets the site gutter with !important; the tray runs wider on purpose */
+  .pi-coll[style*="--n:"]::after { display: none; }
+  .pi-coll[style*="--n:"] .pi-coll__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(262px, 32vh, 330px); gap: 12px; max-width: none; margin-inline: 0; padding: 0; }
+  .pi-coll[style*="--n:"] .pi-coll__list li { grid-column: auto; }
+  .pi-coll[style*="--n:"] .pi-coll__card { padding: 10px 10px 14px; gap: 12px; border-radius: 18px; }
+  .pi-coll[style*="--n:"] .pi-coll__img { flex: 1 1 0; height: auto; min-height: 110px; border-radius: 12px; }
+  .pi-coll[style*="--n:"] .pi-coll__img img { padding: 6px; }
+  .pi-coll[style*="--n:"] .pi-coll__txt { padding: 0 44px 0 8px; }
+  .pi-coll[style*="--n:"] .pi-coll__name { font-size: 19px; }
+  .pi-coll[style*="--n:"] .pi-coll__note { font-size: 13px; }
+  .pi-coll[style*="--n:"] .pi-coll__go { right: 14px; bottom: 14px; width: 30px; height: 30px; }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .pi-coll[style*="--n:"] .pi-coll__list { grid-auto-rows: 250px; }
+  .pi-coll[style*="--n:"] .pi-coll__name { font-size: 16px; }
+}
+  .pi-coll[style*="--n:"] .pi-coll__name { font-size: 15px; }
+  .pi-coll[style*="--n:"] .pi-coll__list li:nth-child(1) .pi-coll__name, .pi-coll[style*="--n:"] .pi-coll__list li:nth-child(6) .pi-coll__name { font-size: 17px; }
+}

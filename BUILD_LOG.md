@@ -2571,6 +2571,63 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - Layering: logo (z1) < wall specks + spray (z2) < gun (z3).
 - Checked frame by frame at 1440 and 390 with a manual rAF stepper: wings, P (stem up, top, bowl, back), I, L (stem, foot), O (loop), T (bar, stem), drips, specks, 100% then the card wipes; no page errors.
 
+## 2026-11-24 — Local only (not pushed): globe, trays, strip, intro text, Office note-counting scene
+- About: pi-globe.js turns 360° on its own (eastward, ~42 s a turn) and with mouse/touch drag (momentum, resumes after 1.4 s idle; arrow keys).
+- All product pages: hero collection tray 3+3 in mixed sizes, full width (pg-hero-coll.css block on `[style*="--n:"]`); black strip under the lines section removed (`.pg-spray-on.bento--lines{overflow:hidden}`); the `pg-chain__lead` intro paragraph removed.
+- Office: "Why professionals trust Pilot" trust box replaced by a pinned scroll scene (tools/count-section.mjs, assets/css/pg-count.css, assets/js/pg-count.js). Front-view note counter modelled on real desktop counters (steel hopper guides, light housing, dark panel with PCS/BATCH displays + keypad + START, stacker bay with two wheels, front lip). Four drawn notes: Indian ₹500 (stone grey), US $100 (green, blue ribbon), South African R100 (blue, hologram), UAE AED 100 (red polymer, clear window); each note's heading band carries one of the four points. Scroll: note drops into the hopper, display counts 25 per note, note comes out of the bay and settles on the pile; CTA after the 4th.
+- Smoothness: progress eased (150 ms) and capped per frame (0.012 per 16.7 ms) so a note never skips part of its path; steady-scroll test max step 379 px -> 88 px, frames 16.7 ms.
+
+## 2026-11-24 — Office trust scene: note counter replaced by the Pilot 28 CC shredder (local only)
+- User: the drawn counter/notes did not look real; use the shredder photo as the mascot, feed a blank sheet on scroll, chits carry the 4 taglines.
+- pg-count.js v7 / pg-count.css v4 (names kept; markup from tools/count-section.mjs unchanged): real cut-out assets/img/pilot-28-cc.png (already on site, transparent), feed slot measured at (486,238) in its 1000px frame, screen at 530-577/255-278.
+- Scroll feeds a blank A4 sheet into the slot (clip at slot line); while it moves the shredder shakes, the screen glows and small blank chits spray out (time-based, only while the sheet moves); at each quarter one torn-edge paper chit flies out (spin + arc + settle) with the next point; list on the right (desktop) / below (phone); then the CTA.
+- Downloaded banknote images (RBI/US/SARB/CBUAE) from the counter attempt were deleted, unused.
+
+## 2026-11-24 — Office trust scene: Pilot 22 CC shredder mascot (local only)
+- User picked the 22 CC (pilot-22-cc.png) as the mascot and asked for real motion and a crisp image.
+- assets/img/pg-mascot-22cc.png: crop of pilot-22-cc.png to the machine (294-707 x 206-794), upscaled 2x (Lanczos), unsharp mask + 6% contrast; no bigger original exists (live site media API empty). Original file untouched.
+- pg-count.js v8 / pg-count.css v5: face on the black front panel (spray-gun mascot style: eyes track the sheet / strips / button, blink, cheeks; mouth chews while shredding); A4 sheet drawn in the slot's own perspective (skewY 15.7deg along the slot, clipped at the slot line); bin fills behind the front window (SVG clip, falling cut paper while the sheet moves); panel LED on while working; each point comes out end-first from under the cutting head on the side as a cut strip, hangs and sways, tears off and flutters down (swing + rotation) into the list; CTA last.
+- Checked at 1440x900 @2x and 390x844 @3x: all 4 strips + CTA, no overflow, no errors.
+
+## 2026-11-24 — Office scene back to the 28 CC shredder; 22 CC version backed up (local only)
+- Backup: backups/office-shredder-22cc-2026-11-24/ (pg-count.js, pg-count.css, pg-mascot-22cc.png, README.txt with restore steps). pg-mascot-22cc.png moved out of assets (unused now).
+- pg-count.js v9 / pg-count.css v6 = the 28 CC version again (pilot-28-cc.png, sheet into slot, small chits spray, 4 chits fly to the list, CTA). Verified render, no new errors.
+
+## 2026-11-24 — Office shredder scene: bigger machine, moved left, bigger button (local only)
+- pg-count.js v11 / pg-count.css v7: desktop canvas 1100x985, machine k 1.0 -> 1.2 and mcx 300 -> 255 (further left), chits 500x74 with 27px text, title 52px (to offset the smaller scene scale), CTA 23px/80px high (19px/66px on phones). Checked 1440x900, 1920x1000, 390x844: no overflow, no errors.
+
+## 2026-11-24 — Office shredder: chits come out of the front flap, tidy placement (local only)
+- pg-count.js v13: the four point cards now start at the recessed output flap on the front (photo px x606-655 / y322-362, centre 631,342), appear as a thin slip, and glide in a gentle arc (phones: nearly straight) to their place; spin/tilt/offsets reduced so the final cards are lined up (same x, tilt <=0.6deg). List group (4 cards + button) centred vertically on the machine (cy0 439). Small blank chits still spray from the top slot.
+- Checked 1440x900 and 390x844 mid-flight and final: no overflow, no errors.
+
+## 2026-11-24 — New product-page design for /evolution-series/hvlp-06 (local only)
+- User gave a reference (Roots EV 4 Seater product page) and asked for it on evolution-series/hvlp-06 only, content unchanged.
+- There is no separate file per model: /<series>/<model> is the series page in "model view" (pg-series.js hides the other cards). New opt-in layer: assets/js/pg-product.js + assets/css/pg-product.css (linked in pages/evolution-series.html, v4). It runs only when body.pg-view-model and the shown card id is in ENABLED (`['model-hvlp-06']`; `ALL = true` rolls it out to every model, e.g. the other series pages need the same two tags). The card is hidden, not removed.
+- Layout: breadcrumb (Home / Evolution Series / HVLP 06); hero = code chip, big italic name, tagline "(High Volume Low Pressure)", 4 key figures (cup capacity, weight, pressure, pattern width, taken from the card's own table), application chips with the card's own icons, Download Catalogue (same PDF href, so the catalogue lead gate still catches it) + Enquire Now (same href), picture card with previous/next model arrows + counter; Features (icon cards) and Areas of application; sticky dark-header Technical Data card (all 9 rows, own labels/values, line icons) with both buttons; Related Models (next 3 models of the series: image, code, name, sub); Get in Touch enquiry form -> POST /api/enquiry (topic Spray Guns, same validation as Contact page; not test-submitted to avoid a fake lead).
+- All text comes from the card; only UI labels (Features, Related Models, Get in Touch, form labels) are new. No description paragraph invented (the card has none).
+- Checked 1440x900 and 390x844: no overflow, no errors; hvlp-08 and the gallery are unchanged; spec card stays sticky.
+
+## 2026-11-25 — Office trust section as a scroll story: mascot writes, paper crumples, shredder, tray (local only)
+- User: blank paper on the left, spray-gun mascot writes the four taglines on it, paper is crumpled, flown to the shredder and dropped in, then the pieces show in the tray and the CTA comes below, centred.
+- Backup of the previous version (chits flying to a list at the right): backups/office-shredder-28cc-chits-2026-11-25/ (js, css, README with restore steps). Earlier 22 CC backup unchanged.
+- pg-count.js v15 / pg-count.css v9 (rewritten; markup from tools/count-section.mjs unchanged). One smoothed scroll value drives: (1) TYPE 59 S gun (assets/img/type-59-s.png + the spray-gun pages' face, eyes follow the action, mouth O while spraying) moves along each ruled line writing it (clip wipe + jet cone + mist while scrolling); (2) the sheet crumples (clip-path morphs rectangle -> blob with jagged edges, conic-gradient facets, wrinkle lines) into a ball; (3) the ball flies on an arc to the 28 CC feed slot (photo px 486,238) and is dropped in (clipped at the slot line); (4) shredder shakes + screen glows while the page is scrolled in that window, scraps fall from the front flap (631,342) into the tray and a pile fills it; (5) four cross-cut chits with the taglines leave the flap and land in the tray (2x2 on desktop, one column on phones; the tray's front lip is above them); (6) CTA below the tray, centred on the machine.
+- Canvas 1160x1030 (desktop) / 430x1065 (phones); machine k 0.85 (it was 1.2: everything has to fit in one screen, so it is smaller now). Tray sits under the machine (no overlap).
+- Checked 1440x900 and 390x844 at 0/20/30/41/52/60/70/100%: no overflow, no errors.
+
+## 2026-11-25 — Undo: Office section back to the 28 CC chits-to-list version (local only)
+- User asked to undo the mascot/crumple/tray story. Story version saved in backups/office-story-mascot-paper-2026-11-25/ (README with restore steps). Live files = backups/office-shredder-28cc-chits-2026-11-25 (pg-count.js v16 / css v10 in office/index.html): big 28 CC left, four chits from the front flap to a list on the right, big CTA.
+
+## 2026-11-27 — Collection trays: equal cards, small side margins (local only)
+- pg-hero-coll.css v27 (all five product landing pages: spray-guns, airless, welding, office, power-tools): the "every collection tray" block now uses three equal columns and equal row height (was mixed 5-4-3 / 3-4-5 spans), one name size (19px), and the tray padding is clamp(14px, 1.6vw, 28px) instead of the 64px site gutter. pg-gutters.css sets that gutter with !important (`.pi-sg-hero .pi-coll`), so the override uses `.pi-sg-hero .pi-coll[style*="--n:"]` with !important.
+- Measured at 1913 / 1280 / 900 px: every card on every page is the same size (611x307, 405x262, 282x250) with 28 / 20 / 14 px side margins; phones keep the swipe row. No overflow.
+
+## 2026-11-27 — Office trust section: real note counter with real Indian notes (local only)
+- User: discard the shredder animation; use the CV-70 counter photo; feed real Indian notes into it on scroll; each note shows one tagline.
+- Shredder version (live until now) is in backups/office-shredder-28cc-chits-2026-11-25/ (identical to what was live).
+- New assets: pilotindia-clone/assets/img/pg-inr-500.jpg, -100, -50, -20 (Wikimedia Commons, Reserve Bank of India images, licence GODL-India; ₹500 and ₹50 are RBI specimens with the "SPECIMEN" stamp). Machine: the site's own cv-70-uv-mg-ir-mixed-value-counter.png (transparent, untouched).
+- pg-count.js v18 / pg-count.css v11: four notes wait in the hopper behind the black guide (photo px slot 620,382, guide slope 13 deg, notes skewed to match); each is pulled down into the machine, the side display's red digit (photo 705,470, drawn over with a 7-segment-style glowing number) counts 1..4, and the note comes out of the front stacker (400,470), un-skews, grows and settles on a pile below with its paper band (number + tagline); CTA below, centred. One smoothed scroll value drives it; the machine shakes slightly while a note is moving.
+- Checked 1440x900 and 390x844: count 0->4, CTA at the end, no overflow, no errors.
+
 ## 2026-11-30 — CLS (layout shift) fixed site-wide (pushed)
 - tools/cls-audit.mjs: loads every sitemap page in headless Chrome (desktop 1440x900, --mobile 390x844) and reports CLS (Chrome's session-window rule) with the elements that moved. Run the local server with RATE_SITE=1000000 when auditing: the 900 req/min limit otherwise throttles CSS/JS and fakes shifts.
 - Before: desktop 2 pages > 0.1 and 79 between 0.05 and 0.1 (every blog post, series pages up to 0.12).

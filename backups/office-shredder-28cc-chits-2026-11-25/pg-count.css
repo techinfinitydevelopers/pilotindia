@@ -1,0 +1,81 @@
+/* "Why professionals trust Pilot" as a shredder scene (Office products page, 2026-11-24). Driven by assets/js/pg-count.js:
+   Pilot 28 CC photo, a blank sheet fed into its slot on scroll, four paper chits carrying the four points, then the button.
+   Without script (or with reduced motion) the same words show as a plain title, four chips and the button. */
+.pg-count {
+  --c-ink: #111114;
+  --c-acc: var(--pi-accent, #f58634);
+  position: relative;
+  background: #f7f5f1;
+  color: var(--c-ink);
+  font-family: var(--pi-font-body, "Open Sans", system-ui, sans-serif);
+}
+.pg-count *, .pg-count *::before, .pg-count *::after { box-sizing: border-box; }
+
+/* ---- the words (also the no-script / reduced-motion version) ---- */
+.pg-count__pin { position: relative; padding: clamp(56px, 8vw, 96px) 16px clamp(48px, 6vw, 80px); text-align: center; }
+.pg-count__canvas { position: relative; max-width: 960px; margin: 0 auto; }
+.pg-count__title {
+  margin: 0 0 clamp(22px, 3vw, 34px); padding: 0;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.02em; color: var(--c-ink);
+}
+.pg-count__title span { color: var(--c-acc); }
+.pg-count__points { list-style: none; margin: 0 0 clamp(24px, 3vw, 34px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.pg-count__points li { margin: 0; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid rgba(17, 17, 20, 0.1); font-size: 16px; font-weight: 600; }
+.pg-count__points li::before { content: counter(c) ; counter-increment: c; margin-right: 10px; color: var(--c-acc); font-weight: 800; }
+.pg-count__points { counter-reset: c; }
+.pg-count__cta {
+  display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 26px; min-height: 58px; border-radius: 999px;
+  background: #111114; color: #fff !important; font-size: 16px; font-weight: 700; text-decoration: none !important;
+  box-shadow: 0 16px 30px -18px rgba(17, 17, 20, 0.8); transition: transform 0.25s ease;
+}
+.pg-count__cta:hover { transform: translateY(-2px); }
+.pg-count__cta i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c-acc); color: #111114; font-style: normal; }
+.pg-count__cta svg { width: 18px; height: 18px; }
+
+/* ---- the scene ---- */
+.pg-count.is-on .pg-count__pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.pg-count.is-on .pg-count__canvas { position: absolute; left: 0; top: 0; max-width: none; margin: 0; transform-origin: 0 0; will-change: transform; }
+.pg-count.is-on .pg-count__title { position: absolute; left: 0; right: 0; top: 0; margin: 0; z-index: 2; }
+.pg-count.is-on .pg-count__points { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pg-count.is-on .pg-count__cta { position: absolute; left: 50%; top: 0; z-index: 60; margin: 0; white-space: nowrap; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.pg-count.is-static .pg-count__pin { position: relative; }
+/* the button inside the scene is bigger than the plain-page one (the whole canvas is scaled down to fit) */
+.pg-count.is-on .pg-count__cta { font-size: 23px; min-height: 80px; padding: 10px 10px 10px 36px; gap: 20px; }
+.pg-count.is-on .pg-count__cta i { width: 60px; height: 60px; }
+.pg-count.is-on .pg-count__cta svg { width: 26px; height: 26px; }
+/* the shredder (real product photo) with a light overlay for its screen */
+.pg-count__mach { position: absolute; z-index: 30; pointer-events: none; will-change: transform; }
+.pg-count__mach img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; user-select: none; }
+.pg-count__mach svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+/* the blank A4 sheet: in front of the photo, its lower part clipped away at the slot line */
+.pg-count__paper {
+  position: absolute; left: 0; top: 0; z-index: 35; border-radius: 2px; will-change: transform, clip-path;
+  background: linear-gradient(100deg, #ffffff 0%, #fbfaf7 55%, #efede7 100%);
+  box-shadow: 0 1px 0 rgba(17, 17, 20, 0.08), 0 10px 24px -12px rgba(17, 17, 20, 0.45), inset 0 0 0 1px rgba(17, 17, 20, 0.07);
+}
+/* a big chit: a strip of the shredded sheet with cross-cut ends, carrying one point */
+.pg-count__chit { position: absolute; left: 0; top: 0; z-index: 40; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 10px 14px rgba(17, 17, 20, 0.22)) drop-shadow(0 1px 1px rgba(17, 17, 20, 0.15)); }
+.pg-count__chit .pc {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 30px 0 26px; text-align: left;
+  background: repeating-linear-gradient(90deg, rgba(17, 17, 20, 0.018) 0 2px, transparent 2px 7px), linear-gradient(180deg, #ffffff, #f6f4ef);
+  clip-path: polygon(0 0, 100% 0, 98% 12%, 100% 25%, 98.2% 38%, 100% 50%, 98% 63%, 100% 76%, 98.3% 88%, 100% 100%, 0 100%, 1.8% 88%, 0 76%, 2% 63%, 0 50%, 1.8% 38%, 0 25%, 2% 12%);
+}
+.pg-count__chit b { flex: none; font: 800 13px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.12em; color: var(--c-acc); }
+.pg-count__chit span {
+  flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; color: #111114;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 27px; line-height: 1.1; letter-spacing: -0.01em;
+}
+/* the small blank chits */
+.pg-count__bit { position: absolute; left: 0; top: 0; z-index: 38; opacity: 0; border-radius: 1px; background: #fff; box-shadow: 0 1px 2px rgba(17, 17, 20, 0.3); will-change: transform, opacity; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .pg-count__points { grid-template-columns: 1fr; }
+  .pg-count__chit .pc { gap: 10px; padding: 0 20px 0 18px; }
+  .pg-count__chit b { font-size: 11px; }
+  .pg-count.is-on .pg-count__cta { font-size: 19px; min-height: 66px; padding: 8px 8px 8px 28px; gap: 16px; }
+  .pg-count.is-on .pg-count__cta i { width: 48px; height: 48px; }
+  .pg-count.is-on .pg-count__cta svg { width: 22px; height: 22px; }
+}
+/* the theme makes <body> overflow-x:hidden on phones, which turns it into a scroll container and breaks the pin: clip does not */
+body:has(.pg-count.is-on) { overflow-x: clip !important; overflow-y: visible !important; }

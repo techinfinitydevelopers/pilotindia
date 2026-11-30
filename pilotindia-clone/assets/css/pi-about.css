@@ -263,3 +263,8 @@
 .pa-reach { padding-bottom: 0; }
 .pa-reach .pa-globe { height: clamp(300px, 34vw, 470px); }
 @media (max-width: 860px) { .pa-net .pa-net__lead { margin-top: 0 !important; } .pa-reach .pa-globe { height: clamp(280px, 76vw, 400px); } }
+
+/* the globe turns by itself and can be grabbed: a grab cursor; on touch screens only sideways drags turn it (up/down still scrolls) */
+.pa-globe canvas { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.pa-globe.is-drag canvas { cursor: grabbing; }
+.pa-globe canvas:focus-visible { outline: 2px solid var(--pa-acc, #f58634); outline-offset: -2px; border-radius: 20px; }

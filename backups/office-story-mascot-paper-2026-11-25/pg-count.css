@@ -1,0 +1,120 @@
+/* "Why professionals trust Pilot" as a scroll story (Office products page, 2026-11-25). Driven by assets/js/pg-count.js:
+   the spray-gun mascot writes the four points on a sheet, the sheet is crumpled and thrown into the Pilot 28 CC shredder, the pieces
+   fall into the tray, then the button. Without script (or with reduced motion) the same words show as a plain title, four chips and the button. */
+.pg-count {
+  --c-ink: #111114;
+  --c-acc: var(--pi-accent, #f58634);
+  position: relative;
+  background: #f7f5f1;
+  color: var(--c-ink);
+  font-family: var(--pi-font-body, "Open Sans", system-ui, sans-serif);
+}
+.pg-count *, .pg-count *::before, .pg-count *::after { box-sizing: border-box; }
+
+/* ---- the words (also the no-script / reduced-motion version) ---- */
+.pg-count__pin { position: relative; padding: clamp(56px, 8vw, 96px) 16px clamp(48px, 6vw, 80px); text-align: center; }
+.pg-count__canvas { position: relative; max-width: 960px; margin: 0 auto; }
+.pg-count__title {
+  margin: 0 0 clamp(22px, 3vw, 34px); padding: 0;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.02em; color: var(--c-ink);
+}
+.pg-count__title span { color: var(--c-acc); }
+.pg-count__points { list-style: none; margin: 0 0 clamp(24px, 3vw, 34px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.pg-count__points li { margin: 0; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid rgba(17, 17, 20, 0.1); font-size: 16px; font-weight: 600; }
+.pg-count__points li::before { content: counter(c) ; counter-increment: c; margin-right: 10px; color: var(--c-acc); font-weight: 800; }
+.pg-count__points { counter-reset: c; }
+.pg-count__cta {
+  display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 26px; min-height: 58px; border-radius: 999px;
+  background: #111114; color: #fff !important; font-size: 16px; font-weight: 700; text-decoration: none !important;
+  box-shadow: 0 16px 30px -18px rgba(17, 17, 20, 0.8); transition: transform 0.25s ease;
+}
+.pg-count__cta:hover { transform: translateY(-2px); }
+.pg-count__cta i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c-acc); color: #111114; font-style: normal; }
+.pg-count__cta svg { width: 18px; height: 18px; }
+
+/* ---- the scene ---- */
+.pg-count.is-on .pg-count__pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.pg-count.is-on .pg-count__canvas { position: absolute; left: 0; top: 0; max-width: none; margin: 0; transform-origin: 0 0; will-change: transform; }
+.pg-count.is-on .pg-count__title { position: absolute; left: 0; right: 0; top: 0; margin: 0; z-index: 2; }
+.pg-count.is-on .pg-count__points { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pg-count.is-on .pg-count__cta { position: absolute; left: 50%; top: 0; z-index: 60; margin: 0; white-space: nowrap; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.pg-count.is-static .pg-count__pin { position: relative; }
+/* the button inside the scene is bigger than the plain-page one (the whole canvas is scaled down to fit) */
+.pg-count.is-on .pg-count__cta { font-size: 23px; min-height: 80px; padding: 10px 10px 10px 36px; gap: 20px; }
+.pg-count.is-on .pg-count__cta i { width: 60px; height: 60px; }
+.pg-count.is-on .pg-count__cta svg { width: 26px; height: 26px; }
+/* the shredder (real product photo) with a light overlay for its screen */
+.pg-count__mach { position: absolute; z-index: 30; pointer-events: none; will-change: transform; }
+.pg-count__mach img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; user-select: none; }
+.pg-count__mach svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* the tray under the shredder: back (inside, z 31) and front lip (z 50, above the chits dropping in) */
+.pgc-tray { position: absolute; pointer-events: none; }
+.pgc-tray--b {
+  z-index: 31; border-radius: 26px 26px 30px 30px; border: 1px solid rgba(17, 17, 20, 0.18);
+  background: linear-gradient(180deg, #b5b1a6 0%, #d3d0c7 45%, #e5e2db 100%);
+  box-shadow: 0 34px 44px -28px rgba(17, 17, 20, 0.5), inset 0 16px 24px rgba(17, 17, 20, 0.22);
+}
+.pgc-tray--f {
+  z-index: 50; background: none; border: 0;
+}
+.pgc-tray--f::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 17%; min-height: 34px; border-radius: 10px 10px 30px 30px;
+  background: linear-gradient(180deg, #f7f5f0 0%, #d6d3ca 100%); border-top: 2px solid #fff; border-bottom: 1px solid rgba(17, 17, 20, 0.2);
+  box-shadow: 0 -8px 16px -8px rgba(17, 17, 20, 0.25), inset 0 -6px 10px rgba(17, 17, 20, 0.08);
+}
+.pgc-scrap { position: absolute; display: block; background: #fff; border-radius: 1px; box-shadow: 0 1px 2px rgba(17, 17, 20, 0.28); }
+
+/* the sheet being written, crumpled and thrown: wrapper (clips at the slot) > box (moves, shadow) > sheet (blob clip) */
+.pgc-wrap { position: absolute; left: 0; top: 0; z-index: 36; pointer-events: none; }
+.pgc-box { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; filter: drop-shadow(0 14px 18px rgba(17, 17, 20, 0.28)) drop-shadow(0 1px 1px rgba(17, 17, 20, 0.2)); }
+.pgc-sheet { position: absolute; background: linear-gradient(170deg, #ffffff 0%, #fbfaf6 60%, #efede6 100%); will-change: clip-path; }
+.pgc-ln { position: absolute; display: flex; align-items: center; gap: 0; }
+.pgc-ln::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: -8px; border-bottom: 1.5px solid rgba(70, 110, 175, 0.28); }
+.pgc-ln b { flex: none; font: 800 13px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.12em; color: var(--c-acc); }
+.pgc-t { display: inline-block; white-space: nowrap; color: #111114; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.pgc-wr { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.pgc-facets, .pgc-shade { position: absolute; inset: 0; opacity: 0; display: block; }
+.pgc-facets { background: conic-gradient(from 10deg at 48% 52%, rgba(80, 60, 30, 0.12), rgba(255, 255, 255, 0.5) 8%, rgba(80, 60, 30, 0.18) 15%, rgba(255, 255, 255, 0.35) 24%, rgba(80, 60, 30, 0.14) 33%, rgba(255, 255, 255, 0.45) 42%, rgba(80, 60, 30, 0.2) 52%, rgba(255, 255, 255, 0.3) 61%, rgba(80, 60, 30, 0.13) 70%, rgba(255, 255, 255, 0.45) 80%, rgba(80, 60, 30, 0.17) 90%, rgba(80, 60, 30, 0.12)); }
+.pgc-shade { background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 42%, rgba(80, 60, 30, 0.24) 100%); }
+
+/* the mascot: the TYPE 59 S cut-out with the spray-gun pages' face */
+.pgc-gun { position: absolute; left: 0; top: 0; z-index: 38; pointer-events: none; will-change: transform; transform-origin: 56px 240px; filter: drop-shadow(0 12px 14px rgba(17, 17, 20, 0.22)); }
+.pgc-gun img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; -webkit-user-drag: none; user-select: none; }
+.pgc-gun svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pgc-gun .eye-w { fill: #fff; stroke: #1b1b1f; stroke-width: 2.2; }
+.pgc-gun .eye-p { fill: #1b1b1f; } .pgc-gun .eye-s { fill: #fff; }
+.pgc-gun .eyes { transform-box: fill-box; transform-origin: center; animation: pgcBlink 4.4s infinite; }
+.pgc-gun .cheek { fill: var(--pi-accent, #f58634); opacity: 0.55; }
+.pgc-gun .mouth { fill: none; stroke: #1b1b1f; stroke-width: 3; stroke-linecap: round; }
+.pgc-gun .mouth-o { fill: #1b1b1f; opacity: 0; }
+@keyframes pgcBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.pgc-jet { position: absolute; left: 0; top: 0; z-index: 37; pointer-events: none; overflow: visible; }
+
+/* a big chit: a strip of the shredded sheet with cross-cut ends, carrying one point */
+.pg-count__chit { position: absolute; left: 0; top: 0; z-index: 40; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 8px 10px rgba(17, 17, 20, 0.2)) drop-shadow(0 1px 1px rgba(17, 17, 20, 0.15)); }
+.pg-count__chit .pc {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 22px 0 20px; text-align: left;
+  background: repeating-linear-gradient(90deg, rgba(17, 17, 20, 0.018) 0 2px, transparent 2px 7px), linear-gradient(180deg, #ffffff, #f6f4ef);
+  clip-path: polygon(0 0, 100% 0, 98% 12%, 100% 25%, 98.2% 38%, 100% 50%, 98% 63%, 100% 76%, 98.3% 88%, 100% 100%, 0 100%, 1.8% 88%, 0 76%, 2% 63%, 0 50%, 1.8% 38%, 0 25%, 2% 12%);
+}
+.pg-count__chit b { flex: none; font: 800 13px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.12em; color: var(--c-acc); }
+.pg-count__chit span {
+  flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; color: #111114;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em;
+}
+/* scraps that fall from the flap into the tray */
+.pg-count__bit { position: absolute; left: 0; top: 0; z-index: 38; opacity: 0; border-radius: 1px; background: #fff; box-shadow: 0 1px 2px rgba(17, 17, 20, 0.3); will-change: transform, opacity; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .pg-count__points { grid-template-columns: 1fr; }
+  .pg-count__chit .pc { gap: 10px; padding: 0 20px 0 18px; }
+  .pg-count__chit b { font-size: 11px; }
+  .pgc-ln b { font-size: 10px; }
+  .pg-count.is-on .pg-count__cta { font-size: 19px; min-height: 66px; padding: 8px 8px 8px 28px; gap: 16px; }
+  .pg-count.is-on .pg-count__cta i { width: 48px; height: 48px; }
+  .pg-count.is-on .pg-count__cta svg { width: 22px; height: 22px; }
+}
+/* the theme makes <body> overflow-x:hidden on phones, which turns it into a scroll container and breaks the pin: clip does not */
+body:has(.pg-count.is-on) { overflow-x: clip !important; overflow-y: visible !important; }

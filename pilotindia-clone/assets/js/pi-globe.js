@@ -1,6 +1,9 @@
-/* About Us: export globe. Dotted orthographic globe on <canvas>, India at the centre, animated arcs to every export
-   country. The globe sways around India so the far ones (Africa, New Zealand) swing into view. Land comes from
-   world-land-110m.json (world-atlas, topojson). Without JS / canvas the pills inside .pa-globe stay visible. */
+/* About Us: export globe. Dotted orthographic globe on <canvas>, India at the centre to start with, animated arcs to every export
+   country. The globe REVOLVES a full 360 degrees about its own axis: it turns by itself, slowly and for ever, and you can grab
+   it with the mouse (or a finger) and spin it either way; let go and it keeps turning with the momentum you gave it, then
+   settles back into its slow turn. Dragging up or down tilts it a little (mouse only; on a phone vertical drags still scroll
+   the page) and it eases back to its resting tilt. Land comes from world-land-110m.json (world-atlas, topojson). Without JS /
+   canvas the pills inside .pa-globe stay visible. Reduced motion: no automatic turning (dragging still works). */
 (function () {
   var box = document.querySelector('.pa-globe');
   if (!box) return;
@@ -25,9 +28,16 @@
   ];
 
   var acc = (getComputedStyle(box).getPropertyValue('--pa-acc') || '').trim() || '#F58634';
-  var land = [];            // [lon, lat] dots
+  var land = [];            // rings of points: [cos lat, sin lat, cos lon, sin lon]
   var W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
-  var running = false, t0 = performance.now(), raf = 0;
+  var running = false, t0 = performance.now(), raf = 0, lastT = 0;
+
+  /* ---------- the turning: Lc = the longitude facing us, P0 = the tilt (latitude at the centre) ---------- */
+  var SPIN = 2 * Math.PI / 42;                 // automatic turn: one revolution in 42 s (eastward: the surface moves left to right)
+  var P_REST = 18 * D2R, P_MAX = 62 * D2R;
+  var Lc = INDIA.lon * D2R, P0 = P_REST;       // start with India in the middle
+  var vL = 0, vP = 0;                          // momentum after a drag, radians per second
+  var drag = null, idleAt = 0, hint = 1, cL = 1, sL = 0, cP = 1, sP = 0;
 
   /* ---------- topojson -> polygons ---------- */
   function decode(topo) {
@@ -52,19 +62,16 @@
     return polys;
   }
 
-  /* ---------- projection (India centred) ---------- */
-  var L0 = INDIA.lon * D2R, P0 = 18 * D2R;
-  function vec(lon, lat) {
-    var l = lon * D2R, p = lat * D2R;
-    return [Math.cos(p) * Math.sin(l - L0), Math.cos(P0) * Math.sin(p) - Math.sin(P0) * Math.cos(p) * Math.cos(l - L0),
-      Math.sin(P0) * Math.sin(p) + Math.cos(P0) * Math.cos(p) * Math.cos(l - L0)];
+  /* ---------- projection (orthographic, about the globe's own axis) ---------- */
+  function trig() { cL = Math.cos(Lc); sL = Math.sin(Lc); cP = Math.cos(P0); sP = Math.sin(P0); }
+  function geo(lon, lat) { var l = lon * D2R, p = lat * D2R; return [Math.cos(p), Math.sin(p), Math.cos(l), Math.sin(l)]; }
+  // screen-space unit vector of a geo point for the current turn and tilt
+  function vecG(g) {
+    var cdl = g[2] * cL + g[3] * sL, sdl = g[3] * cL - g[2] * sL;
+    return [g[0] * sdl, cP * g[1] - sP * g[0] * cdl, sP * g[1] + cP * g[0] * cdl];
   }
-  // rotate a unit vector about the screen's vertical axis by yaw, then project
-  function proj(v, yaw, r) {
-    var c = Math.cos(yaw), s = Math.sin(yaw);
-    var x = v[0] * c + v[2] * s, z = -v[0] * s + v[2] * c, y = v[1];
-    return [cx + x * R * r, cy - y * R * r, z];
-  }
+  function vec(lon, lat) { return vecG(geo(lon, lat)); }
+  function proj(v, r) { return [cx + v[0] * R * r, cy - v[1] * R * r, v[2]]; }
   function slerp(a, b, t) {
     var d = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(d), so = Math.sin(om);
     if (so < 1e-5) return a;
@@ -72,8 +79,11 @@
     return [a[0] * f + b[0] * g, a[1] * f + b[1] * g, a[2] * f + b[2] * g];
   }
 
-  var vIndia = vec(INDIA.lon, INDIA.lat);
-  DEST.forEach(function (d, i) { d.v = vec(d.lon, d.lat); d.ph = i * 0.13; d.om = Math.acos(Math.max(-1, Math.min(1, vIndia[0] * d.v[0] + vIndia[1] * d.v[1] + vIndia[2] * d.v[2]))); });
+  var gIndia = geo(INDIA.lon, INDIA.lat);
+  DEST.forEach(function (d, i) {
+    d.g = geo(d.lon, d.lat); d.ph = i * 0.13;
+    d.om = Math.acos(Math.max(-1, Math.min(1, gIndia[0] * d.g[0] * (d.g[2] * gIndia[2] + d.g[3] * gIndia[3]) + gIndia[1] * d.g[1])));
+  });
 
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -108,19 +118,31 @@
     ctx.globalAlpha = 1;
   }
 
-  function strokeLine(fn, n, yaw) {
+  function strokeLine(fn, n) {
     var open = false;
     ctx.beginPath();
     for (var i = 0; i <= n; i++) {
-      var p = proj(fn(i / n), yaw, 1);
+      var p = proj(fn(i / n), 1);
       if (p[2] > 0) { open ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); open = true; } else open = false;
     }
     ctx.stroke();
   }
 
+  // advance the turning by dt seconds: drag > momentum > automatic turn; the tilt eases back to its rest
+  function step(dt) {
+    if (drag) return;
+    var now = performance.now();
+    Lc += vL * dt; P0 += vP * dt;
+    var k = Math.exp(-dt * 2.6); vL *= k; vP *= k;                        // the momentum dies away
+    if (Math.abs(vL) < 0.01) vL = 0;
+    if (!reduce && now > idleAt) Lc -= SPIN * dt * Math.min(1, (now - idleAt) / 900);   // then the slow turn takes over, easing in
+    P0 += (P_REST - P0) * (1 - Math.exp(-dt * 1.4));
+  }
+
   function frame(now) {
-    var t = (now - t0) / 1000;
-    var yaw = reduce ? 0 : Math.sin(t * 0.25) * 0.42;     // gentle sway (~ +-24 deg) keeps India near the centre
+    var t = (now - t0) / 1000, dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016; lastT = now;
+    step(dt);
+    trig();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
@@ -135,8 +157,8 @@
 
     // graticule (every 15 deg)
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.09)';
-    for (var gl = -180; gl < 180; gl += 15) { strokeLine(function (u) { return vec(gl, -90 + 180 * u); }, 90, yaw); }
-    for (var gp = -75; gp <= 75; gp += 15) { strokeLine(function (u) { return vec(-180 + 360 * u, gp); }, 120, yaw); }
+    for (var gl = -180; gl < 180; gl += 15) { strokeLine(function (u) { return vec(gl, -90 + 180 * u); }, 90); }
+    for (var gp = -75; gp <= 75; gp += 15) { strokeLine(function (u) { return vec(-180 + 360 * u, gp); }, 120); }
 
     // land outlines
     ctx.lineWidth = 1.15; ctx.strokeStyle = 'rgba(245,134,52,.8)'; ctx.fillStyle = 'rgba(245,134,52,.07)';
@@ -144,21 +166,25 @@
       var ring = land[i], open = false;
       ctx.beginPath();
       for (var j = 0; j < ring.length; j++) {
-        var p = proj(ring[j], yaw, 1);
-        if (p[2] > 0) { open ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); open = true; } else open = false;
+        var pg = ring[j], cdl = pg[2] * cL + pg[3] * sL, sdl = pg[3] * cL - pg[2] * sL;
+        var z = sP * pg[1] + cP * pg[0] * cdl;
+        if (z > 0) {
+          var px = cx + pg[0] * sdl * R, py = cy - (cP * pg[1] - sP * pg[0] * cdl) * R;
+          open ? ctx.lineTo(px, py) : ctx.moveTo(px, py); open = true;
+        } else open = false;
       }
       ctx.stroke();
     }
 
-    // arcs
-    var labels = [];
+    // arcs (from India, wherever it is on the turning globe, to every export country)
+    var vIndia = vecG(gIndia), labels = [];
     for (var k = 0; k < DEST.length; k++) {
-      var d = DEST[k], lift = 0.1 + 0.2 * (d.om / Math.PI), N = 56, prev = null;
+      var d = DEST[k], vd = vecG(d.g), lift = 0.1 + 0.2 * (d.om / Math.PI), N = 56, prev = null;
       var head = reduce ? 1 : ((t * 0.32 + d.ph) % 1.6);
       ctx.lineWidth = 1.5;
       for (var s = 0; s <= N; s++) {
-        var u = s / N, v = slerp(vIndia, d.v, u), rr = 1 + lift * Math.sin(Math.PI * u);
-        var q = proj(v, yaw, rr);
+        var u = s / N, v = slerp(vIndia, vd, u), rr = 1 + lift * Math.sin(Math.PI * u);
+        var q = proj(v, rr);
         if (prev && prev[2] > 0 && q[2] > 0) {
           var fade = Math.max(0, 1 - Math.abs(head - u) * 3.2);
           ctx.strokeStyle = 'rgba(245,134,52,' + (0.22 + 0.78 * fade).toFixed(3) + ')';
@@ -168,10 +194,10 @@
       }
       // travelling spark
       if (head <= 1) {
-        var sp = proj(slerp(vIndia, d.v, head), yaw, 1 + lift * Math.sin(Math.PI * head));
+        var sp = proj(slerp(vIndia, vd, head), 1 + lift * Math.sin(Math.PI * head));
         if (sp[2] > 0) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sp[0], sp[1], 2.2, 0, 6.2832); ctx.fill(); }
       }
-      var dp = proj(d.v, yaw, 1);
+      var dp = proj(vd, 1);
       if (dp[2] > 0.08) {
         ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(dp[0], dp[1], 3.4, 0, 6.2832); ctx.fill();
         ctx.strokeStyle = 'rgba(245,134,52,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(dp[0], dp[1], 7, 0, 6.2832); ctx.stroke();
@@ -179,19 +205,22 @@
       }
     }
 
-    // India (always the centre of the sway)
-    var ip = proj(vIndia, yaw, 1), pulse = reduce ? 0.5 : (t * 0.9) % 1;
-    ctx.strokeStyle = 'rgba(245,134,52,' + (0.6 * (1 - pulse)).toFixed(3) + ')'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(ip[0], ip[1], 6 + pulse * 22, 0, 6.2832); ctx.stroke();
-    ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(ip[0], ip[1], 6, 0, 6.2832); ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-    labels.push(['India', ip[0], ip[1] - 22, 'c', 1]);
+    // India (it travels round with the globe, its tag only while it faces us)
+    var ip = proj(vIndia, 1), pulse = reduce ? 0.5 : (t * 0.9) % 1;
+    if (ip[2] > 0) {
+      ctx.strokeStyle = 'rgba(245,134,52,' + (0.6 * (1 - pulse)).toFixed(3) + ')'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ip[0], ip[1], 6 + pulse * 22, 0, 6.2832); ctx.stroke();
+      ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(ip[0], ip[1], 6, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      labels.push(['India', ip[0], ip[1] - 22, 'c', Math.min(1, ip[2] * 4)]);
+    }
 
     var regularLabels = [];
     labels.forEach(function (l) {
       if (l[3] === 'c') {
         ctx.font = '700 13px Inter, system-ui, sans-serif';
         var w = ctx.measureText(l[0]).width + 20;
+        ctx.globalAlpha = l[4];
         ctx.fillStyle = acc;
         ctx.beginPath();
         (ctx.roundRect ? ctx.roundRect(l[1] - w / 2, l[2] - 12, w, 24, 12) : ctx.rect(l[1] - w / 2, l[2] - 12, w, 24));
@@ -199,20 +228,21 @@
         ctx.fillStyle = '#111';
         ctx.textBaseline = 'middle';
         ctx.fillText(l[0], l[1] - w / 2 + 10, l[2] + 0.5);
+        ctx.globalAlpha = 1;
       } else {
         ctx.font = '600 12px Inter, system-ui, sans-serif';
-        var w = ctx.measureText(l[0]).width + 16;
-        var lx = l[3] === 'l' ? l[1] - 10 - w : l[1] + 10;
+        var w2 = ctx.measureText(l[0]).width + 16;
+        var lx = l[3] === 'l' ? l[1] - 10 - w2 : l[1] + 10;
         regularLabels.push({
           text: l[0],
           dotX: l[1],
           dotY: l[2],
           side: l[3],
           alpha: l[4],
-          w: w,
+          w: w2,
           h: 22,
           lx: lx,
-          rx: lx + w,
+          rx: lx + w2,
           y: l[2]
         });
       }
@@ -222,9 +252,9 @@
     var minGap = 8;
     var minDist = 22 + minGap;
     for (var iter = 0; iter < 18; iter++) {
-      for (var i = 0; i < regularLabels.length; i++) {
-        for (var j = i + 1; j < regularLabels.length; j++) {
-          var a = regularLabels[i], b = regularLabels[j];
+      for (var a1 = 0; a1 < regularLabels.length; a1++) {
+        for (var b1 = a1 + 1; b1 < regularLabels.length; b1++) {
+          var a = regularLabels[a1], b = regularLabels[b1];
           if (a.lx < b.rx + 6 && b.lx < a.rx + 6) {
             var dy = b.y - a.y;
             if (Math.abs(dy) < minDist) {
@@ -237,8 +267,8 @@
           }
         }
       }
-      for (var k = 0; k < regularLabels.length; k++) {
-        regularLabels[k].y += (regularLabels[k].dotY - regularLabels[k].y) * 0.05;
+      for (var k2 = 0; k2 < regularLabels.length; k2++) {
+        regularLabels[k2].y += (regularLabels[k2].dotY - regularLabels[k2].y) * 0.05;
       }
     }
 
@@ -246,20 +276,67 @@
       label(item.text, item.dotX, item.dotY, item.side, item.alpha, item.y, item.w);
     });
 
-    if (running && !reduce) raf = requestAnimationFrame(frame);
+    // a small hint, until the first drag (or ~9 s)
+    if (hint > 0) {
+      if (t > 9) hint = Math.max(0, hint - dt * 0.8);
+      ctx.globalAlpha = 0.7 * hint; ctx.fillStyle = '#fff'; ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('DRAG TO SPIN THE GLOBE', cx, cy + R + Math.min(26, (H - cy - R) * 0.55 + 6)); ctx.textAlign = 'start'; ctx.globalAlpha = 1;
+    }
+
+    if (running) raf = requestAnimationFrame(frame);
   }
 
-  function start() { if (running) return; running = true; raf = requestAnimationFrame(frame); }
+  function start() { if (running) return; running = true; lastT = 0; raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
+  function redraw() { if (!running) frame(performance.now()); }   // when the loop is not running (reduced motion / off screen), a drag still shows
+
+  /* ---------- dragging: mouse, pen or finger ---------- */
+  var HOLD = 1400;                                       // ms of stillness before the automatic turn takes over again
+  function onDown(e) {
+    if (e.button && e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType === 'touch', moved: false };
+    vL = vP = 0; hint = Math.min(hint, 0.001);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* old browser */ }
+    box.classList.add('is-drag');
+  }
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(0.008, (now - drag.t) / 1000);
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now; drag.moved = true;
+    var dL = -dx / R, dP = drag.touch ? 0 : dy / R;      // a finger only turns it sideways: up and down still scrolls the page
+    Lc += dL; P0 = Math.max(-P_MAX, Math.min(P_MAX, P0 + dP));
+    vL = vL * 0.6 + (dL / dt) * 0.4; vP = vP * 0.6 + (dP / dt) * 0.4;      // remember the speed for the let-go
+    redraw();
+  }
+  function onUp(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var now = performance.now();
+    if (now - drag.t > 90) vL = vP = 0;                  // held still before letting go: no fling
+    vL = Math.max(-6, Math.min(6, vL)); vP = Math.max(-2, Math.min(2, vP));
+    drag = null; idleAt = now + HOLD; box.classList.remove('is-drag');
+    redraw();
+  }
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onUp);
+  cv.addEventListener('lostpointercapture', function () { onUp(null); });
+  // keyboard: arrow keys turn it a step (the canvas is focusable)
+  cv.setAttribute('tabindex', '0');
+  cv.addEventListener('keydown', function (e) {
+    var k = e.key; if (k !== 'ArrowLeft' && k !== 'ArrowRight') return;
+    Lc += (k === 'ArrowLeft' ? 1 : -1) * 12 * D2R; idleAt = performance.now() + HOLD; hint = 0; redraw(); e.preventDefault();
+  });
 
   fetch(box.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (topo) {
-    decode(topo).forEach(function (poly) { poly.forEach(function (r) { land.push(r.map(function (q) { return vec(q[0], q[1]); })); }); });
+    decode(topo).forEach(function (poly) { poly.forEach(function (r) { land.push(r.map(function (q) { return geo(q[0], q[1]); })); }); });
     box.classList.add('pa-globe--on');
     size();
+    idleAt = 0;
     frame(performance.now());
-    if ('IntersectionObserver' in window && !reduce) {
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 }).observe(box);
-    } else if (!reduce) start();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (!running) frame(performance.now()); }, 120); });
+    } else start();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); redraw(); }, 120); });
   }).catch(function () { /* pills stay visible */ });
 })();

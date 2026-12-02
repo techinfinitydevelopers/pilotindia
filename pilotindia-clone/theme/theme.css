@@ -177,3 +177,36 @@ li :is(h1, h2, h3, h4, h5, h6), td :is(h1, h2, h3, h4, h5, h6) {
   font-style: normal;
   font-variation-settings: normal;
 }
+
+/* ==== PREVIEW: secondary palette (uncommitted; delete this block to revert) ==== */
+:root{--pi-navy:#1B365D;--pi-charcoal:#2D2D2D;--pi-gold:#F4B400;--pi-offwhite:#FAF7F2;}
+.pi-about{background:var(--pi-offwhite)!important}
+.pi-cap-sec{background:#fff!important}
+.pi-home__h2,.pi-about__quote{color:var(--pi-navy)!important}
+.pi-ind .pi-home__h2{color:var(--pi-offwhite)!important}
+.pi-ind{background:var(--pi-navy)!important}
+.pi-ind__num{color:var(--pi-gold)!important}
+.pi-ind__word{color:rgba(250,247,242,.85)!important}
+.pi-ind .pi-home__lead{color:rgba(250,247,242,.75)!important}
+.pi-close{background:var(--pi-charcoal)!important}
+.pi-f2{background:var(--pi-navy)!important}
+.pi-home__lead{color:var(--pi-charcoal)}
+/* --- site-wide: warm off-white replaces #f7f5f1 on every page template --- */
+*{--pa-soft:#FAF7F2!important;--pc-soft:#FAF7F2!important;--bp-soft:#FAF7F2!important;--pp-paper:#FAF7F2!important}
+.pi-blogs-page #main-content{background:var(--pi-offwhite)!important}
+/* dark bands -> navy / charcoal (heroes stay black = primary) */
+.pa-net,.pp-cta{background:var(--pi-navy)!important}
+.pa-vm__card--dark,.pa-goal__card,.pc-visit{background:var(--pi-charcoal)!important}
+/* active chips / selected states -> navy */
+.pi-blogs__pill.is-on,.pc-steps__i.is-now,.pc-pur.is-on,.pp-filter a.is-on{background:var(--pi-navy)!important;border-color:var(--pi-navy)!important}
+/* headings on light backgrounds -> navy */
+.pa-h2:not(.pa-h2--light),.pc-h2,.pp-card__name,.pa-card__name,.pi-blogs__title,.bp-h1,.bp-title,
+.single-post .entry-content h2,.single-post .entry-content h3,
+.et_pb_text h1,.et_pb_text h2,.et_pb_text h3,.et_pb_text h4{color:var(--pi-navy)!important}
+/* off-white behind Divi product pages */
+#main-content,#et-main-area{background:var(--pi-offwhite)}
+/* gold: stat numbers / small labels on dark */
+.pa-hero__stats b,.pa-hero li b,.pa-net b{color:var(--pi-gold)}
+/* series pages: active sub-nav pill */
+.et-menu-nav a[aria-current="page"]{background:var(--pi-navy)!important;border-color:var(--pi-navy)!important;color:#fff!important}
+/* ==== END PREVIEW ==== */

@@ -56,19 +56,32 @@ function scanCatalogues() {
     }
   };
   try { walk(ROOT); } catch (e) { console.warn('leads: catalogue scan failed: ' + e.message); }
+  for (const c of QR_CATALOGUES) catalogues.add(c.url);
+  // the older brochures are no longer linked from any page, but stay behind the form for anyone holding the old link
+  for (const u of OLD_CATALOGUES) catalogues.add(u);
 }
+const OLD_CATALOGUES = [
+  '/assets/media/pilot-india-catalog-2025-e-catalog-new.pdf', '/assets/media/pilot-airless-catalog-july-2026-e-catalog.pdf',
+  '/assets/media/electricseries-product-catalog-july-2026.pdf', '/assets/media/electro-hydraulic-series-product-catalogue-july-2026.pdf',
+  '/assets/media/pneumatic-series-product-catalogue-july-2026.pdf'
+];
 export const isCatalogue = urlPath => catalogues.has(String(urlPath).toLowerCase());
 export const catalogueCount = () => catalogues.size;
 // every catalogue as { url, name, mb }, the main brochure first (the hidden QR page, catalogue-page.mjs)
-const MAIN_CATALOGUE = '/assets/media/pilot-india-catalog-2025-e-catalog-new.pdf';
+// The hidden QR page (/get-catalogue) offers exactly these three, the main brochure first (2026-12-03). They are also
+// added to the gated set, so a direct link to them needs the access cookie like every other catalogue.
+const QR_CATALOGUES = [
+  { url: '/assets/media/pilot-india-catalogue-october-2026.pdf', name: 'Pilot India Catalogue · October 2026' },
+  { url: '/assets/media/pilot-airless-spray-systems-catalogue-october-2026.pdf', name: 'Airless Spray Systems Catalogue · October 2026' },
+  { url: '/assets/media/pilot-office-products-catalogue-november-2026.pdf', name: 'Office Products Catalogue · November 2026' }
+];
 export function catalogueList() {
-  const nice = f => f.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b([a-z])/g, m => m.toUpperCase());
   const out = [];
-  for (const u of catalogues) {
-    let size = 0; try { size = fs.statSync(path.join(ROOT, u)).size; } catch { continue; }
-    out.push({ url: u, name: nice(path.basename(u)), mb: Math.max(0.1, Math.round(size / 104857.6) / 10) });
+  for (const c of QR_CATALOGUES) {
+    let size = 0; try { size = fs.statSync(path.join(ROOT, c.url)).size; } catch { continue; }
+    out.push({ url: c.url, name: c.name, mb: Math.max(0.1, Math.round(size / 104857.6) / 10) });
   }
-  return out.sort((a, b) => (b.url === MAIN_CATALOGUE) - (a.url === MAIN_CATALOGUE) || a.name.localeCompare(b.name));
+  return out;
 }
 
 // ---- the access cookie

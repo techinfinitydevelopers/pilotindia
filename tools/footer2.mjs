@@ -9,6 +9,7 @@
 //   node tools/footer2.mjs --dry              report only, write nothing
 import fs from 'node:fs';
 import path from 'node:path';
+import { sectionOf, FILE, LABEL } from './catalogue-links.mjs';   // the footer catalogue link follows the page's section
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry');
@@ -53,6 +54,7 @@ for (const rel of files) {
   if (e < 0) { none++; missing.push(rel); continue; }
 
   html = html.slice(0, s) + reroot(SOURCE, prefix) + html.slice(e + '</footer>'.length);
+  { const sec = sectionOf(rel); if (sec !== 'india') html = html.replace(FILE.india, FILE[sec]).replace('>' + LABEL.india + '</a>', '>' + LABEL[sec] + '</a>'); }
   swapped++;
 
   if (!html.includes('assets/css/pi-footer2.css')) {

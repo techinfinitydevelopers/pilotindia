@@ -96,7 +96,7 @@ function buildFooter(p) {
 						<span><span class="pi-footer__contact-label">Works</span>Andheri East &amp; Khalapur, Mumbai</span>
 					</li>
 				</ul>
-				<a class="pi-footer__cta" href="${p}assets/media/pilot-india-catalog-2025-e-catalog-new.pdf" target="_blank" rel="noopener">${ICON.download} Download catalogue</a>
+				<a class="pi-footer__cta" href="${p}assets/media/pilot-india-catalogue-october-2026.pdf" target="_blank" rel="noopener">${ICON.download} Download catalogue</a>
 			</div>
 
 		</div>

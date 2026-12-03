@@ -29,7 +29,7 @@ const pages = {};
     for (const m of h.matchAll(/<a\b[^>]*href="([^"]+\.pdf)(?:[?#][^"]*)?"[^>]*>([\s\S]*?)<\/a>/gi)) {
       const t = m[2].replace(/<[^>]+>/g, ' ');
       if (!/catalog/i.test(t + ' ' + m[1])) continue;
-      const foot = /2025 catalogue|e-catalog-new/i.test(t + m[1]);
+      const foot = /202[56] catalogue|e-catalog-new|catalogue-(october|november)-2026/i.test(t + m[1]);
       (pages[rel] ||= { content: 0, footer: 0 })[foot ? 'footer' : 'content']++;
     }
   }
@@ -75,7 +75,7 @@ for (const rel of targets) {
     const wantFooter = FOOTER && !pages[rel].content;
     let n = 0;
     for (const l of links) {
-      const isFooter = /2025 catalogue|e-catalog-new/i.test(l.text + l.href);
+      const isFooter = /202[56] catalogue|e-catalog-new|catalogue-(october|november)-2026/i.test(l.text + l.href);
       if (isFooter && !wantFooter && pages[rel].content) continue;           // the footer link is tested on its own sample pages
       // put it on screen, wait for smooth scrolling to settle, then click where it really is
       const box = await page.evaluate(async i => {

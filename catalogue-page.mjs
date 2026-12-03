@@ -59,7 +59,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 <p class="pi-lead__err" id="qr-err" role="alert" hidden></p>
 <button type="submit" class="pi-lead__go qr__go"><span>Get the catalogue</span><i class="pi-lead__goic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></button>
 </form>
-<section class="qr__body" id="qr-done" hidden aria-live="polite"><p class="qr__thanks">Thank you. Tap a file to download it.</p><div id="qr-main"></div><details class="qr__more" id="qr-more"><summary id="qr-more-t">More product catalogues</summary><ul class="qr__list" id="qr-list"></ul></details></section>
+<section class="qr__body" id="qr-done" hidden aria-live="polite"><p class="qr__thanks">Thank you. Tap a file to download it.</p><div id="qr-main"></div><details class="qr__more" id="qr-more" open><summary id="qr-more-t">Other catalogues</summary><ul class="qr__list" id="qr-list"></ul></details></section>
 </div>
 <p class="qr__back"><a href="/">pilotindia.com</a></p>
 </main>
@@ -80,16 +80,16 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
   form.addEventListener('change', function (e) { mark(e.target.name, ''); });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function row(c, main) {
-    return '<a class="qr__dl' + (main ? ' qr__dl--main' : '') + '" href="' + esc(c.url) + '" download>' + DL + '<b>' + esc(main ? 'Pilot India Catalogue 2025' : c.name) + '</b><small>PDF · ' + c.mb + ' MB</small></a>';
+    return '<a class="qr__dl' + (main ? ' qr__dl--main' : '') + '" href="' + esc(c.url) + '" download>' + DL + '<b>' + esc(c.name) + '</b><small>PDF · ' + c.mb + ' MB</small></a>';
   }
   function show() {
     var all = window.__PI_CATALOGUES || [];
-    var main = all.filter(function (c) { return /pilot-india-catalog-2025/i.test(c.url); })[0] || all[0];
+    var main = all.filter(function (c) { return /pilot-india-catalogue-october-2026/i.test(c.url); })[0] || all[0];
     var rest = all.filter(function (c) { return c !== main; });
     document.getElementById('qr-main').innerHTML = main ? row(main, true) : '';
     document.getElementById('qr-list').innerHTML = rest.map(function (c) { return '<li>' + row(c, false) + '</li>'; }).join('');
     document.getElementById('qr-more').hidden = !rest.length;
-    document.getElementById('qr-more-t').textContent = 'More product catalogues (' + rest.length + ')';
+    document.getElementById('qr-more-t').textContent = 'Other catalogues (' + rest.length + ')';
     form.hidden = true; done.hidden = false; window.scrollTo(0, 0);
   }
   if (/(?:^|;\s*)pi_dl_ok=1/.test(document.cookie)) show();

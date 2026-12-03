@@ -21,7 +21,7 @@
 
   var N = texts.length, T0 = 0.04, CYC = 0.205, TAIL = 4.8;          // note i is fed from T0 + i*CYC and lands one cycle later
   var SLOPE = 13, TS = Math.tan(SLOPE * Math.PI / 180);               // the hopper guide runs down to the right at about 13 degrees
-  var TILT = [-1.2, 0.9, -0.6, 0.8], DX = [-5, 6, -3, 2];
+  var TILT = [-2.2, 1.8, 2.0, -1.6];
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -51,8 +51,10 @@
   var G = null, S = 1, mobile = false;
   function geo(m) {
     var g = m
-      ? { W: 430, H: 750, k: 0.66, mcx: 215, my: -64, nw: 300, nh: 126, sa: 0.5, off: 40, gapTop: 12, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 17 }
-      : { W: 1100, H: 1010, k: 1.15, mcx: 550, my: -200, nw: 360, nh: 151, sa: 0.55, off: 44, gapTop: 12, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 22 };
+      ? { W: 430, H: 750, k: 0.66, mcx: 215, my: -64, nw: 200, nh: 84, sa: 0.62, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
+          cols: [108, 322], rows: [457, 553] }                           // phones: the four notes in a 2 x 2 grid under the machine
+      : { W: 1300, H: 700, k: 0.95, mcx: 650, my: -129, nw: 340, nh: 142, sa: 0.55, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
+          cols: [192, 1108], rows: [225, 470] };                         // desktop: the machine in the middle, notes at its four corners
     g.X = function (sx) { return g.mcx + (sx - 500) * g.k; };
     g.Y = function (sy) { return g.my + sy * g.k; };
     g.sx = g.X(SLOT[0]); g.sy = g.Y(SLOT[1]); g.ox = g.X(OUTP[0]); g.oy = g.Y(OUTP[1]);
@@ -60,9 +62,10 @@
     g.stY = g.sy - g.nh * g.sa / 2 - 6;                                 // the front note of the stack, just above the slot
     g.aEnd = g.sy + g.nh * g.sa / 2 + 8;                                // fully inside
     g.bStart = g.oy - g.nh * g.sa / 2 - 2;                              // fully inside the stacker, about to come out
-    g.pileTop = g.Y(705) + g.gapTop;
-    g.land = []; for (var i = 0; i < N; i++) g.land.push(g.pileTop + g.nh / 2 + i * g.off);
-    g.ctaY = g.land[N - 1] + g.nh / 2 + g.ctaGap;
+    g.outY = g.oy + g.nh * g.sa / 2 + 6;                                // the note fully out of the stacker
+    // 1 top-left, 2 bottom-left, 3 top-right, 4 bottom-right
+    g.land = [[0, 0], [0, 1], [1, 0], [1, 1]].map(function (cr) { return { x: g.cols[cr[0]], y: g.rows[cr[1]] }; });
+    g.ctaY = Math.max(g.rows[1] + g.nh / 2, g.Y(705)) + g.ctaGap + g.ctaH / 2;
     return g;
   }
   function layout() {
@@ -78,7 +81,7 @@
     notes.forEach(function (n) {
       n.style.width = G.nw + 'px'; n.style.height = G.nh + 'px';
       var tag = n.querySelector('.tag'), fs = G.fs; tag.style.fontSize = fs + 'px';
-      while (tag.scrollWidth > tag.clientWidth + 1 && fs > 11) { fs -= 0.5; tag.style.fontSize = fs + 'px'; }
+      while (tag.scrollWidth > tag.clientWidth + 1 && fs > (mobile ? 8 : 11)) { fs -= 0.5; tag.style.fontSize = fs + 'px'; }
     });
     cta.style.left = G.mcx + 'px'; cta.style.top = (G.ctaY - G.ctaH / 2) + 'px';
     var tt = cvs.querySelector('.pg-count__title'); tt.style.top = G.titleY + 'px'; tt.style.fontSize = mobile ? '32px' : '52px';
@@ -100,11 +103,12 @@
         x = G.sx; y = lerp(G.stY, G.aEnd, u); sc = G.sa; z = 25;
         clipB = clamp((y + G.nh * sc / 2 - G.slotAt(x)) / sc, 0, G.nh);
         show = clipB < G.nh - 0.5;
-      } else {                                                           // out of the front stacker, bigger, down to its place on the pile
-        var t = clamp((c - 0.42) / 0.58, 0, 1), v = easeOut(t), vb = backOut(t);
-        x = lerp(G.ox, G.mcx + DX[i % 4], v); y = lerp(G.bStart, G.land[i], vb); sc = lerp(G.sa, 1, v);
+      } else {                                                           // out of the front stacker, then bigger, to its own corner
+        var t = clamp((c - 0.42) / 0.58, 0, 1), em = ease(clamp(t / 0.3, 0, 1)), f = clamp((t - 0.3) / 0.7, 0, 1), v = easeOut(f), vb = backOut(f);
+        var L = G.land[i % 4];
+        x = lerp(G.ox, L.x, v); y = lerp(lerp(G.bStart, G.outY, em), L.y, vb); sc = lerp(G.sa, 1, v);
         skew = lerp(SLOPE, 0, v); rot = lerp(0, TILT[i % 4], vb); z = 40 + i;
-        clipT = clamp((G.oy - (y - G.nh * sc / 2)) / sc, 0, G.nh);
+        clipT = f > 0 ? 0 : clamp((G.oy - (y - G.nh * sc / 2)) / sc, 0, G.nh);
         show = clipT < G.nh - 0.5;
       }
       gone += clamp(c / 0.25, 0, 1);

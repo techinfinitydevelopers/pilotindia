@@ -334,3 +334,61 @@
   .pg-why__trust::after { font-size: 120px; bottom: -6%; }
 }
 @media (prefers-reduced-motion: reduce) { .pg-why__list li, .pg-why__list li::after { transition: none; } }
+
+/* ---- "Why professionals trust Pilot": choreographed entrance (2026-12-02) ----
+   When the card scrolls into view (once, via pg-why.js adds .is-in) the four points fly out from the middle of the grid and
+   land in order: 1 top-left, 2 bottom-left, 3 top-right, 4 bottom-right. Then the button pops in with a shine sweep.
+   No scroll-scrubbing: it plays once and the points stay put. Falls back to the plain static layout without JS. ---- */
+.pg-why__list { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
+.pg-why__list li:nth-child(1) { --fx: calc(50% + 7px);  --fy: calc(50% + 7px);  --fr: -8deg; }
+.pg-why__list li:nth-child(2) { --fx: calc(50% + 7px);  --fy: calc(-50% - 7px); --fr: 8deg; }
+.pg-why__list li:nth-child(3) { --fx: calc(-50% - 7px); --fy: calc(50% + 7px);  --fr: 8deg; }
+.pg-why__list li:nth-child(4) { --fx: calc(-50% - 7px); --fy: calc(-50% - 7px); --fr: -8deg; }
+@media (max-width: 560px) {
+  .pg-why__list { grid-auto-flow: row; grid-template-rows: none; }
+  .pg-why__list li:nth-child(n) { --fx: 0px; --fy: 36px; --fr: 0deg; }
+}
+@keyframes pgWhyFly {
+  0%   { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.45) rotate(var(--fr)); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pgWhyCta {
+  0%   { opacity: 0; transform: translateY(26px) scale(0.86); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pgWhyShine { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+@keyframes pgWhyNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes pgWhyText  { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+.pg-why__cta { position: relative; overflow: hidden; }
+.pg-why__cta::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+
+/* hidden until the card is in view (only when pg-why.js is running) */
+.pg-why__trust.pg-why-anim:not(.is-in) .pg-why__list li,
+.pg-why__trust.pg-why-anim:not(.is-in) .pg-why__cta,
+.pg-why__trust.pg-why-anim:not(.is-in) > div:first-child { opacity: 0; }
+
+.pg-why__trust.pg-why-anim.is-in > div:first-child { animation: pgWhyText 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li {
+  animation: pgWhyFly 0.95s cubic-bezier(0.2, 1.15, 0.3, 1) backwards;   /* backwards: held hidden during its delay, then free for hover */
+}
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(1) { animation-delay: 0.30s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(2) { animation-delay: 0.70s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(3) { animation-delay: 1.10s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(4) { animation-delay: 1.50s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta { animation: pgWhyCta 0.8s cubic-bezier(0.2, 1.2, 0.3, 1) 2.4s backwards; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta::after { animation: pgWhyShine 1.1s ease-in-out 3.1s 1 both; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta svg { animation: pgWhyNudge 1.8s ease-in-out 3.6s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-why__trust.pg-why-anim:not(.is-in) .pg-why__list li,
+  .pg-why__trust.pg-why-anim:not(.is-in) .pg-why__cta,
+  .pg-why__trust.pg-why-anim:not(.is-in) > div:first-child { opacity: 1; }
+  .pg-why__trust.pg-why-anim.is-in * , .pg-why__trust.pg-why-anim.is-in *::after { animation: none !important; }
+}

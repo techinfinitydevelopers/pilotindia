@@ -312,3 +312,54 @@ Rebuilt by `tools/about-us.mjs` (+ `pi-about.css/js`); original Divi article is 
 
 ### Contact page (2026-10-14)
 Rebuilt by `tools/contact-us.mjs` (+ `pi-contact.css/js`). Enquiry form posts to `/api/enquiry` -> leads storage (file "Enquiry: <topic>", topic/message columns) -> admin Leads. No outgoing email exists on this site. contact-us.html is still the page shell for `tools/products-page.mjs`, keep the block inside one `<article>`.
+
+### Product page (pg-product.js) carries over card content (2026-12-03)
+New model page hides the card, so anything living in the card must be moved in explicitly: product video (.pg-video, moved as a node so click-to-play keeps working) and Buy Now / Amazon pills (read from a.pg-buy__btn--buy). Evolution photo galleries: GALLERY map in pg-product.js, files in assets/img/evolution/. Client zip names HVLP-08 / HVLP-08 WC are swapped vs the page names. Local server: `node serve.mjs 8091`.
+
+### Legacy Series photo galleries (2026-12-04)
+Same mechanism as Evolution: GALLERY in pg-product.js maps card id -> `/assets/img/legacy/<id>-N.jpg` (3 each; `model-type-68-n` has 6, N then S). After adding photos rerun `python tools/product-crops.py <imgs.json>` (it scans assets/img/{evolution,legacy,products}). Thumb row wraps for 6 photos. Not pushed.
+
+- 2026-12-04: Office trust scene = pg-count.js v19: CV-70 bundle sits in hopper; each note is pulled through, falls into the front pocket, then glides left/right and stops at its corner as the point (band text). Rejected: drop-in, jog, pocket pile + white cards.
+- 2026-12-04 v20: note exit = flip down about top edge off the stacker wheels (rotateX 84->0, ease-in, rebound) per reference video rSYjVzjdhMY; then glide left/right.
+
+### Air Brush photo galleries (2026-12-04)
+GALLERY row `['airbrush', 2, [ab-10, ab-10-pro, ab-12, ab-12-pro, ab-15, ab-15-pro, ab-16-pro]]`, files assets/img/airbrush/<id>-1..2.jpg (unchanged). Client zip also had a group shot (AB 10,12,15) - unused. Not pushed.
+- 2026-12-04 v22: after swing-down, note tips forward face-down onto pocket front edges (EDGE 530, TIP 118, .is-back hides band), then slides off, flips up, goes left/right.
+- 2026-12-04 v23: exit = one smooth flow (swing down, lean 38deg on front edge, curved glide left/right). Face-down tip rejected.
+
+### Electric spray gun galleries (2026-12-04)
+GALLERY row `['electric', 2, ['e-88','tex-90']]`, assets/img/electric/. E-22 photo, E-88/TEX-90 mp4s unused. ASG-25 and GM500 (zips in Downloads) have no site page; user said wait for specs, not built.
+
+### Service gun galleries (2026-12-04)
+assets/img/service/<id>-N.jpg (ag-03, ag-16, fg-03, fg-17, pcg-01, og-03 x3; ubg-03, sbg-03-g, sbg-03-s x2). Zip's 9 mp4s unused. Local server rate-limits rapid headless loads (429): space out audit runs.
+
+### Pressure feed tank gallery (2026-12-04)
+One model card `model-pressure-feed-tanks`, photos in assets/img/tanks/. Downloads zip names get reused (OneDrive_2026-12-04.zip changed content): list a zip before assuming.
+- 2026-12-04: TYPE 59 N product hero only: Features replace figure tiles + chips, buttons once (hero). Flag LEAN (seg===type-59-n) in pg-product.js; widen to roll out.
+
+### Airless Electric + Pneumatic galleries (2026-12-04)
+One card each (model-electric-airless 6 photos, model-pneumatic-airless 3), folders assets/img/{electric,pneumatic}-airless/. Photos are 3648x5472 grey-backdrop studio shots (5-7 MB): product-crops.py studio_box() handles folders ending -airless; hero fetchpriority high, thumbs low. Pages model-electric-airless etc. only exist on electric-series / pneumatic-series.
+- 2026-12-04: 59 N hero polish (.pgp--lean): flat 500px photo card, 2x2 feature tiles. Technical-data options proposed to user (awaiting choice).
+
+### Electro hydraulic gallery (2026-12-04)
+Folder assets/img/electro-hydraulic-airless/ (3 photos). Page has two cards (model-electro-hydraulic and -copy); copy shares the original's list via GALLERY alias, no duplicate files. Zip spells PEH3034, page says PEH3043 (unresolved).
+- 2026-12-04: 59 N order = hero: buttons + areas; main: features tiles, video; spec panel right (no buttons).
+- 2026-12-04: 59 N area cards = photo-fill boxes 84px, names below, aligned to thumbs (hero align-items:end, txt margin-bottom -23px).
+- 2026-12-04: Amazon line under Buy Now (.pgp-buywrap) on ALL product pages (js v26, css v25). Rest of 59 N layout still 59 N only.
+
+### About Us factory cards (2026-12-04)
+Three cards same height via pi-about.css block at the 3-column rule (clamp 260-340px, object-fit cover). Captions short. Edit tools/about-us.mjs and the built page together (the generator writes pages/about-us.html).
+
+### About Us story copy (2026-12-04)
+"Our story" is one short paragraph now (user asked for less text). Keep About Us edits in tools/about-us.mjs and the built page in step.
+
+### About Us story spacing (2026-12-04)
+.pa-story padding clamp(32-56px) top / clamp(24-40px) bottom; body padding-top 23px aligns paragraph with headline top at >=861px.
+- 2026-12-04: 59 N layout is now ALL product pages (LEAN=true, js v28 css v27); solo-body fallbacks for no-spec / no-feature models. Undo: LEAN = seg===type-59-n.
+
+### About Us container width (2026-12-04)
+.pa-wrap and .pa-net .pa-wrap now full width minus clamp(32px,4vw,64px) gutter (no 1240px cap). User asked to remove empty left/right space.
+- 2026-12-04: grouped Technical Data cards built on 59 N only (GROUPED flag); awaiting user OK to roll out. Regex backslashes lost via heredoc -> verify file text.
+
+### Studio photo fill (2026-12-04)
+Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance < 205 product bounds; CSS .pgp-studio img brightens the photo so the backdrop blends into the card. Do not replace with white-backdrop logic.

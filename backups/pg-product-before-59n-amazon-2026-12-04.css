@@ -1,0 +1,208 @@
+/* Product page layout for one model (2026-11-24), built by assets/js/pg-product.js. Light page, white cards, black + orange,
+   DM Sans italic headings. The model's own card (pg-series.css "pg-view-model") is hidden while this page is on. */
+body.pgp-on .pg-prod.is-shown, body.pgp-on .pg-crumb, body.pgp-on .pg-pager { display: none !important; }
+html:has(body.pgp-on), body.pgp-on { overflow-x: clip !important; }
+body.pgp-on { background: #f7f5f1 !important; }
+
+.pgp {
+  --ink: #111114; --mut: #62626b; --line: rgba(17, 17, 20, 0.1); --acc: var(--pi-accent, #f58634); --card: #fff; --soft: #f7f5f1;
+  max-width: 1280px; margin: 0 auto; padding: 118px 40px 70px; color: var(--ink); font-family: var(--pi-font-body, "Open Sans", system-ui, sans-serif);
+}
+.pgp *, .pgp *::before, .pgp *::after { box-sizing: border-box; }
+.pgp a { text-decoration: none; }
+.pgp-i { width: 22px; height: 22px; flex: none; }
+.pgp-i--sm { width: 18px; height: 18px; }
+
+/* breadcrumb */
+.pgp-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--mut); margin-bottom: 26px; }
+.pgp-crumb a { color: var(--mut); } .pgp-crumb a:hover { color: var(--acc); }
+.pgp-crumb i { font-style: normal; opacity: 0.5; } .pgp-crumb span { color: var(--ink); font-weight: 600; }
+
+/* hero */
+.pgp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 56px; align-items: center; }
+.pgp-chip { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(245, 134, 52, 0.12); color: #b4570f; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
+.pgp-title { margin: 16px 0 6px; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 6.2vw, 88px); line-height: 0.96; letter-spacing: -0.03em; color: var(--ink); }
+.pgp-sub { margin: 0 0 26px; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 700; font-size: clamp(18px, 2vw, 24px); color: var(--acc); }
+.pgp-figs { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pgp-figs li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.pgp-figs b { font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; }
+.pgp-figs small { font-size: 13px; font-weight: 600; color: var(--mut); margin-left: 6px; font-style: normal; letter-spacing: 0; }
+.pgp-figs span { font-size: 13px; color: var(--mut); }
+.pgp-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
+.pgp-apps { margin-bottom: 28px; }
+.pgp-apps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pgp-apps li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.pgp-apps img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.pgp-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.pgp-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 24px; border-radius: 999px; font-size: 16px; font-weight: 700; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; cursor: pointer; border: 1.5px solid transparent; font-family: inherit; }
+.pgp-btn:hover { transform: translateY(-2px); }
+.pgp-btn--dark { background: var(--ink); color: #fff !important; padding-left: 8px; box-shadow: 0 14px 28px -16px rgba(17, 17, 20, 0.7); }
+.pgp-btn__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: var(--ink); }
+.pgp-btn__ic svg { width: 20px; height: 20px; }
+.pgp-btn em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.pgp-btn--line { background: #fff; color: var(--ink) !important; border-color: var(--ink); } .pgp-btn--line:hover { background: var(--ink); color: #fff !important; }
+.pgp-btn--solid { background: var(--acc); color: var(--ink) !important; box-shadow: 0 14px 28px -16px rgba(245, 134, 52, 0.9); } .pgp-btn--solid:hover { background: #ff9a52; }
+.pgp-btn svg { width: 20px; height: 20px; }
+
+/* picture card */
+.pgp-card::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(17, 17, 20, 0.16), transparent 70%); }
+.pgp-card img { position: relative; z-index: 1; }
+.pgp-card { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 0.92; border-radius: 28px; background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f1eee8 70%, #e9e5dd 100%); border: 1px solid var(--line); box-shadow: 0 40px 70px -46px rgba(17, 17, 20, 0.5); padding: 30px; }
+.pgp-card img { max-width: 92%; max-height: 92%; object-fit: contain; mix-blend-mode: multiply; }
+.pgp-arrow { position: absolute; top: 50%; width: 46px; height: 46px; margin-top: -23px; display: grid; place-items: center; border-radius: 50%; background: rgba(17, 17, 20, 0.78); color: #fff !important; transition: background 0.2s ease, transform 0.2s ease; }
+.pgp-arrow:hover { background: var(--acc); color: var(--ink) !important; transform: scale(1.06); }
+.pgp-arrow svg { width: 22px; height: 22px; } .pgp-arrow--l { left: 18px; } .pgp-arrow--r { right: 18px; }
+.pgp-count { position: absolute; left: 22px; bottom: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: var(--mut); }
+
+/* features + spec card */
+.pgp-body { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; margin-top: 72px; }
+.pgp-h2 { margin: 0 0 22px; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; line-height: 1.05; }
+.pgp-h2--c { text-align: center; } .pgp-h2 span { color: var(--acc); }
+.pgp-main .pgp-h2:not(:first-child) { margin-top: 54px; }
+.pgp-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pgp-feats li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.pgp-feats__ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(245, 134, 52, 0.13); color: #c45f10; }
+.pgp-areas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.pgp-areas li { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 126px; padding: 16px 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; font-size: 14px; font-weight: 600; text-align: center; }
+.pgp-areas img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+
+.pgp-spec { position: sticky; top: 112px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -44px rgba(17, 17, 20, 0.5); }
+.pgp-spec__hd { display: flex; align-items: center; gap: 14px; padding: 18px 22px; background: var(--ink); color: #fff; }
+.pgp-spec__ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--acc); color: var(--ink); } .pgp-spec__ic svg { width: 22px; height: 22px; }
+.pgp-spec__hd small { display: block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.pgp-spec__hd b { font-size: 17px; font-weight: 700; }
+.pgp-spec dl { margin: 0; padding: 4px 22px 6px; }
+.pgp-spec dl > div { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pgp-spec dl > div:last-child { border-bottom: 0; }
+.pgp-spec dt { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--mut); line-height: 1.35; }
+.pgp-spec dt svg { color: var(--acc); }
+.pgp-spec dd { margin: 0; flex: none; max-width: 42%; text-align: right; font-size: 16px; font-weight: 700; }
+.pgp-spec__ft { display: grid; gap: 10px; padding: 8px 22px 22px; } .pgp-spec__ft .pgp-btn { justify-content: center; }
+.pgp-spec__ft .pgp-btn--dark { padding-left: 8px; }
+
+/* related */
+.pgp-rel { margin-top: 90px; }
+.pgp-rel__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.pgp-rel__card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--ink) !important; padding: 14px 14px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.pgp-rel__card:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -34px rgba(17, 17, 20, 0.5); }
+.pgp-rel__img { padding: 14px; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 0.8; border-radius: 16px; background: radial-gradient(ellipse at 50% 40%, #fff, #efece5); overflow: hidden; }
+.pgp-rel__img img { width: 80%; height: 80%; object-fit: contain; mix-blend-mode: multiply; }
+.pgp-rel__card b { font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 22px; padding: 0 6px; }
+.pgp-rel__card small { font-size: 14px; color: var(--mut); padding: 0 6px; margin-top: -6px; }
+.pgp-rel__card .pgp-chip { margin: 6px 6px 0; }
+
+/* get in touch */
+.pgp-touch { margin-top: 90px; }
+.pgp-touch__hd p { margin: -8px auto 30px; max-width: 560px; text-align: center; color: var(--mut); font-size: 16px; }
+.pgp-form, .pgp-done { max-width: 880px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: 0 30px 60px -46px rgba(17, 17, 20, 0.45); }
+.pgp-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pgp-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.pgp-form label i { color: var(--acc); font-style: normal; }
+.pgp-form .is-wide { grid-column: 1 / -1; }
+.pgp-form input:not([type="checkbox"]), .pgp-form textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #fbfaf8; font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.pgp-form input[readonly] { background: #f1eee8; color: var(--mut); }
+.pgp-form input:focus, .pgp-form textarea:focus { border-color: var(--acc); box-shadow: 0 0 0 4px rgba(245, 134, 52, 0.16); background: #fff; }
+.pgp-form textarea { resize: vertical; min-height: 110px; }
+.pgp-form em { font-style: normal; font-size: 12px; font-weight: 600; color: #c2271d; min-height: 0; }
+.pgp-form .is-bad input:not([type="checkbox"]), .pgp-form .is-bad textarea { border-color: #c2271d; }
+.pgp-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.pgp-consent { flex-direction: row !important; align-items: center; flex-wrap: wrap; gap: 10px !important; margin: 18px 0 20px; font-weight: 500 !important; font-size: 14px !important; }
+.pgp-consent input { width: 18px; height: 18px; accent-color: var(--acc); } .pgp-consent a { color: #b4570f; text-decoration: underline; } .pgp-consent em { flex-basis: 100%; }
+.pgp-send { width: 100%; justify-content: center; font-size: 17px; }
+.pgp-form.is-busy .pgp-send { opacity: 0.6; pointer-events: none; }
+.pgp-status { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--mut); text-align: center; min-height: 20px; } .pgp-status.is-bad { color: #c2271d; }
+.pgp-done { text-align: center; } .pgp-done h3 { margin: 0 0 6px; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 30px; } .pgp-done p { margin: 0; color: var(--mut); }
+
+@media (max-width: 1000px) {
+  .pgp { padding: 104px 22px 56px; }
+  .pgp-hero { grid-template-columns: 1fr; gap: 30px; }
+  .pgp-hero__pic { order: -1; }
+  .pgp-body { grid-template-columns: 1fr; gap: 36px; margin-top: 50px; }
+  .pgp-spec { position: static; }
+  .pgp-rel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pgp { padding: 96px 16px 44px; }
+  .pgp-card { aspect-ratio: 1 / 1; padding: 20px; border-radius: 22px; }
+  .pgp-arrow { width: 40px; height: 40px; margin-top: -20px; } .pgp-arrow--l { left: 10px; } .pgp-arrow--r { right: 10px; }
+  .pgp-figs b { font-size: 25px; }
+  .pgp-btn { width: 100%; justify-content: center; } .pgp-btn--dark { justify-content: flex-start; padding-right: 16px; } .pgp-btn--dark em { margin-left: auto; }
+  .pgp-feats { grid-template-columns: 1fr; }
+  .pgp-areas li { width: calc(50% - 7px); }
+  .pgp-spec dd { max-width: 48%; font-size: 15px; }
+  .pgp-rel { margin-top: 64px; } .pgp-rel__grid { grid-template-columns: 1fr; gap: 16px; } .pgp-rel__img { aspect-ratio: 1 / 0.6; }
+  .pgp-touch { margin-top: 64px; }
+  .pgp-form, .pgp-done { padding: 20px 16px; border-radius: 20px; }
+  .pgp-form__grid { grid-template-columns: 1fr; }
+}
+/* the theme indents lists and list items: keep ours flush */
+.pgp ul, .pgp ol { margin-left: 0; padding-left: 0; list-style: none; }
+.pgp li { margin-left: 0; margin-right: 0; }
+.pgp .pgp-figs li, .pgp .pgp-feats li, .pgp .pgp-areas li, .pgp .pgp-apps li { margin-top: 0; margin-bottom: 0; }
+
+/* ---- 2026-12-03: photo thumbnails, Buy Now pill, "Available on amazon", product video ---- */
+.pgp-hero__pic { min-width: 0; }
+.pgp-thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }  /* wraps: TYPE 68 N has 6 photos */
+.pgp-thumb { flex: 0 0 auto; width: 84px; height: 84px; padding: 6px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.pgp-thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; }
+.pgp-thumb:hover { transform: translateY(-2px); border-color: var(--mut); }
+.pgp-thumb.is-on { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(245, 134, 52, 0.2); }
+.pgp-thumb:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pgp-btn--buy { background: linear-gradient(135deg, #ed3338 0%, #c0282c 100%); color: #fff !important; border-color: transparent; box-shadow: 0 12px 26px -14px rgba(237, 51, 56, 0.75); }
+.pgp-btn--buy:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(237, 51, 56, 0.8); }
+.pgp-btn--buy span { font-size: 16px; line-height: 1; }
+p.pgp-on {  /* p only: body.pgp-on is the page flag */ display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 13px; color: var(--mut); }
+p.pgp-on a { display: inline-flex; } p.pgp-on .pg-buy__logo { width: 64px; height: 21px; }
+.pgp-spec__ft p.pgp-on { justify-content: center; margin-top: 2px; }
+.pgp-vid { margin-top: 72px; }
+.pgp-vid__box { display: grid; gap: 22px; max-width: 980px; }
+.pgp-vid .pg-video { position: relative; width: 100%; border-radius: 26px; overflow: hidden; background: #0a0a0a; box-shadow: 0 30px 60px -40px rgba(17, 17, 20, 0.6); }
+.pgp-vid .pg-video .et_pb_video, .pgp-vid .pg-video .et_pb_video_slider { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #0a0a0a; }
+.pgp-vid .pg-video .et_pb_video_box, .pgp-vid .pg-video .et_pb_video_slider .et_pb_slide_video { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) {
+  .pgp-thumb { width: calc((100% - 24px) / 3); height: auto; aspect-ratio: 1 / 1; }
+  .pgp-vid { margin-top: 48px; } .pgp-vid .pg-video { border-radius: 18px; }
+}
+
+/* arrows are photo buttons now (2026-12-03) */
+button.pgp-arrow { border: 0; padding: 0; cursor: pointer; font: inherit; z-index: 2; }
+/* product photos are cropped to the product at display time (pg-product.js fitImg/place; files untouched) */
+.pgp-fit { position: relative; display: block; overflow: hidden; flex: none; }
+.pgp-fit img { position: absolute !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; mix-blend-mode: multiply; }
+.pgp-card { padding: 22px; }
+.pgp-thumb { padding: 8px; } .pgp-thumb .pgp-fit { border-radius: 8px; }
+/* fewer than 3 related models: keep them centred instead of left-aligned with an empty right side */
+.pgp-rel__grid--1 { grid-template-columns: minmax(0, 360px); justify-content: center; }
+.pgp-rel__grid--2 { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
+@media (max-width: 640px) { .pgp-rel__grid--1, .pgp-rel__grid--2 { grid-template-columns: 1fr; } }
+.pgp-spec:not(:has(dl)) .pgp-spec__ft { padding-top: 22px; }
+.pgp-main .pgp-vid { margin-top: 44px; } .pgp-main .pgp-vid__box { max-width: none; }
+
+/* TYPE 59 N hero (2026-12-04): buttons + application cards in the hero, feature tiles below; flat smaller photo card, no shadows */
+.pgp--lean .pgp-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 44px; }
+.pgp--lean .pgp-card { aspect-ratio: 1 / 0.9; padding: 18px; border-radius: 24px; background: #f3f1ec; box-shadow: none; }
+.pgp--lean .pgp-card::after { display: none; }
+.pgp--lean .pgp-heroareas { margin-top: 30px; }
+.pgp--lean .pgp-heroareas .pgp-label { display: block; margin-bottom: 12px; }
+/* each application is a photo card (the photo fills the whole box, same height as the photo thumbnails opposite); its name sits below the outline */
+.pgp--lean .pgp-heroareas .pgp-areas { flex-wrap: nowrap; gap: 12px; }
+.pgp--lean .pgp-heroareas .pgp-areas li { position: relative; flex: 1 1 0; width: auto; min-width: 0; height: 84px; padding: 0; gap: 0; border-radius: 16px; overflow: visible; background: #fff; }
+.pgp--lean .pgp-heroareas .pgp-areas img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border-radius: 15px; object-fit: cover; }
+.pgp--lean .pgp-heroareas .pgp-areas li span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.2; }
+@media (min-width: 901px) {
+  .pgp--lean .pgp-hero { align-items: end; }                         /* the application cards line up with the photo thumbnails opposite */
+  .pgp--lean .pgp-hero__txt { margin-bottom: -23px; }                /* the names hang below the cards, so the cards (not the names) sit on the thumbnails' line */
+}
+.pgp--lean .pgp-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: pgf; }
+.pgp--lean .pgp-feats li { position: relative; counter-increment: pgf; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 136px; padding: 20px 20px 22px; border: 0; border-radius: 20px; background: var(--soft); font-size: 16px; line-height: 1.3; transition: transform 0.25s ease, background 0.25s ease; }
+.pgp--lean .pgp-feats li::after { content: counter(pgf, decimal-leading-zero); position: absolute; top: 18px; right: 20px; font: 800 13px/1 var(--pi-font-heading, "DM Sans", system-ui, sans-serif); letter-spacing: 0.1em; color: rgba(17, 17, 20, 0.26); }
+.pgp--lean .pgp-feats li:hover { transform: translateY(-3px); background: #fdf0e3; }
+.pgp--lean .pgp-feats__ic { width: 46px; height: 46px; border-radius: 50%; background: var(--acc); color: var(--ink); box-shadow: 0 10px 20px -12px rgba(245, 134, 52, 0.9); }
+.pgp--lean .pgp-feats__ic svg { width: 22px; height: 22px; }
+@media (max-width: 900px) { .pgp--lean .pgp-hero { grid-template-columns: 1fr; gap: 30px; } .pgp--lean .pgp-card { aspect-ratio: 1 / 0.9; } }
+@media (max-width: 520px) {
+  .pgp--lean .pgp-heroareas .pgp-areas { flex-wrap: wrap; row-gap: 40px; gap: 10px; row-gap: 40px; } .pgp--lean .pgp-heroareas .pgp-areas li { flex: 0 0 calc((100% - 20px) / 3); height: 76px; } .pgp--lean .pgp-heroareas { margin-bottom: 30px; }
+  .pgp--lean .pgp-feats { grid-template-columns: 1fr; } .pgp--lean .pgp-feats li { flex-direction: row; align-items: center; min-height: 0; padding: 14px 16px; } .pgp--lean .pgp-feats li::after { display: none; }
+  .pgp--lean .pgp-card { aspect-ratio: 1 / 1; }
+}

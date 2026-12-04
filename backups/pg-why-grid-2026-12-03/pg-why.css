@@ -1,0 +1,394 @@
+/* ==========================================================================
+   Pilot India - "Why choose a Pilot spray gun" (spray-guns page), 2026-11-18
+
+   Was: a heading, an intro and four icon + paragraph features on the left, the dark "Why professionals trust Pilot"
+   box on the right. Now: heading and intro, then the four features as photo cards (picture and title first; the
+   original paragraph slides up on hover / focus, and shows as a short preview on touch screens), then the trust
+   box full width underneath. Same words as before; the photos are the site's own.
+   ========================================================================== */
+
+.pg-why {
+  --w-ink: #111114;
+  --w-text: #4d4f55;
+  --w-accent: var(--pi-accent, #f58634);
+  padding: clamp(48px, 6vw, 88px) 16px;
+  background: #fff;
+  color: var(--w-ink);
+  font-family: var(--pi-font-body, system-ui, sans-serif);
+}
+.pg-why__wrap { max-width: 1240px; margin: 0 auto; }
+
+/* ---- heading + intro: side by side on wide screens ---- */
+.pg-why__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+.pg-why__h2 {
+  margin: 0;
+  font-family: var(--pi-font-heading, system-ui, sans-serif);
+  font-style: italic;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--w-ink);
+}
+.pg-why__h2 span { color: var(--w-accent); }
+.pg-why__h2 span.is-end { display: block; }
+.pg-why__lead { margin: 0; max-width: 56ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7; color: var(--w-text); }
+
+/* ---- the four photo cards ---- */
+.pg-why__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg-why__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: 24px;
+  background: #0a0a0a;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 24px 40px -30px rgba(17, 17, 20, 0.55);
+}
+.pg-why__card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+/* dark at the bottom so the words read on any photo */
+.pg-why__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 30%, rgba(10, 10, 10, 0.55) 60%, rgba(10, 10, 10, 0.92) 100%);
+  transition: background 0.5s ease;
+}
+.pg-why__n {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.pg-why__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 20px 22px;
+}
+.pg-why__card h3 {
+  margin: 0;
+  font-family: var(--pi-font-heading, system-ui, sans-serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.pg-why__card h3::after {                /* accent rule that grows on hover */
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: var(--w-accent);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pg-why__more { max-height: 0; overflow: hidden; transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1); }   /* opens on hover */
+.pg-why__card p {
+  margin: 0;
+  padding-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease 0.05s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .pg-why__card:hover img, .pg-why__card:focus-visible img { transform: scale(1.09); }
+  .pg-why__card:hover::after, .pg-why__card:focus-visible::after { background: linear-gradient(180deg, rgba(10, 10, 10, 0.15) 0%, rgba(10, 10, 10, 0.7) 45%, rgba(10, 10, 10, 0.95) 100%); }
+  .pg-why__card:hover .pg-why__more, .pg-why__card:focus-visible .pg-why__more { max-height: 14em; }
+  .pg-why__card:hover p, .pg-why__card:focus-visible p { opacity: 1; transform: none; }
+  .pg-why__card:hover h3::after, .pg-why__card:focus-visible h3::after { width: 64px; }
+}
+.pg-why__card:focus-visible { box-shadow: 0 0 0 3px var(--w-accent), 0 24px 40px -30px rgba(17, 17, 20, 0.55); }
+
+
+/* ---- tablets: two by two ---- */
+@media (max-width: 1024px) {
+  .pg-why__head { grid-template-columns: 1fr; align-items: start; }
+  .pg-why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-why__card { aspect-ratio: 5 / 4; }
+}
+/* touch screens: the paragraph is always there, as a short preview */
+@media (hover: none) {
+  .pg-why__more { max-height: none; }
+  .pg-why__card p { opacity: 1; transform: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+/* ---- phones: the cards in a row to swipe through ---- */
+@media (max-width: 640px) {
+  .pg-why { padding-left: 0; padding-right: 0; }
+  .pg-why__head { margin-left: 16px; margin-right: 16px; }
+  .pg-why__grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 16px 6px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .pg-why__grid::-webkit-scrollbar { display: none; }
+  .pg-why__card { flex: 0 0 80%; aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-why__card img, .pg-why__more, .pg-why__card p, .pg-why__card h3::after { transition: none !important; }
+}
+
+/* ---- a card whose picture is a cut-out product (power tools): on a dark, softly lit background ---- */
+.pg-why__card--product { background: radial-gradient(90% 70% at 50% 34%, #4a3220 0%, #1a1511 60%, #0a0a0a 100%); }
+.pg-why__card--product img { object-fit: contain; padding: 12% 10% 40%; box-sizing: border-box; transform: none; }
+@media (hover: hover) { .pg-why__card--product:hover img, .pg-why__card--product:focus-visible img { transform: scale(1.06); } }
+
+/* ==========================================================================
+   "Why professionals trust Pilot" (2026-11-19): minimal, on the section's own white, in the site's style.
+   A hairline above. Left: the heading in the same format as the other section headings (uppercase italic, the key
+   words in orange), the text, and the site's black pill button with the orange arrow disc. Right: the four points as a
+   quiet numbered list split by hairlines (the check icons stay in the markup but are not shown).
+   ========================================================================== */
+.pg-why__trust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  margin-top: clamp(48px, 6vw, 88px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid rgba(17, 17, 20, 0.12);
+  color: var(--w-ink);
+}
+.pg-why__trust h3 {
+  margin: 0 0 18px;
+  font-family: var(--pi-font-heading, system-ui, sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--w-ink);
+}
+.pg-why__trust h3 span { display: block; color: var(--w-accent); }
+.pg-why__trust p { margin: 0; max-width: 54ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7; color: var(--w-text); }
+.pg-why__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 999px;
+  background: var(--w-ink);
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.pg-why__cta svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 11px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--w-accent);
+  color: #111114;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pg-why__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(17, 17, 20, 0.55); }
+.pg-why__cta:hover svg { transform: translateX(3px) rotate(-8deg); }
+
+/* the four points */
+.pg-why__list { margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: pgtrust; border-top: 1px solid rgba(17, 17, 20, 0.12); }
+.pg-why__list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0;
+  padding: 20px 4px;
+  border-bottom: 1px solid rgba(17, 17, 20, 0.12);
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--w-ink);
+  counter-increment: pgtrust;
+  transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pg-why__list li::marker { content: none; }
+.pg-why__list li::before {
+  content: counter(pgtrust, decimal-leading-zero);
+  color: var(--w-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.pg-why__list li svg { display: none; }
+@media (hover: hover) { .pg-why__list li:hover { padding-left: 14px; } }
+
+/* the points rise in, one after another, as they scroll into view (where the browser can tie it to scrolling) */
+@supports (animation-timeline: view()) {
+  @keyframes pgTrustIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .pg-why__list li { animation: pgTrustIn linear both; animation-timeline: view(); animation-range: entry 10% entry 60%; }
+  .pg-why__list li:nth-child(2) { animation-range: entry 16% entry 66%; }
+  .pg-why__list li:nth-child(3) { animation-range: entry 22% entry 72%; }
+  .pg-why__list li:nth-child(4) { animation-range: entry 28% entry 78%; }
+}
+
+@media (max-width: 1024px) {
+  .pg-why__trust { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .pg-why__trust { margin: 48px 16px 0; padding-top: 36px; }
+  .pg-why__list li { grid-template-columns: 40px minmax(0, 1fr); padding: 16px 2px; font-size: 16px; }
+  .pg-why__cta { display: flex; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-why__list li { animation: none !important; transition: none !important; }
+  .pg-why__cta, .pg-why__cta svg { transition: none !important; }
+}
+
+/* ---- "Why professionals trust Pilot", redesign 2026-11-19 (b): a warm card with a ghost TRUST watermark; text and CTA on
+   the left, the four points as numbered tiles on the right that lift on hover. Same markup and words. ---- */
+.pg-why__trust {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center;
+  margin-top: clamp(28px, 4vw, 48px); padding: clamp(28px, 4.4vw, 64px);
+  border: 1px solid rgba(245, 134, 52, 0.22); border-radius: 32px;
+  background: radial-gradient(120% 140% at 100% 0%, #fff3e8 0%, #fbf7f2 45%, #f7f5f1 100%);
+}
+.pg-why__trust::after {
+  content: "TRUST"; position: absolute; z-index: -1; right: -2%; bottom: -14%;
+  font-family: var(--pi-font-heading, system-ui, sans-serif); font-style: italic; font-weight: 800;
+  font-size: clamp(120px, 17vw, 260px); line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(245, 134, 52, 0.16); pointer-events: none;
+}
+.pg-why__trust > div { display: block; }
+.pg-why__trust > div:last-child { display: flex; flex-direction: column; gap: 22px; }
+.pg-why__trust p { margin-top: 16px; }
+.pg-why__list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 0 !important; }
+.pg-why__list li {
+  position: relative; display: flex !important; flex-direction: column; justify-content: flex-end; gap: 10px;
+  min-height: 132px; margin: 0 !important; padding: 20px 20px 22px !important;
+  border: 1px solid rgba(17, 17, 20, 0.08) !important; border-radius: 20px; background: #fff;
+  box-shadow: 0 18px 34px -28px rgba(17, 17, 20, 0.35);
+  font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--w-ink);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.pg-why__list li::before {
+  position: absolute; top: 16px; left: 20px;
+  font-family: var(--pi-font-heading, system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 34px; line-height: 1;
+  color: var(--w-accent);
+}
+.pg-why__list li::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 3px; border-radius: 3px; background: var(--w-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.pg-why__list li:hover { transform: translateY(-4px); border-color: rgba(245, 134, 52, 0.45) !important; box-shadow: 0 26px 40px -26px rgba(17, 17, 20, 0.4); }
+.pg-why__list li:hover::after { transform: scaleX(1); }
+.pg-why__cta { align-self: flex-start; }
+@media (max-width: 1024px) { .pg-why__trust { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pg-why__list { grid-template-columns: 1fr; }
+  .pg-why__list li { min-height: 0; padding: 18px 18px 18px 72px !important; justify-content: center; }
+  .pg-why__list li::before { top: 50%; transform: translateY(-50%); font-size: 28px; }
+  .pg-why__trust::after { font-size: 120px; bottom: -6%; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-why__list li, .pg-why__list li::after { transition: none; } }
+
+/* ---- "Why professionals trust Pilot": choreographed entrance (2026-12-02) ----
+   When the card scrolls into view (once, via pg-why.js adds .is-in) the four points fly out from the middle of the grid and
+   land in order: 1 top-left, 2 bottom-left, 3 top-right, 4 bottom-right. Then the button pops in with a shine sweep.
+   No scroll-scrubbing: it plays once and the points stay put. Falls back to the plain static layout without JS. ---- */
+.pg-why__list { grid-auto-flow: column; grid-template-rows: repeat(2, auto); }
+.pg-why__list li:nth-child(1) { --fx: calc(50% + 7px);  --fy: calc(50% + 7px);  --fr: -8deg; }
+.pg-why__list li:nth-child(2) { --fx: calc(50% + 7px);  --fy: calc(-50% - 7px); --fr: 8deg; }
+.pg-why__list li:nth-child(3) { --fx: calc(-50% - 7px); --fy: calc(50% + 7px);  --fr: 8deg; }
+.pg-why__list li:nth-child(4) { --fx: calc(-50% - 7px); --fy: calc(-50% - 7px); --fr: -8deg; }
+@media (max-width: 560px) {
+  .pg-why__list { grid-auto-flow: row; grid-template-rows: none; }
+  .pg-why__list li:nth-child(n) { --fx: 0px; --fy: 36px; --fr: 0deg; }
+}
+@keyframes pgWhyFly {
+  0%   { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.45) rotate(var(--fr)); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pgWhyCta {
+  0%   { opacity: 0; transform: translateY(26px) scale(0.86); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pgWhyShine { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+@keyframes pgWhyNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes pgWhyText  { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+.pg-why__cta { position: relative; overflow: hidden; }
+.pg-why__cta::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+
+/* hidden until the card is in view (only when pg-why.js is running) */
+.pg-why__trust.pg-why-anim:not(.is-in) .pg-why__list li,
+.pg-why__trust.pg-why-anim:not(.is-in) .pg-why__cta,
+.pg-why__trust.pg-why-anim:not(.is-in) > div:first-child { opacity: 0; }
+
+.pg-why__trust.pg-why-anim.is-in > div:first-child { animation: pgWhyText 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li {
+  animation: pgWhyFly 0.95s cubic-bezier(0.2, 1.15, 0.3, 1) backwards;   /* backwards: held hidden during its delay, then free for hover */
+}
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(1) { animation-delay: 0.30s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(2) { animation-delay: 0.70s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(3) { animation-delay: 1.10s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__list li:nth-child(4) { animation-delay: 1.50s; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta { animation: pgWhyCta 0.8s cubic-bezier(0.2, 1.2, 0.3, 1) 2.4s backwards; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta::after { animation: pgWhyShine 1.1s ease-in-out 3.1s 1 both; }
+.pg-why__trust.pg-why-anim.is-in .pg-why__cta svg { animation: pgWhyNudge 1.8s ease-in-out 3.6s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-why__trust.pg-why-anim:not(.is-in) .pg-why__list li,
+  .pg-why__trust.pg-why-anim:not(.is-in) .pg-why__cta,
+  .pg-why__trust.pg-why-anim:not(.is-in) > div:first-child { opacity: 1; }
+  .pg-why__trust.pg-why-anim.is-in * , .pg-why__trust.pg-why-anim.is-in *::after { animation: none !important; }
+}

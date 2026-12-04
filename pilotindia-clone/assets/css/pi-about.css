@@ -19,7 +19,7 @@
 .pi-about ul, .pi-about ol { list-style: none; }
 .pi-about li::before, .pi-about li::marker { content: none; }
 .pi-about img { display: block; max-width: 100%; }
-.pa-wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+.pa-wrap { width: calc(100% - clamp(32px, 4vw, 64px)); margin-inline: auto; }   /* full width with a small gutter (was capped at 1240px) */
 
 .pa-eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--pa-acc); }
 .pa-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 2px; margin: 0 12px 4px 0; background: currentColor; vertical-align: middle; }
@@ -76,7 +76,7 @@
 .pa-tray__list span:not([data-count]) { display: block; margin-top: 6px; font-size: 13px; color: var(--pa-text); }
 
 /* ---------- story ---------- */
-.pa-story { padding: clamp(56px, 8vw, 112px) 0 clamp(48px, 6vw, 88px); }
+.pa-story { padding: clamp(32px, 4vw, 56px) 0 clamp(24px, 3vw, 40px); }
 .pa-story__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
 .pa-rule { display: block; width: 44px; height: 3px; margin-top: 22px; border-radius: 3px; background: var(--pa-acc); transform-origin: left; }
 .pa-story__body { display: grid; gap: 22px; }
@@ -102,7 +102,7 @@
 
 /* ---------- network (dark) ---------- */
 .pa-net { margin-inline: clamp(12px, 2.2vw, 32px); padding: clamp(32px, 4.4vw, 56px) 0; background: var(--pa-ink); color: #fff; border-radius: var(--pa-r); }
-.pa-net .pa-wrap { width: min(1180px, 100% - clamp(32px, 6vw, 80px)); }
+.pa-net .pa-wrap { width: calc(100% - clamp(32px, 4vw, 64px)); }
 .pa-net__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
 .pa-net__lead { max-width: 52ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.7; color: rgba(255,255,255,.7); }
 .pa-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3vw, 32px); }
@@ -218,7 +218,7 @@
 /* Our story: the first line of the text lines up with the first line of the headline (the headline sits under the eyebrow).
    Side-by-side layout only; below 861px the two stack. */
 @media (min-width: 861px) {
-  .pa-story__body { padding-top: 32px; }
+  .pa-story__body { padding-top: 23px; }   /* first line of the text sits level with the top of the headline */
 }
 
 /* export globe (assets/js/pi-globe.js); the pills are the no-JS fallback */
@@ -241,10 +241,11 @@
 /* ---- facility photos and range cards shown whole (2026-10-15) ----
    The tall left slot cut 40% off a landscape photo and the parallax zoom trimmed every photo's top and bottom.
    Three photos side by side, each at its own proportions; the range card pictures fit inside their tile. */
-.pa-fac__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; align-items: start; }
-.pa-shot, .pa-shot--a { grid-row: auto; height: auto; }
-.pa-shot img { position: static; inset: auto; display: block; width: 100%; height: auto; object-fit: contain; translate: none !important; }
-@media (max-width: 767px) { .pa-fac__grid { grid-template-columns: 1fr; } .pa-shot, .pa-shot--a { height: auto; } }
+.pa-fac__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; align-items: stretch; }
+.pa-shot, .pa-shot--a { grid-row: auto; height: clamp(260px, 24vw, 340px); }
+.pa-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; translate: none !important; }
+.pa-shot figcaption { font-size: 13px; line-height: 1.3; padding: 32px 16px 14px; }
+@media (max-width: 767px) { .pa-fac__grid { grid-template-columns: 1fr; } .pa-shot, .pa-shot--a { height: clamp(220px, 60vw, 300px); } }
 /* range card pictures: absolutely placed so the 82% box always resolves inside the square tile */
 .pa-card__img { position: relative; }
 .pa-card__img img { position: absolute; inset: 9%; width: 82%; height: 82%; max-width: none; max-height: none; object-fit: contain; }

@@ -73,3 +73,20 @@
 }
 /* the theme makes <body> overflow-x:hidden on phones, which turns it into a scroll container and breaks the pin: clip does not */
 body:has(.pg-count.is-on) { overflow-x: clip !important; overflow-y: visible !important; }
+
+/* 2026-12-04 (b): the stacker pocket's front supports, cut from the same photo and laid over the counted notes, so the notes sit
+   INSIDE the pocket; and the four points as cards beside the machine (they appear as each note is counted) */
+.pg-count__front { position: absolute; z-index: 50; pointer-events: none; will-change: transform; }
+.pg-count__front img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; display: block; -webkit-user-drag: none; user-select: none; }
+.pg-count__pt {
+  position: absolute; z-index: 55; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 20px 14px 16px;
+  border-radius: 18px; background: #fff; border: 1px solid rgba(17, 17, 20, 0.08); border-left: 4px solid var(--c-acc);
+  box-shadow: 0 22px 40px -28px rgba(17, 17, 20, 0.55); opacity: 0; transform-origin: 50% 0; will-change: transform, opacity; text-align: left;
+}
+.pg-count__pt b { flex: none; display: grid; place-items: center; min-width: 40px; height: 32px; padding: 0 8px; border-radius: 999px; background: var(--c-acc); color: #111114; font: 800 15px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.04em; }
+.pg-count__pt span { flex: 1 1 auto; min-width: 0; max-height: 2.5em; overflow: hidden; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 22px; line-height: 1.15; color: #111114; }
+@media (max-width: 760px) {
+  .pg-count__pt { min-height: 58px; gap: 9px; padding: 10px 12px 10px 10px; border-radius: 14px; }
+  .pg-count__pt b { min-width: 30px; height: 24px; font-size: 11px; }
+}
+.pg-count.is-static .pg-count__pt { opacity: 1; }

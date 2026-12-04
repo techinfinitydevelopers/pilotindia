@@ -2633,3 +2633,206 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - Before: desktop 2 pages > 0.1 and 79 between 0.05 and 0.1 (every blog post, series pages up to 0.12).
 - cls-fixes.mjs, applied by serve.mjs to every HTML page as served: (1) blog post breadcrumb + author/date/reading-time line written into the HTML (pi-post.js used to insert it after paint, moving title and image 132px); (2) blog featured image box fixed from its own width/height (lazy placeholder decode made it 0 or ~480px at first paint); (3) series pages get their view class (gallery / one model) right after <body>, pg-series.js confirms it and adds pg-view-ready, pg-series.css keeps a screen of height until then; (4) stylesheet <link>s and WordPress/Divi <style> blocks printed inside <body> move to the end of <head> (same order), so they apply before first paint (CLS_HEADSTYLES=0 disables). Layout compared before/after on all 211 pages (desktop + phone): identical page heights.
 - After: desktop max 0.014 (legacy-series), phone max 0.015, no page above 0.05. Remaining: power-tools hero sometimes 0.13 in about 1 of 5 cold loads (web-font swap timing), not addressed.
+
+## 2026-12-01 — HVLP 06 product page revamp (local, not pushed)
+- pg-product.js v3 / pg-product.css v6 (only /evolution-series/hvlp-06): dark showroom hero (grid + orange glow, white title, 4 key-figure glass tiles, orange Download Catalogue + ghost Enquire), product on a lit stage card with prev/next and 02 / 09 counter; in-page links row; Technical Data as a 5x2 grid of tiles (Code No. tile in black; 4/3/2 columns on smaller screens) instead of the long sticky list; numbered feature cards (3 + 2, dark on hover); application tiles with their pictures; dark call-to-action band; related models with arrow buttons and "All Evolution Series models" link; enquiry as heading + form side by side.
+- Content unchanged: every value and text still comes from the model's card; areas of application moved out of the hero into their own section (still on the page). Checked 1440 and 390: no overflow, no errors, 10 spec tiles, 5 features.
+
+## 2026-12-01 — HVLP 06 page: light and compact (local, not pushed)
+- User: page too big, black hero looked bad, technical data should not be cards, features did not look good.
+- pg-product.css v8 / pg-product.js v4: light hero (white to cream), smaller title (38-60px) and figures (one joined strip of 4), stage 440px max with white arrows; smaller buttons, headings (22-30px) and section spacing (48px). Technical Data is one spec sheet with two columns of rows (icon, label, value; zebra rows; one column on phones). Features are a two-column check list with hairlines. Application tiles, CTA strip, related cards and form all scaled down. Page body ~3160px tall on desktop (was ~4800). No overflow, no errors; all 10 rows and 5 features present.
+
+## 2026-12-01 — HVLP 06 page rebuilt (v3), inspired by the Roots EV product page (local, not pushed)
+- User rejected the dark/compact versions and pointed to rootsev.com's 4-seater page as inspiration (not a copy), with Pilot colours and content.
+- pg-product.js v6 / pg-product.css v10: white page; hero = code pill, italic name, orange tagline, application tags, Download Catalogue (black) + Enquire Now (outline), "At a glance" 3x2 icon specs (the 4 key figures + nozzle + air consumption), "Questions about HVLP 06? Contact us" bar; right: sticky gallery card with the product, arrows, 2 / 9 badge and a thumbnail strip of every model in the series (current one ringed orange). Body on a soft grey band: Key features (icon list, 2 columns), Areas of application (picture pills), Downloads (PDF row) beside a sticky dark-header Technical Data sheet (compact rows, uppercase labels) with Enquire Now. Related models (3 image cards, code pill, name, sub, "All Evolution Series models"). Get in touch: form + Call us / Email (read from the site footer's tel/mailto links) / Catalogue cards.
+- Checked 1440x900 and 390x844: no overflow, no errors; 10 spec rows, 5 features, 9 thumbnails.
+
+## 2026-12-01 — HVLP 06 page reverted to the committed version
+- User asked to undo the revamps. pg-product.js / pg-product.css restored from git (commit 0dfefb5 version: light hero, 4 key figures, sticky Technical Data card); asset versions bumped (css v11, js v7). The last revamp (v3, Roots EV inspired) is saved in backups/hvlp06-v3-roots-inspired-2026-12-01/.
+
+## 2026-12-03 — Office "Why professionals trust Pilot": line-art welder scene (local, not pushed)
+- Replaces the CV-70 note counter on /office (pg-count.js kept in repo, no longer loaded there). New pg-weld.js v5 / pg-weld.css v2, reuses pg-count.css pin/title/button rules.
+- Scroll-pinned scene on off-white: black line-art welder (orange hard hat, navy coveralls, goggles) stands behind a workbench with a gas cylinder. Each of the 4 taglines arrives as a bolted steel plate; he walks along the bench and welds the text in (hot orange bead + canvas sparks while scrolling), the plate cools and flies to a numbered list on the right (below on phones); CTA "Connect for Right Office products" appears after plate 4.
+- Arm = 2-bone IK (elbow down), body position follows the torch, legs swing as he walks; arm/torch on a front SVG layer above the plates; hose runs from the torch along the floor to the cylinder.
+- Checked 1440x900 and 390x844: no overflow, no console errors, CTA visible at the end.
+
+## 2026-12-03 — "Why professionals trust Pilot" points as a square card deck (local, not pushed)
+- pg-why.js v2 / pg-why.css v13 (spray-guns, airless, welding, power-tools). The 4 points are square cards in a 2x2 block (max 370px, full width on phones). They start stacked as one deck (01 on top, small tilts, fans out on hover); clicking the deck or the new "Tap the cards to spread them" pill deals them into the 2x2; clicking again stacks them. Entrance: cards drop onto the deck one by one. Text unchanged. Without JS: plain grid.
+- Previous grid version saved in backups/pg-why-grid-2026-12-03/. Checked 1440 and 390: no overflow, deck and spread both render. Welding page has an unrelated console error ("Unexpected token '<'") from another script.
+
+## 2026-12-03 — Trust card deck reverted
+- User asked to revert. pg-why.css / pg-why.js restored to the committed version (numbered 2x2 cards with the fly-in entrance); versions bumped (css v14, js v3) on spray-guns, airless, welding, power-tools.
+
+## 2026-12-03 — HVLP 06 product page layout rolled out to every model (local, not pushed)
+- pg-product.js v11: ALL = true; tags added to all 15 other series pages (pg-product.css v11 + js). Enquiry topic now follows the page (Spray Guns / Airless / Welding / Office / Power Tools). Breadcrumb series name read from the page (data-pg-series, current menu item, else title).
+- Fix: the mirrored pages' Airlift loader fakes document.readyState = 'loading' and holds DOMContentLoaded until the visitor moves the mouse, so the layout only appeared after interaction. ready() now runs straight away (deferred script, DOM already parsed).
+- Single-model series pages (pneumatic, electric, currency sorters, gas cutting torches, pressure feed tanks) now show their one model with the same layout at the series URL.
+- Checked all 59 model pages at 1440 (layout built, no overflow, no errors) + the 5 single pages.
+
+## 2026-12-03 — Product page: Buy Now + product video restored, Evolution photo galleries (local, not pushed)
+- Cause: the new product page (pg-product.js ALL = true) hides the model's card, and the card held the product video block (.pg-video) and the Buy Now / "Available on amazon" pills. Enquire Now was already rebuilt on the page; Buy Now and the video were not carried over.
+- pg-product.js v13 / pg-product.css v13: the card's .pg-video block(s) are moved into a "Product Video" section (click-to-play poster still works); Buy Now pill + Amazon line appear next to Enquire Now (hero and spec panel) when the card has an Amazon link. Checked gas-regulators single-stage-regulator: video back.
+- Evolution Series: 3 photos per model (HVLP 03, 06, 08, 08 WITHOUT CUP, HP 59 N, 64 N, 68 N) in assets/img/evolution/<model>-1..3.jpg, copied unchanged from the client zips. Hero shows photo 1 with 3 clickable thumbnails; related-model cards use photo 1. HP P-70 and P-70 W/O CUP have no photos yet (keep old image).
+- Zip "HVLP-08" is the gun without cup and "HVLP-08 WC" the one with cup (the opposite of the page names), so the sets were assigned by picture, not file name.
+- The photos have a 1-3 px dark edge frame; hidden with clip-path (files not edited). Evolution pages themselves contain no YouTube video, so none shows there.
+
+## 2026-12-03 — Product page arrows flip photos, not models (local, not pushed)
+- pg-product.js v14 / css v14: the arrows on the product picture now step through that model's own photos (with "1 / 3" count and thumbnails), never to another model. Hidden when a model has only one photo.
+- New photos for any model: put them in pilotindia-clone/assets/img/products/ named <model>-1.jpg, <model>-2.jpg, ... (<model> = last part of the page address, e.g. type-59-n-1.jpg). The page finds them (HEAD checks, stops at the first missing number) and shows arrows + thumbnails. The 7 Evolution models keep their 3 photos from assets/img/evolution/.
+- Tested with temporary copies on /legacy-series/type-59-n (arrows cycle 1/2 → 2/2 → 1/2, address unchanged), hvlp-06 (1/3 → 2/3), type-64-n (no arrows). Test copies removed.
+
+## 2026-12-03 — Product pages: photos cropped to the product, empty space removed (local, not pushed)
+- Why: product photos have a lot of white around the product, and the Evolution photos a 1-3 px dark frame. Files are never edited (no-resize rule): tools/product-crops.py measures a tight box per photo (82 photos: all model cards + the 21 Evolution photos) and writes it into pg-product.js between /*CROPS*/ and /*END*/. fitImg()/place() crop at display time (hero, thumbnails, related cards), so the product fills its frame; the dark frame is excluded. Rerun the tool after adding or changing any model photo (it needs an imgs.json of card image URLs, see the script header).
+- Empty spec panel (models with no spec table, e.g. regulators/torches) now reads "Get this product" with just the buttons. 1-2 related models are centred. The product video moved into the left column under the features, filling the void beside the tall spec panel.
+- Buy Now: shows on all 24 models that have an Amazon link (Air Brush, Legacy, Paper Shredders). Evolution Series and the other series have NO Amazon link in the site data, so they show no Buy Now until links are supplied (admin Buy Now button URL, or give the links).
+- pg-product.js/css v16. Checked all 64 model pages at 1440 and 390: hero built, photo fills 88-92% of the frame, no overflow, no page errors (two first-load timeouts were slow loads, they pass on retry).
+
+## 2026-12-03 — /get-catalogue offers only the three new catalogues (local, not pushed)
+- Added to assets/media/: pilot-india-catalogue-october-2026.pdf (18.8 MB, shown first), pilot-airless-spray-systems-catalogue-october-2026.pdf (4.2 MB), pilot-office-products-catalogue-november-2026.pdf (6.4 MB). Copied byte-identical from the supplied zip.
+- leads.mjs: catalogueList() now returns exactly these three (QR_CATALOGUES); they are also added to the gated set, so a direct link needs the lead cookie (checked: no cookie returns the gate page, valid cookie returns the PDF). catalogue-page.mjs: main button uses the file's own name, second section is "Other catalogues (2)" and open by default.
+- Old catalogue PDFs were NOT deleted from disk: product pages still link to them for their "Download Catalogue" button (and the footer links the 2025 brochure). They no longer appear on /get-catalogue. Server restart needed after this change (done locally).
+
+## 2026-12-03 — Product pages: empty strip on the right fixed; Amazon links audited (local, not pushed)
+- Cause: `.pgp-on` was both the body flag (page on) and the "Available on amazon" line; the line's `display:flex` hit <body>, so #page-container shrank to 1280px and left a blank strip on wide screens. Rule scoped to `p.pgp-on` (pg-product.css v17). Checked at 1900px: page fills the width, content centred, no overflow.
+- Amazon: 24 models have Buy Now + "Available on amazon" (air brush 7, legacy 8, paper shredders 9); every page shows both, links open in a new tab, and all 24 Amazon listings load (amazon.in, 200, correct product titles). Notes: TYPE 59 S links to the 59 N listing (B0DGL9TKDG) as on the original site; TYPE 68 N card also has a 68 S link, Buy Now uses the 68 N one.
+
+## 2026-12-03 — TYPE 59 S: Amazon Buy Now removed (local, not pushed)
+- It pointed at the TYPE 59 N listing (B0DGL9TKDG); 59 S has no listing of its own. Removed both Buy Now buttons (desktop + mobile card) from pages/legacy-series.html, so the product page shows no Buy Now / "Available on amazon". 59 N unchanged. Backup: backups/type-59-s-amazon-2026-12-03/. Amazon products now 23.
+
+## 2026-12-03 — Catalogue links follow each section; catalogue work pushed (commit 6b8c510)
+- tools/catalogue-links.mjs rewrote the footer "2025 catalogue" link on 277 pages: airless pages (airless/, electric/electro-hydraulic/pneumatic series, airless blog category) -> Airless Oct 2026 ("Airless catalogue 2026"); office pages (office/, paper shredders, currency counters/sorters, office blog category) -> Office Nov 2026 ("Office catalogue 2026"); all others and the home page -> Pilot India Oct 2026 ("2026 catalogue"). The airless series pages' own July 2026 catalogue buttons now point to the Airless Oct 2026 file. Power-tools product catalogues unchanged (no new file).
+- Generators updated (home.mjs, footer.mjs, footer2.mjs is section-aware) so a footer rollout does not revert it. Old brochures stay on disk and behind the lead form (OLD_CATALOGUES in leads.mjs).
+- Pushed ONLY the catalogue change to origin/main: the 277 page edits were staged from each file's HEAD version, so other uncommitted work (product page, welder scene, photos) is still local. OneDrive briefly locks files during bulk writes; the tool retries.
+
+## 2026-12-04 — Legacy Series product photos (local, not pushed)
+- Source: `1) Product` images from OneDrive_1_12-4-2026.zip, copied unchanged to pilotindia-clone/assets/img/legacy/ (27 files: type-59-n/59-s/64-n/64-s/p-70-with-cup/p-70-without-cup/p-80 x 3, type-68-n x 6). Applied like Evolution: GALLERY entries in pg-product.js, thumbnails + arrows, product cropped at display time (CROPS regenerated by tools/product-crops.py, 109 entries). TYPE 68 N and 68 S share one card: photos 1-3 = N, 4-6 = S.
+- Fix: `.pgp-thumbs` now wraps (6 thumbs overflowed on a 390px phone). pg-product.css/js bumped to v18/v17 in pages/*.html.
+- Verified on localhost:8080, 8 Legacy pages at 1440 and 390: hero built, images load, no page overflow, no JS errors.
+
+## 2026-12-04 — Office: CV-70 note counter back; waiting notes sit in the hopper (local, not pushed)
+- Office "Why professionals trust Pilot" switched back from the welder scene to the note counter (office/index.html loads pg-count.js?v=14; pg-weld.css link removed; pg-weld files kept).
+- pg-count.js: the waiting notes were z-index 20 under the machine photo (z 30), so they looked placed behind the machine. Now they stand in the upper hopper (the gap between the black guide rails), about a third sunk in and cut at the hopper line, drawn over the machine (z 35-32, feeding note 36); notes behind stack slightly up/right. Checked 1440 and 390: start state, first note feeding, no overflow.
+
+## 2026-12-04 — Office note counter: realistic hopper (local, not pushed)
+- pg-count.js v17, modelled on how note counters work (stack in top hopper → eccentric feed roller jogs the stack and pulls the front/bottom note → sensor counts → stacker wheels flick it into the front tray).
+- Hopper re-measured on the CV-70 photo: front lip (496,319)-(673,378), ~18.4° (was 13°); SLOT (588,350). Notes smaller (scale 0.47 desktop / 0.5 phone) and ~60% sunk below the lip, so only the top band shows, parallel to the hopper.
+- New sequence: the stack starts just above the machine and drops into the hopper (first 10% of the scroll, with a small bounce), then counting starts at 13%: while you scroll the stack jogs side to side along the hopper and the front note is pulled down; each note comes out of the front stacker as before. Checked 1440 and 390. Backup of previous script: backups/pg-count-before-hopper-2026-12-04.js.
+
+## 2026-12-04 — Office note counter: bundle already in the hopper, notes rest in the front pocket (local, not pushed)
+- User feedback: no drop-in, no side-to-side jog, notes must not fall out and fly away. pg-count.js v18 / pg-count.css v12 (office/index.html).
+- The bundle stands intact between the hopper guide rails from the first frame. Scrolling pulls the front note down through the hopper lip (clipped at the lip); it comes out of the stacker cavity (clipped at the cavity top) and settles into the front pocket at the stack angle, piling on the notes before it.
+- A second copy of the machine photo, clipped to the front supports (FRONT polygon), sits over the pocket so the notes rest behind the supports like a real stacker.
+- Each counted note shows its tagline as a white card (orange left edge, numbered pill): four corners on desktop, 2x2 under the machine on phone; CTA after the 4th note. LED counts 0-4.
+- Checked 1440x900 and 390x844 at several scroll points: no overflow, no JS errors. Backups: backups/pg-count-before-hopper-2026-12-04.js, backups/pg-count-drop-jog-2026-12-04.js. Temp scripts tools/zz-cnt.mjs and tools/zz-grid.mjs deleted.
+
+## 2026-12-04 — Office note counter: notes fall, then go left/right and stop as the points (local, not pushed)
+- User: the note should fall and then go left and right, stopping at the points (pocket-pile + white cards rejected).
+- pg-count.js v19: bundle still sits in the hopper from the start. Each note is pulled through, falls into the front pocket (gravity ease + small settle), is lifted out, then glides alternately left/right (01 TL, 02 TR, 03 BL, 04 BR; phone 2x2 under the machine), growing to full size, and stops with a small overshoot. The point is the note's own band. White cards removed from JS (.pg-count__pt CSS unused).
+- Checked 1440x900 and 390x844: no overflow, no JS errors. Backup of the pocket+cards version: backups/pg-count-pocket-cards-2026-12-04.js.
+
+## 2026-12-04 — Office note counter: stacker-wheel flip-down exit from reference video (local, not pushed)
+- Reference: YouTube rSYjVzjdhMY, first 30 s (frames captured headless). In a real counter the note leaves the feed path almost flat under the stacker wheels, and the wheel blades swing it DOWN about its top edge so it slaps upright onto the pile in the front pocket.
+- pg-count.js v20: exit phase now does exactly that: the note appears as a thin strip under the wheels (rotateX 84 deg about its top edge, darker), accelerates down to upright (ease-in), small 7 deg rebound, lands behind the front supports; then lifts out and glides left/right to its corner as before. Cavity clip corrected for the foreshortened height.
+- Checked 1440x900 (5-frame sequence) and 390x844: no overflow, no JS errors. Backup of v19: backups/pg-count-v19-glide-2026-12-04.js.
+
+## 2026-12-04 — Air Brush series product photos (local, not pushed)
+- Source: 7 zips in Downloads (OneDrive_2026-12-04*.zip), `AB-<n>[P]_Image 1/2.jpg` copied unchanged to pilotindia-clone/assets/img/airbrush/ as ab-10, ab-10-pro, ab-12, ab-12-pro, ab-15, ab-15-pro, ab-16-pro (-1, -2). Skipped the group shot "AB 10,12,15 (1).jpeg" (not per model; not used).
+- GALLERY entry in pg-product.js (2 photos each, thumbnails + arrows), tools/product-crops.py scans assets/img/airbrush (123 crops), pg-product.js bumped to v18 in pages/*.html.
+- Verified on localhost:8080, all 7 pages at 1440 and 390: hero built, photos load, no overflow, no JS errors, Buy Now still present.
+
+## 2026-12-04 — Office note counter: note tips forward onto the pocket edges, face down, then left/right (local, not pushed)
+- User: the note just came straight down; it should tilt to face the ground, fall onto the pocket's front edges, then go left/right.
+- pg-count.js v22 / pg-count.css v13: after the stacker-wheel swing-down into the pocket, the note tips FORWARD about the edge line (photo y EDGE 530), accelerating, past vertical (TIP 118 deg) so it lies across the front edges face down (back shows: band hidden via .is-back, darker), small bounce; then it slides off the edges, flips face up and travels left/right to its corner and stops with its point. Part below the edge stays clipped (behind the supports) until it slides clear.
+- Checked 1440x900 sequence and 390x844: no overflow, no JS errors. Backup of v20: backups/pg-count-v20-flipdown-2026-12-04.js.
+
+## 2026-12-04 — Office note counter: one smooth flow out of the machine (local, not pushed)
+- User: face-down tip looked bad; the note should come out already tilted toward the front edge, then flow left/right smoothly.
+- pg-count.js v23 / pg-count.css v14: exit is one continuous timeline (c 0.42-0.96, smootherstep easing, no pauses/flips/bounces): stacker wheels swing the note down out of the cavity; it leans forward LEAN 38 deg against the pocket's front edge (EDGE 530) as it lands; then it glides on a quadratic curve (rises clear of the edge, comes down at the corner) left or right, turning face-on, growing to full size, banking 7 deg toward its direction. .is-back rule removed.
+- Checked 1440x900 (8-frame sequence) and 390x844: no overflow, no JS errors. Backup of v22: backups/pg-count-v22-facedown-2026-12-04.js.
+
+## 2026-12-04 — Electric spray guns E-88 and TEX-90 photos (local, not pushed)
+- Source: OneDrive_1_12-4-2026 (1).zip. 2 photos each copied unchanged to pilotindia-clone/assets/img/electric/ (e-88-1..2, tex-90-1..2); GALLERY row `['electric', 2, ['e-88','tex-90']]`; crops regenerated (127); pg-product.js v19. Verified at 1440 and 390 on localhost:8080: thumbs, no overflow, no errors.
+- Not used: E-22 photo (no E-22 page on the site) and the E 88 / TEX 90 mp4 videos (66 MB / 62 MB, not asked; page video comes from the YouTube embed).
+- Earlier same day: ASG-25 (automatic gun) and GM500 (airless gun) zips had no page on the site; user chose to wait for specs, nothing built.
+
+## 2026-12-04 — Service Guns product photos (local, not pushed)
+- Source: OneDrive_2_12-4-2026.zip. 24 photos copied unchanged to pilotindia-clone/assets/img/service/: AG-03, AG-16, FG-03, FG-17, PCG-01, OG-03 (3 each), UBG-03, SBG-03 G, SBG-03 S (2 each). GALLERY rows in pg-product.js, crops regenerated (151), pg-product.js v20.
+- Verified all 9 pages at 1440 and 390 on localhost:8080: thumbs correct, no overflow, no errors. (One phone run got HTTP 429 from the local rate limiter and one image was still loading; both passed on recheck.)
+- Videos in the zip (9 mp4, 55-97 MB each) not used.
+
+## 2026-12-04 — Pressure Feed Tanks photos (local, not pushed)
+- Source: OneDrive_2026-12-04.zip (the name was reused: it earlier held AB-10P; now PFT_Image 1/2). 2 photos copied unchanged to pilotindia-clone/assets/img/tanks/pressure-feed-tanks-1..2.jpg; GALLERY row `['tanks', 2, ['pressure-feed-tanks']]`; crops regenerated (153); pg-product.js v21. The photos have a thin black frame line, which the crop tool skips.
+- Verified /pressure-feed-tanks/pressure-feed-tanks at 1440 and 390: 2 thumbs, no overflow, no errors. A faint lighter patch around the tank is visible (photo's near-white background, not pure white).
+
+## 2026-12-04 — TYPE 59 N product page: hero revamp, buttons once (local, not pushed)
+- User: the four figure tiles + application chips in the hero repeat what is below (spec panel, Areas section); remove them, put other details from below there, and show Download / Enquire / Buy Now only once. Scope: this page only for now.
+- pg-product.js v22 / pg-product.css v19 (only pages/legacy-series.html bumped): `LEAN = seg === 'type-59-n'` flag. On it: hero shows the model's 4 Features (moved up from the main column, one-column icon rows, `.pgp-feats--hero`) in place of figs + chips; the Features section below is not rendered (no repeat); the spec panel's footer buttons are removed so the hero's Download Catalogue / Enquire Now / Buy Now + Amazon line is the only set. Areas of application + Product Video stay below.
+- Checked 1440 and 390: photo loads, no overflow, 1 button set (was 2). TYPE 64 N unchanged (still figs + chips + both button sets). Backup: backups/pg-product-before-59n-hero-2026-12-04.js. To roll out to other models later: widen the LEAN condition.
+
+## 2026-12-04 — Airless spray systems: Electric series (PE-051) and Pneumatic series photos (local, not pushed)
+- Sources: OneDrive_2026-12-04 (1).zip (6 PE-051 photos: 3 stand version, 2 trolley version, 1 spray gun) and (2).zip (3: PP 38/48/63, PP 68/79, spray gun). Both series pages are a single model card, so one gallery each: assets/img/electric-airless/electric-airless-1..6.jpg and assets/img/pneumatic-airless/pneumatic-airless-1..3.jpg. Originals untouched (3648x5472, 5-7 MB each; the two spray-gun photos are the same picture).
+- These are grey studio backdrops, not white, so tools/product-crops.py got a studio_box() fallback for folders ending in `-airless` (robust quadratic background fit, keeps what deviates from it). Crops now 162 entries.
+- Loading strategy for the heavy files (no resizing, per "never reduce images"): hero photo fetchpriority=high, thumbnails fetchpriority=low. Thumbnails of the 6 big files still take a few seconds on first load.
+- pg-product.js v23. Verified at 1440 and 390: hero, thumbs, arrows, no overflow, no errors.
+
+## 2026-12-04 — TYPE 59 N hero polish: flat smaller photo card, feature tiles (local, not pushed)
+- User: remove the shadow behind the photo, make the photo box a bit smaller, make the left features look better, recommend better ways to show technical data.
+- pg-product.js v23 / pg-product.css v20 (pages/legacy-series.html): root gets `.pgp--lean` (same TYPE 59 N flag). Photo card: floor-shadow ellipse (::after), box-shadow and grey vignette removed -> flat #f3f1ec, column capped at 500px, aspect 1/0.9. Features: 2x2 tiles (soft background, round orange icon, 01-04 counter, hover lift; 1 column rows on phones). New star + hand icons (design/performance, handle/grip), used only under the flag. Buttons now fit on one row at 1440.
+- Note: the photo files are untouched, so any shadow baked into a photo stays. Checked 1440 and 390: no overflow. Backup: backups/pg-product-before-59n-polish-2026-12-04.css.
+
+## 2026-12-04 — Electro hydraulic airless series photos (local, not pushed)
+- Source: OneDrive_2026-12-04.zip (17 MB). 3 photos (Image 1, Image 2, spray gun) copied unchanged to assets/img/electro-hydraulic-airless/electro-hydraulic-1..3.jpg. The spray gun photo is byte-identical to electric-airless-6.
+- The page has two cards (model-electro-hydraulic and model-electro-hydraulic-copy) that show the same family table. GALLERY gives the copy card the original's photo list in JS (no duplicate files).
+- Zip names the 4th model PEH3034; the page table says PEH3043. Not changed; please confirm which is right.
+- Verified both cards at 1440 and 390: 3 thumbs, crops fit, no overflow, no errors. pg-product.js v25.
+
+## 2026-12-04 — TYPE 59 N: buttons + Areas of application up in the hero, Features below (local, not pushed)
+- User: put the Download / Enquire / Buy Now block and Areas of application above, features below.
+- pg-product.js v24 / pg-product.css v21 (pages/legacy-series.html), under the `LEAN` (type-59-n) flag: hero = chip, title, sub, buttons (once) + Amazon line, then the five application cards (`.pgp-heroareas`, 5 across; 3 per row on phones). The Areas section no longer renders in the main column; Features (2x2 tiles, same style) now lead the main column above the video. Feature tile CSS now `.pgp--lean .pgp-feats`.
+- Checked 1440 and 390: no overflow, 3 buttons total, 5 area cards in hero, 0 below, 4 features below. Backups: backups/pg-product-before-59n-reorder-2026-12-04.{js,css}.
+
+## 2026-12-04 — TYPE 59 N: application cards = full photo boxes, names below, aligned with the thumbnails (local, not pushed)
+- User: the application photos should fill the whole box, names below the box outline, and the row should line up with the product thumbnails under the main photo.
+- pg-product.css v23 (pages/legacy-series.html), under `.pgp--lean`: each card is 84px tall (same as the thumbnails), the photo fills it (object-fit cover, absolutely positioned), 1px outline kept, name absolutely placed under the outline. On desktop the hero grid is `align-items:end` and the text column has `margin-bottom:-23px` so the cards' top/bottom edges sit exactly on the thumbnails' (measured 600/684 both). Phones: 3 per row, 76px, 40px row gap.
+- Checked 1440 and 390: no overflow. Backup: backups/pg-product-before-59n-areas-cover-2026-12-04.css.
+
+## 2026-12-04 — "Available on amazon" always directly under Buy Now, all product pages (local, not pushed)
+- User: the Amazon line must always sit below the Buy Now button at every width; then "do that for all product pages". Applied to every product page; the rest of the TYPE 59 N layout (hero features/areas, flat photo card) is still 59 N only.
+- pg-product.js v26 / pg-product.css v25 (all 16 pages/*.html bumped): Buy Now + the Amazon line are one `.pgp-buywrap` (column, centred, 9px gap; full width on phones <=640px) in the hero button row when the model has an Amazon link; the loose Amazon line is only rendered when there is no Buy Now. The spec-panel footer already stacked Buy Now over the line.
+- Checked 59 N, 64 N, shredder 12 CC at 1440 and 390: line 9px under the button, centred on it, no overflow. HVLP 06 / AG-03 have no Amazon link (no Buy Now, no line). Backups: backups/pg-product-before-59n-amazon-2026-12-04.{js,css}.
+
+## 2026-12-04 — About Us: "Where Pilot is made" cards (local, not pushed)
+- The three factory photos had different heights (second card was shortest). pi-about.css (3-column block): all three cards are now the same height (clamp 260–340px, photos cover-cropped, unchanged files). Phones: fixed height 220–300px.
+- Captions shortened: "Andheri, Mumbai", "Khalapur expansion", "In-house CNC machining" (one line each, 13px). Alt text unchanged.
+- Changed in tools/about-us.mjs AND pages/about-us.html together (so a regenerate keeps it); pi-about.css v27.
+- Verified on localhost:8080 at 1535 and 390: equal heights (340 desktop), no overflow, all images load.
+
+## 2026-12-04 — About Us: "Our story" copy shortened (local, not pushed)
+- Two paragraphs (about 75 words) replaced by one (about 30 words) in tools/about-us.mjs and pages/about-us.html. Same facts as the original page: domestic and international markets, reliability/quality/performance, the product range.
+- Verified on localhost:8080 at 1535 and 390: one paragraph, no overflow.
+
+## 2026-12-04 — About Us: "Our story" spacing and alignment (local, not pushed)
+- Section padding cut from 112/88px to 56/40px at desktop (clamp); the first line of the paragraph now sits level with the top of the headline (padding-top 23px at 861px+). Phone stacks as before.
+- Desktop 1496px: section 404px -> 300px tall. pi-about.css v28 (generator and page).
+
+## 2026-12-04 — TYPE 59 N layout rolled out to ALL product pages (local, not pushed)
+- User: copy the page layout built on TYPE 59 N to every product page.
+- pg-product.js v28 / pg-product.css v27 (all 16 pages/*.html bumped): `LEAN = true`. Every model page now has: hero = chip, title, sub, Download / Enquire / Buy Now (once) + Amazon line under Buy Now, application photo cards (5 across, aligned with the photo thumbnails); flat smaller photo card, no shadow; main column = Features as 2x2 tiles, then video; right = Technical Data panel without buttons; Related Models unchanged.
+- Edge cases: no spec sheet (7 models: electro-hydraulic x2, single-stage regulators x2, gas torches x3) -> no side panel, body goes full width (features 3 across); no features/video (CBT-30, CBF-30, PILOT-2101) -> spec sheet runs full width in 2 columns (`.pgp-body--solo`). Sections with no application photos simply omit the cards; the hero text only gets the -23px lift when the cards exist (`:has(.pgp-heroareas)`).
+- Audit: all 59 model pages crawled at 1440 and 390 (headless, 4 parallel): hero built, no leftover figure tiles or chips, no page overflow, no duplicate button sets, no JS errors; the few "image not loaded" flags were timing (re-checked individually, all load). Backups: backups/pg-product-before-all-lean-2026-12-04.{js,css}. To undo the rollout: set `LEAN` back to `seg === 'type-59-n'`.
+
+## 2026-12-04 — About Us: content uses full width (local, not pushed)
+- .pa-wrap was capped at 1240px (and .pa-net at 1180px), leaving 128–340px of empty space each side on wide screens. Now calc(100% - clamp(32px, 4vw, 64px)): 32px gutter at 1920, 16px on phones. pi-about.css and the generator/page bumped to v29.
+- Verified at 1920 and 390: all sections share the same gutters, no sideways overflow.
+
+## 2026-12-04 — Technical Data as grouped cards, shown on TYPE 59 N (local, not pushed)
+- User: "show what you recommended" -> option 1 (grouped spec cards), built on TYPE 59 N only (`GROUPED = seg === 'type-59-n'`); every other page still has the dark side panel.
+- pg-product.js v32 / pg-product.css v29: a full-width "Technical Data" section between the hero and Features: three cards (Size & capacity / Performance / Power & air; a 4th "More details" only if a row matches none; empty cards omitted), each with a round orange icon header, grey label left, bold value right with the unit in small grey ("0.57 litres", "2 - 4 kgs/sq.cm", "200 (8) mm (inch)"). Code/Model shown as a pill in the section heading. The dark side panel is not rendered for the page; the body goes full width (`.pgp-body--solo`), and a 4-feature list is 2x2 (`.pgp-feats--4`). Phones: cards stack.
+- Row grouping is regex-based on the label (air/power first so "air consumption" lands in Power & air). Gotcha hit again: backslashes in regexes written through the shell heredoc were lost / became backspace chars -> repaired with a script using String.fromCharCode; verify regex text in the file after patching.
+- Checked 1440 and 390: 3 cards (2/4/3 rows), no overflow, no JS errors. Backups: backups/pg-product-before-grouped-spec-2026-12-04.{js,css}. Roll out = set GROUPED = true (needs a look at the non-spray models' row grouping first).
+
+## 2026-12-04 — Studio photo fill on airless pages (local, not pushed)
+- Electric Airless, Pneumatic and Electro Hydraulic photos showed their grey studio backdrop as a box inside the card, and the product sat small. Crop method for those folders changed (product = luminance < 205, 2% row/column rule, 3% pad); CROPS regenerated (165).
+- pg-product.js: photos in *-airless folders get class pgp-studio; pg-product.css: `.pgp-studio img { filter: brightness(1.15) contrast(1.08) }` lifts the backdrop to the card colour (display only, files untouched). Legacy and the other series were already filling and are unchanged.
+- Versions: pg-product.css v30, pg-product.js v33 (other session edits to pg-product.css/js were also present; the version numbers changed under this work).
+- Verified 1440 and 390: fit fills frame (e.g. 462x406 in 500x450), no overflow, no errors.

@@ -1,0 +1,28 @@
+/* Welding scene for "Why professionals trust Pilot" (Office page, 2026-12-03), driven by assets/js/pg-weld.js. Uses the base
+   pin / title / button rules of pg-count.css. Line art on the warm off-white, orange for heat. */
+.pg-count.pg-weld { background: var(--pi-offwhite, #FAF7F2); }
+.pg-weld .pgw-art { position: absolute; left: 0; top: 0; z-index: 10; overflow: visible; pointer-events: none; }
+.pg-weld .pgw-fx { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; }
+
+/* a steel plate: line-art outline, brushed fill, bolts in the corners, the point welded on it */
+.pgw-plate {
+  position: absolute; left: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 14px;
+  border: 2.5px solid #111114; border-radius: 8px; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity;
+  background: repeating-linear-gradient(90deg, rgba(17, 17, 20, 0.035) 0 1px, transparent 1px 5px), linear-gradient(180deg, #f1f0ec 0%, #dcdad4 100%);
+  box-shadow: 4px 4px 0 #111114;
+}
+.pgw-bolt { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; border: 2px solid #111114; }
+.pgw-bolt:nth-child(1) { left: 5px; top: 5px; } .pgw-bolt:nth-child(2) { right: 5px; top: 5px; }
+.pgw-bolt:nth-child(3) { left: 5px; bottom: 5px; } .pgw-bolt:nth-child(4) { right: 5px; bottom: 5px; }
+.pgw-plate b { flex: none; width: 30px; font: 800 13px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.08em; color: var(--pi-accent, #f58634); }
+.pgw-t { position: relative; display: inline-block; white-space: nowrap; }
+.pgw-t__cold, .pgw-t__hot { display: inline-block; white-space: nowrap; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; line-height: 1.2; letter-spacing: -0.005em; }
+.pgw-t__cold { color: #2a2a30; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(17, 17, 20, 0.35); }
+.pgw-t__hot { position: absolute; left: 0; top: 0; color: #ffd08a; text-shadow: 0 0 6px #ff8a1a, 0 0 14px rgba(245, 134, 52, 0.9); pointer-events: none; }
+.pgw-plate.is-hot { box-shadow: 4px 4px 0 #111114, 0 0 0 4px rgba(245, 134, 52, 0.12); }
+
+@media (max-width: 760px) {
+  .pgw-plate { border-width: 2px; box-shadow: 3px 3px 0 #111114; padding: 0 14px 0 12px; }
+  .pgw-plate b { font-size: 11px; }
+}
+.pg-weld .pgw-art--front { z-index: 25; }

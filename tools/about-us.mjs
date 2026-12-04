@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.join(process.cwd(), 'pilotindia-clone');
 const file = path.join(ROOT, 'pages', 'about-us.html');
 let html = fs.readFileSync(file, 'utf8');
-const V = 26;
+const V = 29;
 
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>';
 const COUNTRIES = ['Africa', 'Australia', 'Bangladesh', 'Cyprus', 'Israel', 'New Zealand', 'Philippines', 'South Africa', 'Srilanka', 'Turkey', 'United Arab Emirates'];
@@ -55,8 +55,7 @@ const block = `<!-- pi-about:start -->
         <span class="pa-rule" aria-hidden="true"></span>
       </div>
       <div class="pa-story__body">
-        <p data-reveal>Our company has understood the domestic &amp; international markets, building relations with organisations that keep coming back to us for the reliability, quality and performance of our products.</p>
-        <p data-reveal>PILOT’s product portfolio includes a complete range of: Spray Guns, Airless Spray Systems, Pressure Feed Tanks, Gas Welding Equipments and various Office Products. Our state of the art manufacturing facilities and a professional Research &amp; Development team gives us an edge above the rest.</p>
+        <p data-reveal>Trusted in domestic and international markets for the reliability, quality and performance of our products: spray guns, airless systems, pressure feed tanks, gas welding and office products.</p>
       </div>
     </div>
   </section>
@@ -129,8 +128,8 @@ ${RANGE.map((r, i) => `        <li data-reveal style="--d:${i * 70}ms"><a class=
         <h2 class="pa-h2">Where Pilot is made.</h2>
       </div>
       <div class="pa-fac__grid">
-        <figure class="pa-shot pa-shot--a" data-reveal="clip"><img src="../assets/img/about-fac-1.jpg" alt="Manufacturing facility in Andheri, Mumbai" width="1200" height="831" loading="lazy" data-parallax-img><figcaption>Manufacturing facility in Andheri, Mumbai</figcaption></figure>
-        <figure class="pa-shot pa-shot--b" data-reveal="clip" style="--d:100ms"><img src="../assets/img/about-fac-2.jpg" alt="Expansion of manufacturing facility at Khalapur near Mumbai" width="1200" height="782" loading="lazy" data-parallax-img><figcaption>Expansion of manufacturing facility at Khalapur near Mumbai</figcaption></figure>
+        <figure class="pa-shot pa-shot--a" data-reveal="clip"><img src="../assets/img/about-fac-1.jpg" alt="Manufacturing facility in Andheri, Mumbai" width="1200" height="831" loading="lazy" data-parallax-img><figcaption>Andheri, Mumbai</figcaption></figure>
+        <figure class="pa-shot pa-shot--b" data-reveal="clip" style="--d:100ms"><img src="../assets/img/about-fac-2.jpg" alt="Expansion of manufacturing facility at Khalapur near Mumbai" width="1200" height="782" loading="lazy" data-parallax-img><figcaption>Khalapur expansion</figcaption></figure>
         <figure class="pa-shot pa-shot--c" data-reveal="clip" style="--d:200ms"><img src="../assets/img/about-fac-3.jpg" alt="In-house CNC machining" width="1200" height="803" loading="lazy" data-parallax-img><figcaption>In-house CNC machining</figcaption></figure>
       </div>
     </div>

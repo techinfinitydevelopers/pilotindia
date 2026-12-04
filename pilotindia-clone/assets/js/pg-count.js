@@ -19,20 +19,26 @@
   var IMG = ((me && me.src) || '').replace(/js\/pg-count\.js.*$/, '') + 'img/';
   var NOTES = ['pg-inr-500.jpg', 'pg-inr-100.jpg', 'pg-inr-50.jpg', 'pg-inr-20.jpg'];
 
-  var N = texts.length, T0 = 0.04, CYC = 0.205, TAIL = 4.8;          // note i is fed from T0 + i*CYC and lands one cycle later
-  var SLOPE = 13, TS = Math.tan(SLOPE * Math.PI / 180);               // the hopper guide runs down to the right at about 13 degrees
-  var TILT = [-2.2, 1.8, 2.0, -1.6];
+  var N = texts.length, T0 = 0.04, CYC = 0.21, TAIL = 5.2;           // the stack is in the hopper from the start; note i is fed from T0 + i*CYC
+  // 2026-12-04 (c), how a real counter runs: the bundle stands in the top hopper; the feed roller pulls the front note down; it is
+  // counted; the stacker wheels drop it into the front pocket. Then the note is taken out of the pocket and travels left or right
+  // (alternately) to its corner, where it stops with its point on the band.
+  var STK = [345, 524], STK_SKEW = 10, CAV_TOP = [275, 425, 480, 460]; // rest of a counted note in the front pocket; top edge of the stacker cavity
+  var FRONT = '200,516 228,512 245,503 263,500 285,575 297,540 333,541 372,600 404,645 470,700 200,700';   // the pocket's front supports (drawn over the notes)
+  var SLOPE = 18.4, TS = Math.tan(SLOPE * Math.PI / 180);             // the hopper's front lip runs down to the right at about 18 degrees (measured on the photo)
+  var TILT = [-2.2, 1.8, 2.0, -1.6], EDGE = 530, LEAN = 38;          // a counted note leans forward LEAN degrees against the pocket's front edges (photo y EDGE)
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, k) { return a + (b - a) * k; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function smooth(t) { return t * t * t * (t * (t * 6 - 15) + 10); }   // smootherstep: no jolt at either end
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
   function backOut(t) { var c1 = 1.3, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   /* ---- the counter photo, measured in its own 1000 x 1000 pixels: body x 218-782 / y 294-705; feed slot (620,382) along the hopper
      guide; front stacker (notes come out) about (400,470); red count digit of the side display about (705,470) ---- */
-  var SLOT = [620, 382], OUTP = [400, 470];
+  var SLOT = [588, 350], OUTP = [400, 470];                          // SLOT: middle of the hopper's front lip, (496,319)-(673,378)
   var mach = el('div', 'pg-count__mach', '<img src="' + IMG + 'cv-70-uv-mg-ir-mixed-value-counter.png" alt="" decoding="async" draggable="false">' +
     '<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><filter id="pgcLed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
     '<rect x="690" y="453" width="32" height="33" rx="4" fill="#2a2a2b"/>' +
@@ -40,6 +46,9 @@
     '<text x="706" y="481" fill="#3a1d1d">8</text><text class="pgc-led" x="706" y="481" fill="#ff2b22" filter="url(#pgcLed)">0</text></g></svg>');
   var led = mach.querySelector('.pgc-led');
   cvs.appendChild(mach);
+  var front = el('div', 'pg-count__front', '<img src="' + IMG + 'cv-70-uv-mg-ir-mixed-value-counter.png" alt="" decoding="async" draggable="false">');
+  front.style.clipPath = 'polygon(' + FRONT.split(' ').map(function (pt) { var a = pt.split(','); return a[0] / 10 + '% ' + a[1] / 10 + '%'; }).join(',') + ')';
+  cvs.appendChild(front);
   var notes = texts.map(function (t, i) {
     var n = el('div', 'pg-count__note', '<span class="band"><b>0' + (i + 1) + '</b><span class="tag"></span></span>');
     n.style.backgroundImage = 'url("' + IMG + NOTES[i % NOTES.length] + '")';
@@ -51,20 +60,21 @@
   var G = null, S = 1, mobile = false;
   function geo(m) {
     var g = m
-      ? { W: 430, H: 750, k: 0.66, mcx: 215, my: -64, nw: 200, nh: 84, sa: 0.62, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
-          cols: [108, 322], rows: [457, 553] }                           // phones: the four notes in a 2 x 2 grid under the machine
-      : { W: 1300, H: 700, k: 0.95, mcx: 650, my: -129, nw: 340, nh: 142, sa: 0.55, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
-          cols: [192, 1108], rows: [225, 470] };                         // desktop: the machine in the middle, notes at its four corners
+      ? { W: 430, H: 750, k: 0.66, mcx: 215, my: -64, nw: 200, nh: 84, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
+          cols: [108, 322], rows: [457, 553], sa: 0.5 }                           // phones: the four notes in a 2 x 2 grid under the machine
+      : { W: 1300, H: 700, k: 0.95, mcx: 650, my: -129, nw: 340, nh: 142, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
+          cols: [192, 1108], rows: [225, 470], sa: 0.47 };                         // desktop: the machine in the middle, notes at its four corners
     g.X = function (sx) { return g.mcx + (sx - 500) * g.k; };
     g.Y = function (sy) { return g.my + sy * g.k; };
     g.sx = g.X(SLOT[0]); g.sy = g.Y(SLOT[1]); g.ox = g.X(OUTP[0]); g.oy = g.Y(OUTP[1]);
     g.slotAt = function (x) { return g.sy + (x - g.sx) * TS; };        // the slot line at screen x
-    g.stY = g.sy - g.nh * g.sa / 2 - 6;                                 // the front note of the stack, just above the slot
+    g.stY = g.sy - g.nh * g.sa / 2 - 6;                                 // a note just clear of the slot
+    g.inY = g.stY + g.nh * g.sa * 0.62;                                 // a note resting in the hopper: only its upper ~40% shows above the lip
     g.aEnd = g.sy + g.nh * g.sa / 2 + 8;                                // fully inside
-    g.bStart = g.oy - g.nh * g.sa / 2 - 2;                              // fully inside the stacker, about to come out
-    g.outY = g.oy + g.nh * g.sa / 2 + 6;                                // the note fully out of the stacker
-    // 1 top-left, 2 bottom-left, 3 top-right, 4 bottom-right
-    g.land = [[0, 0], [0, 1], [1, 0], [1, 1]].map(function (cr) { return { x: g.cols[cr[0]], y: g.rows[cr[1]] }; });
+    g.rx = g.X(STK[0]); g.ry = g.Y(STK[1]); g.edgeY = g.Y(EDGE);        // EDGE: top of the pocket's front edges, where a note tips over                             // a counted note at rest in the front pocket
+    g.cavAt = function (x) { var a = g.X(CAV_TOP[0]), b = g.X(CAV_TOP[2]); return lerp(g.Y(CAV_TOP[1]), g.Y(CAV_TOP[3]), (x - a) / (b - a)); };
+    // alternately left and right: 1 top-left, 2 top-right, 3 bottom-left, 4 bottom-right (centre of the note)
+    g.land = [[0, 0], [1, 0], [0, 1], [1, 1]].map(function (cr) { return { x: g.cols[cr[0]], y: g.rows[cr[1]] }; });
     g.ctaY = Math.max(g.rows[1] + g.nh / 2, g.Y(705)) + g.ctaGap + g.ctaH / 2;
     return g;
   }
@@ -77,7 +87,7 @@
     else { S = Math.max(0.2, Math.min((pw - 16) / G.W, avail / G.H)); sec.style.height = Math.round(ph * TAIL) + 'px'; }
     var x = (pw - G.W * S) / 2, y = inset + Math.max(0, (avail - G.H * S) / 2);
     cvs.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + S.toFixed(4) + ')';
-    mach.style.left = (G.mcx - 500 * G.k) + 'px'; mach.style.top = G.my + 'px'; mach.style.width = mach.style.height = 1000 * G.k + 'px';
+    [mach, front].forEach(function (m) { m.style.left = (G.mcx - 500 * G.k) + 'px'; m.style.top = G.my + 'px'; m.style.width = m.style.height = 1000 * G.k + 'px'; });
     notes.forEach(function (n) {
       n.style.width = G.nw + 'px'; n.style.height = G.nh + 'px';
       var tag = n.querySelector('.tag'), fs = G.fs; tag.style.fontSize = fs + 'px';
@@ -92,34 +102,60 @@
   function render(p, run, now) {
     var i, counted = 0, gone = 0, busy = 0;
     for (i = 0; i < N; i++) {
-      var n = notes[i], c = (p - (T0 + i * CYC)) / CYC, x, y, sc, rot = 0, skew = SLOPE, z, clipB = 0, clipT = 0, show = true;
+      var n = notes[i], c = (p - (T0 + i * CYC)) / CYC, x, y, sc, rot = 0, skew = SLOPE, z, clipB = 0, clipT = 0, show = true, swing = 0, lean = 0, piv = 0;
       counted += clamp((c - 0.28) / 0.12, 0, 1);
       if (c > 0 && c < 1) busy = 1;
-      if (c < 0) {                                                       // waiting in the stack: the next note in front, the rest behind it
+      // 2026-12-04: the waiting notes stand IN the upper hopper (the gap between the two black guide rails), their lower part
+      // sunk below the hopper line and cut off there, drawn over the machine body so they are not hidden behind it
+      if (c < 0) {                                                       // waiting in the hopper: the next note in front, the rest behind it
         var d = Math.max(0, i - gone);
-        x = G.sx - d * 3; y = G.stY - d * (mobile ? 7 : 9); sc = G.sa; z = 20 - i;
+        x = G.sx + d * 3; y = G.inY - d * (mobile ? 3.5 : 5); sc = G.sa; z = 35 - i;
+        clipB = clamp((y + G.nh * sc / 2 - G.slotAt(x)) / sc, 0, G.nh);
       } else if (c < 0.42) {                                             // pulled down into the hopper slot
         var u = ease(c / 0.42);
-        x = G.sx; y = lerp(G.stY, G.aEnd, u); sc = G.sa; z = 25;
+        x = G.sx; y = lerp(G.inY, G.aEnd, u); sc = G.sa; z = 36;
         clipB = clamp((y + G.nh * sc / 2 - G.slotAt(x)) / sc, 0, G.nh);
         show = clipB < G.nh - 0.5;
-      } else {                                                           // out of the front stacker, then bigger, to its own corner
-        var t = clamp((c - 0.42) / 0.58, 0, 1), em = ease(clamp(t / 0.3, 0, 1)), f = clamp((t - 0.3) / 0.7, 0, 1), v = easeOut(f), vb = backOut(f);
-        var L = G.land[i % 4];
-        x = lerp(G.ox, L.x, v); y = lerp(lerp(G.bStart, G.outY, em), L.y, vb); sc = lerp(G.sa, 1, v);
-        skew = lerp(SLOPE, 0, v); rot = lerp(0, TILT[i % 4], vb); z = 40 + i;
-        clipT = f > 0 ? 0 : clamp((G.oy - (y - G.nh * sc / 2)) / sc, 0, G.nh);
-        show = clipT < G.nh - 0.5;
+      } else {
+        // ONE continuous flow (2026-12-04, v23): the stacker wheels swing the note down out of the machine (reference video), it comes
+        // out already leaning toward the pocket's front edge and rests against it for a moment, then glides on a curve, left or right,
+        // to its corner, turning face-on and growing as it goes. No pauses, no flips, no bounces.
+        var u = clamp((c - 0.42) / 0.54, 0, 1), hh = G.nh * G.sa / 2;
+        var L = G.land[i % 4], dir = L.x < G.rx ? -1 : 1;
+        var ax = smooth(clamp(u / 0.36, 0, 1));                           // out of the wheels into the pocket
+        var bx = clamp((u - 0.38) / 0.62, 0, 1), e = smooth(bx);          // the glide to the corner
+        var P = clamp((G.edgeY - (G.ry - hh)) / G.sa, 0, G.nh);            // the front edge, in note px from its top
+        swing = 80 * (1 - ax);
+        lean = -LEAN * smooth(clamp((u - 0.16) / 0.24, 0, 1)) * (1 - smooth(clamp((bx - 0.05) / 0.55, 0, 1)));
+        piv = P;
+        // position: wheels -> pocket, then a quadratic curve that rises clear of the edge and comes down at the corner
+        var px = lerp(G.ox, G.rx, ax), py = lerp(G.oy - G.nh * G.sa * 0.4, G.ry, ax);
+        var cx = lerp(G.rx, L.x, 0.4), cy = Math.min(G.ry, L.y) - (mobile ? 70 : 120);
+        var q0 = (1 - e) * (1 - e), q1 = 2 * (1 - e) * e, q2 = e * e;
+        x = bx > 0 ? q0 * px + q1 * cx + q2 * L.x : px; y = bx > 0 ? q0 * py + q1 * cy + q2 * L.y : py;
+        sc = lerp(G.sa, 1, e); skew = bx > 0 ? lerp(STK_SKEW, 0, e) : lerp(SLOPE, STK_SKEW, ax);
+        rot = dir * 7 * Math.sin(Math.PI * e) + TILT[i % 4] * e * 0.6;
+        if (bx > 0) { z = 60 + i; clipB = (G.nh - P) * (1 - smooth(clamp(bx / 0.3, 0, 1))); }   // in front now; the part behind the edge slides up into view
+        else {
+          z = 40 + i;
+          var ty = y - hh, cosS = Math.max(0.05, Math.cos(swing * Math.PI / 180));
+          clipT = clamp((G.cavAt(x) - ty) / (G.sa * cosS), 0, G.nh);
+          show = c > 0.43 && clipT < G.nh - 0.5;
+        }
       }
       gone += clamp(c / 0.25, 0, 1);
       n.style.zIndex = z;
-      n.style.transform = 'translate(' + (x - G.nw / 2).toFixed(1) + 'px,' + (y - G.nh / 2).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) skewY(' + skew.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      var H2 = G.nh * sc / 2, ef = (piv * sc - H2).toFixed(1);           // swing about the top edge, lean about the front edge
+      n.style.transform = 'translate(' + (x - G.nw / 2).toFixed(1) + 'px,' + (y - G.nh / 2).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) skewY(' + skew.toFixed(2) + 'deg)' +
+        (swing > 0.05 ? ' translateY(' + (-H2).toFixed(1) + 'px) perspective(700px) rotateX(' + swing.toFixed(2) + 'deg) translateY(' + H2.toFixed(1) + 'px)' : '') +
+        (lean < -0.05 ? ' translateY(' + ef + 'px) perspective(520px) rotateX(' + lean.toFixed(2) + 'deg) translateY(' + (-ef) + 'px)' : '') + ' scale(' + sc.toFixed(3) + ')';
+      n.style.filter = swing > 1 ? 'brightness(' + (1 - 0.35 * Math.sin(swing * Math.PI / 180)).toFixed(3) + ')' : lean < -1 ? 'brightness(' + (1 + 0.06 * Math.sin(-lean * Math.PI / 180)).toFixed(3) + ')' : '';
       n.style.clipPath = clipB > 0.5 ? 'inset(-4px -4px ' + clipB.toFixed(1) + 'px -4px)' : clipT > 0.5 ? 'inset(' + clipT.toFixed(1) + 'px -4px -4px -4px)' : 'none';
       n.style.opacity = show ? '1' : '0';
     }
     var cnt = String(Math.round(counted)); if (cnt !== lastLed) { led.textContent = cnt; lastLed = cnt; }
     var work = run * busy, mx = Math.sin(now / 24) * work * 0.8, my = Math.cos(now / 29) * work * 0.5;
-    mach.style.transform = 'translate(' + mx.toFixed(2) + 'px,' + my.toFixed(2) + 'px)';
+    mach.style.transform = front.style.transform = 'translate(' + mx.toFixed(2) + 'px,' + my.toFixed(2) + 'px)';
     var q = easeOut(clamp((p - (T0 + N * CYC)) / 0.08, 0, 1));
     cta.style.opacity = q.toFixed(3);
     cta.style.transform = 'translate(-50%,' + ((1 - q) * 24).toFixed(1) + 'px) scale(' + (0.94 + 0.06 * backOut(q)).toFixed(3) + ')';

@@ -83,13 +83,72 @@ const INDUSTRIES = ['Automobiles', 'Foundries', 'Furniture', 'Textile', 'Railway
   'Glass industry', 'Carpet industry', 'Plastic moulding', 'Electrical equipment', 'Handicrafts',
   'Sculpture finishing', 'Food decoration', 'Laboratories', 'Workshops'];
 
-/* Three marquee bands. Dealt round-robin so each band gets a mix of short and long
-   names rather than one band of only long ones; each is doubled in the markup so the
-   track can loop on a -50% translate with no visible seam. */
-const IND_BANDS = 3;
-const IND_ROWS = Array.from({ length: IND_BANDS },
-  (_, r) => INDUSTRIES.filter((_, i) => i % IND_BANDS === r));
-const IND_SPEEDS = [44, 54, 38];
+/* ---- section 6 line pieces: workshop vocabulary in the site palette (navy / charcoal / gold / off-white / orange) ----
+   gear badge, weld-spark burst, riveted nameplates, blueprint dimension lines, spray-stencil box, hazard stripe. */
+function indGear(teeth = 12) {
+  const R = 48, r = 39, pts = [];
+  for (let i = 0; i < teeth; i++) {
+    const t = (2 * Math.PI * i) / teeth, w = Math.PI / teeth * 0.55;
+    for (const [rad, ang] of [[r, t - w * 1.25], [R, t - w * 0.7], [R, t + w * 0.7], [r, t + w * 1.25]])
+      pts.push((50 + rad * Math.cos(ang)).toFixed(1) + ',' + (50 + rad * Math.sin(ang)).toFixed(1));
+  }
+  return '<svg class="fx-gear__cog" viewBox="0 0 100 100" aria-hidden="true"><polygon points="' + pts.join(' ') + '"/><circle cx="50" cy="50" r="30"/></svg>';
+}
+function indSpark(n = 16) {
+  let l = '';
+  for (let i = 0; i < n; i++) {
+    const t = (2 * Math.PI * i) / n + (i % 2 ? 0.12 : 0), r0 = 14 + (i % 3) * 3, r1 = i % 2 ? 34 : 47;
+    l += '<line x1="' + (50 + r0 * Math.cos(t)).toFixed(1) + '" y1="' + (50 + r0 * Math.sin(t)).toFixed(1) + '" x2="' + (50 + r1 * Math.cos(t)).toFixed(1) + '" y2="' + (50 + r1 * Math.sin(t)).toFixed(1) + '"/>';
+  }
+  return '<svg class="fx-spark__rays" viewBox="0 0 100 100" aria-hidden="true">' + l + '<circle cx="50" cy="50" r="9"/></svg>';
+}
+function indLine() {
+  const I = (w) => { if (!INDUSTRIES.includes(w)) throw new Error('not an industry: ' + w); return w; };
+  const gl = (w, cls = '') => '<span class="fx-gl ' + cls + '" data-scr>' + I(w) + '</span>';
+  const plates = (ws, mod = '') => '<span class="fx-plates ' + mod + '">' + ws.map((w, i) => '<span class="fx-plate fx-plate--' + (i % 4) + ' fx-gl">' + I(w) + '</span>').join('') + '</span>';
+  /* spray: the word is painted in, speckled mist on the leading edge, overspray dots and drips (text + CSS only) */
+  const spray = (w) => {
+    const drips = [12, 31, 47, 66, 84].map((x, i) => '<i style="left:' + x + '%;--at:' + (x / 100).toFixed(2) + ';--len:' + (0.5 + (i * 7 % 5) * 0.16).toFixed(2) + 'em"></i>').join('');
+    return '<span class="fx-spray" data-fx="spray"><span class="fx-spray__base">' + I(w) + '</span><span class="fx-spray__mist" aria-hidden="true">' + w + '</span><span class="fx-spray__paint" aria-hidden="true">' + w + '</span><span class="fx-spray__drips" aria-hidden="true">' + drips + '</span></span>';
+  };
+  /* shred: the word is cut into bits (11 strips x 2 rows) that part, tumble and fall as it leaves */
+  const shred = (w) => {
+    const C = 11, R = 2;
+    let bits = '';
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const l = (c * 100 / C).toFixed(2), rr = (100 - (c + 1) * 100 / C).toFixed(2), t = (r * 100 / R).toFixed(1), bb = (100 - (r + 1) * 100 / R).toFixed(1);
+      const n = (c * 7 + r * 5) % 11, dx = ((c - (C - 1) / 2) * 0.06 + (n - 5) * 0.05).toFixed(2), dy = (1.2 + n * 0.22 + r * 0.5).toFixed(2), rot = ((n - 5) * 9).toFixed(0), d = (c / C * 0.45 + r * 0.04).toFixed(3);
+      bits += '<span class="fx-shred__bit" style="clip-path:inset(' + t + '% ' + rr + '% ' + bb + '% ' + l + '%);--dx:' + dx + 'em;--dy:' + dy + 'em;--r:' + rot + 'deg;--d:' + d + '">' + w + '</span>';
+    }
+    return '<span class="fx-shred" data-fx="shred"><span class="fx-vh">' + I(w) + '</span><span class="fx-shred__whole" aria-hidden="true">' + w + '</span>' + bits.replace(/<span class="fx-shred__bit"/g, '<span aria-hidden="true" class="fx-shred__bit"') + '</span>';
+  };
+  const dim = (x, y) => '<span class="fx-dim"><span class="fx-dim__rule" aria-hidden="true"></span><span class="fx-dim__row">' + gl(x) + '<i aria-hidden="true">/</i>' + gl(y) + '</span></span>';
+  const parts = [
+    '<h2 class="fx-head" id="pi-ind-title"><span class="fx-sm">Where Pilot</span><span class="fx-pill"><span>equipment</span></span><span class="fx-sm fx-sm--r">is used.</span></h2>',
+    '<span class="fx-gear">' + indGear() + '<b class="pi-ind__num" data-count="' + INDUSTRIES.length + '" data-suffix="+">' + INDUSTRIES.length + '+</b></span>',
+    '<span class="fx-wide fx-gl" data-scr>Applications</span>',
+    spray('Automobiles'),
+    plates(['Foundries', 'Furniture', 'Textile']),
+    dim('Railways', 'Ship building'),
+    '<span class="fx-spark">' + indSpark() + '</span>',
+    gl('Construction equipment', 'fx-big'),
+    gl('Marine', 'fx-outline'),
+    '<span class="fx-pill fx-pill--gold fx-gl"><span>' + I('Pharmaceuticals') + '</span></span>',
+    plates(['Agricultural equipment', 'Machine shops', 'Glass industry'], 'fx-plates--b'),
+    shred('Carpet industry'),
+    dim('Plastic moulding', 'Electrical equipment'),
+    gl('Handicrafts', 'fx-wide'),
+    '<span class="fx-spark fx-spark--sm">' + indSpark(12) + '</span>',
+    '<span class="fx-stencil fx-gl">' + I('Sculpture finishing') + '</span>',
+    plates(['Food decoration', 'Laboratories', 'Workshops'], 'fx-plates--c'),
+    '<span class="fx-hazard" aria-hidden="true"></span>'
+  ];
+  const html = parts.join('');
+  for (const w of INDUSTRIES) if (!html.includes('>' + w + '<')) throw new Error('missing industry: ' + w);
+  return html;
+}
+
+/* One line of application areas, moved sideways by the scroll (pi-home.js). */
 
 /* ---- real posts from the blog ---- */
 /* the six newest posts on the Blogs page: the same source (tools/blog-sources.json) and the same newest-first order as
@@ -237,24 +296,19 @@ const main = `
     </div>
   </section>
 
-  <!-- 6. industries -->
-  <section class="pi-sec pi-ind" id="industries">
-    <div class="pi-home__wrap">
-      <div class="pi-ind__head pi-reveal">
-        <div>
-          <h2 class="pi-home__h2">Where Pilot equipment is used.</h2>
-          <p class="pi-home__lead">Application areas our spray, welding and finishing equipment is specified for.</p>
-        </div>
-        <p class="pi-ind__count"><span class="pi-ind__num" data-count="${INDUSTRIES.length}" data-suffix="+">${INDUSTRIES.length}+</span> application areas</p>
+  <!-- 6. industries: one pinned line moved by the scroll (2026-12-04, scroll idea from techinfinity.io; shapes and colours are the site palette). pi-home.js moves it with the scroll
+       and twists / scrambles the .fx-gl words as they come in. Every one of the ${INDUSTRIES.length} areas appears once. -->
+  <section class="pi-sec pi-ind pi-ind--fx" id="industries" aria-labelledby="pi-ind-title">
+    <div class="pi-ind__pin">
+    <div class="pi-ind__stage">
+      <div class="pi-ind__line">
+        <div class="pi-ind__track">${indLine()}</div>
       </div>
     </div>
-    <!-- full-bleed: the bands run past the wrap on both sides -->
-    <div class="pi-ind__stage pi-reveal">
-      <div class="pi-ind__deck">
-        ${IND_ROWS.map((row, r) => `<div class="pi-ind__row" style="--dur:${IND_SPEEDS[r]}s">
-          <div class="pi-ind__track">${row.concat(row).concat(row).concat(row).map(w => `<span class="pi-ind__word">${w}</span>`).join('')}</div>
-        </div>`).join('\n        ')}
-      </div>
+    <div class="pi-home__wrap pi-ind__foot">
+      <p class="pi-ind__lead">Application areas our spray, welding and finishing equipment is specified for.</p>
+      <div class="pi-ind__bar" aria-hidden="true"><i></i></div>
+    </div>
     </div>
   </section>
 

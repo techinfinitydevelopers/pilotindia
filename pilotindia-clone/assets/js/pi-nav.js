@@ -110,15 +110,18 @@
     // Track active section via IntersectionObserver or viewport position
     if ('IntersectionObserver' in window && sections.length > 0) {
       var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
-            var name = getSectionName(entry.target);
-            if (name) setSectionTitle(name);
-          }
-        });
+        // the observer only says WHEN to look; the label is the section crossing the line 32% down the screen.
+        // (Per-entry ratios broke with the pinned Industries line, which is several screens tall: a short
+        // section leaving the band could re-assert itself over it.)
+        var y = window.innerHeight * 0.32, hit = null;
+        for (var i = 0; i < sections.length; i++) {
+          var r = sections[i].getBoundingClientRect();
+          if (r.height && r.top <= y && r.bottom > y) hit = sections[i];
+        }
+        if (hit) { var name = getSectionName(hit); if (name) setSectionTitle(name); }
       }, {
         rootMargin: '-20% 0px -55% 0px',
-        threshold: [0.15, 0.4]
+        threshold: [0, 0.15, 0.4, 0.6, 0.8, 1]
       });
 
       sections.forEach(function (sec) {

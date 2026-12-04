@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.join(process.cwd(), 'pilotindia-clone');
 const file = path.join(ROOT, 'pages', 'about-us.html');
 let html = fs.readFileSync(file, 'utf8');
-const V = 29;
+const V = 30;
 
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>';
 const COUNTRIES = ['Africa', 'Australia', 'Bangladesh', 'Cyprus', 'Israel', 'New Zealand', 'Philippines', 'South Africa', 'Srilanka', 'Turkey', 'United Arab Emirates'];
@@ -144,8 +144,7 @@ ${RANGE.map((r, i) => `        <li data-reveal style="--d:${i * 70}ms"><a class=
           <a class="pa-btn" href="../pages/contact-us.html">Talk to our team${arrow}</a>
         </div>
         <div class="pa-goal__text">
-          <p>Our goal has always been to provide high quality and cost effective solutions to all the businesses that depend on our products. With constant technological innovation, extensive global presence, strong team building skills and a dedicated workforce our value addition to businesses is unparalleled.</p>
-          <p>We take pride over the fact that over such a long period of time every PILOT customer has been able to achieve quality and perfection in their work. This inspires us to keep introducing high quality products year on year.</p>
+          <p>We aim to give every business high quality, cost-effective solutions. Decades on, each Pilot customer has still achieved quality and perfection in their work, and that keeps us improving.</p>
         </div>
       </div>
     </div>

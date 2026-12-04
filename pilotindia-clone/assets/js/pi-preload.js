@@ -30,7 +30,7 @@
 
   var WORD = 'PILOT', GUN = '/assets/img/tex-90.png', FONT = '/assets/fonts/pi-dm-sans-italic-latin.woff2';
   var NOZ = [0.185, 0.553];                  // the nozzle tip, as a fraction of the 1000 x 1000 cut-out
-  var ENTER = 0.6, WRITE = 3.6, EXIT = 0.6;  // seconds: gun comes in, the fastest the drawing may go (a hand's pace), gun leaves
+  var ENTER = 0.6, WRITE = 2.8, EXIT = 0.6;  // seconds: gun comes in, the fastest the drawing may go (a hand's pace), gun leaves
   // the logo (pilot-logo-1.png, 3384 x 802): the capitals are 574 px tall; each wing picture is 802 px tall with its stripes' flat
   // edges on the capitals' rows (114-687); 66 px between the left wing and the P, 60 px between the T and the right wing.
   var CAPL = 574, WH = 802, GAPL = 66, GAPR = 60;

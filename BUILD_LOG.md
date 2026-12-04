@@ -2876,3 +2876,48 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - pg-product.js: GALLERY += ['currency', 7, ['c-10-uv-mg']]; CROPS regenerated (249); tools/product-crops.py folders += 'currency'; currency-counters.html -> pg-product.js?v=38.
 - NOT used: PILOT-C-50 UV MG (3 images): the site has no C-50 card (only a tile image on /office), so nowhere to show it.
 - Verified 1440 + 390: 7 thumbs (two rows), counter 1/7 -> 2/7, no overflow, no JS errors. Backup: backups/pg-product-before-currency-2026-12-04.js.
+
+## 2026-12-04 - Office note scene v25: whole notes, tags above, slight curl (local, not pushed)
+- User: the note should come out only slightly bent/curved and tilted toward the pocket edges, then travel left/right; all notes fully visible (not cropped); the 4 tags above the notes, not overlapping them.
+- pg-count.js v25 / pg-count.css v15 (office/index.html): notes keep their real aspect ratio (ASP 2.386 / 2.156 / 2.358 / 1.996, per-note height n._h) so none is cropped any more (the Rs100 and Rs20 were cut by background-size: cover); the paper band is gone from the note: each point is a separate .pg-count__tag label above the landed note, fading in as the note arrives (follows the note's position/rotation/scale).
+- Lean 38 -> 16 deg; new curl: while leaning the note is drawn as K=8 strips (.bend .s), each rotateX'd a little more (BEND 10 deg at the ends), per-strip brightness + drop-shadow; reverts to the plain note otherwise.
+- Canvas: desktop H 716, rows [232, 482]; phone H 790, rows [488, 640] to make room for the tags. Checked 1440x900 and 390x844 at final + mid-flight: all four notes and tags fully visible, CTA below, no page errors.
+- Backups: backups/pg-count-v23-before-tags-2026-12-04.js (+ css v14), backups/pg-count-v25-tags-above-2026-12-04.js.
+
+## 2026-12-04 - Preloader pace (local, not pushed)
+- pi-preload.js: drawing minimum WRITE 3.6 s -> 2.8 s (total about 6 s -> 5.2 s). serve.mjs tag v=8 -> v=9.
+- Headless check: frame timing could not be measured (rAF does not fire in this headless Chrome even on the plain home page). Smoothness not verified on a real display.
+- Backup of the prior file: backups/pi-preload-before-smooth-2026-12-04.js.
+
+## 2026-12-04 - Office note scene v26: tags attached to the notes (local, not pushed)
+- User: tags must be attached to the notes, the whole note visible. Tag is now flush on the note's top edge (rounded top tab, orange seam) and uses the SAME transform chain and pivot as its note (translate lifted by tag height, rotate, skewY, swing, lean, scale; transform-origin = note centre), so it travels, tilts and scales with the note from the start of the glide (fades in bx 0.1-0.4). The note below it is untouched and whole.
+- Also fixed a v25 bug: the note's translate used the tallest note's height (G.nh) instead of its own (NH), so shorter notes sat a few px low.
+- pg-count.js ?v=26 / pg-count.css ?v=16. Checked 1440 + 390 final and mid-flight. Backup: backups/pg-count-v26-tags-attached-2026-12-04.js.
+
+## 2026-12-04 - Office note scene v28: note leaves the machine level (local, not pushed)
+- User: the left-high tilt of the emerging note is wrong; make it near-parallel, rotated slightly from the right, like a real note dropping out.
+- pg-count.js ?v=28: skew now follows the cavity rim (10 deg) only while the note is still cut by it, then eases to REST_SKEW 2 (was held at 10 until the glide); rotation gets RIGHT_UP 3.5 deg (right end raised) easing to level over the first 70% of the exit; sliver guard: a clipped note shows only when >3 px of it is out (removes a hairline at the first frame).
+- Checked 1440x900 at p 0.14-0.185 (note leaves level, right end slightly up, tag attached). Backup: backups/pg-count-v28-level-exit-2026-12-04.js.
+
+## 2026-12-04 - About Us: globe glow and goal section (local, not pushed)
+- pi-globe.js: orange halo around the globe alpha .16 -> .05.
+- Goal section: two paragraphs -> one short one ("We aim to give every business high quality, cost-effective solutions..."); heading and "Talk to our team" CTA unchanged. pi-about.css: section bottom padding clamp(32-64px) (was 48-96), card padding clamp(24-44px) (was 28-64), heading gap 18px. Card is 234px high at the pane width. tools/about-us.mjs V=30 (generator rerun).
+
+## 2026-12-04 - All product pages audited (64 model pages, 1440 + 390)
+- Report: product-pages-audit-2026-12-04.md (tech data / features >5 / no video / no Buy Now Amazon). Tech data: all present. No video: 21 pages. No Amazon Buy Now: 41 pages (only Air Brush, Shredders, Legacy-except-59S have it); links must come from the client.
+- Fixes (pg-product.css ?v=36 on all 16 pages, pg-product.js ?v=39 on 2): (1) Power Tools model pages sat ~6000px down under the hub landing sections: hidden in model view (#select-series-re, .pg-marquee, .pg-spray-track, #pg-chain, #pg-tech, section.pg-why, #faq); (2) Electric Series mobile: grey intro banner above the model hidden; (3) "ELECTRO HYDRAULIC (copy)" title: " (copy)" stripped in nameOf; (4) long titles (>26 chars, e.g. Gas Torches Premium...) get .pgp-title--long (60px max) instead of 4 huge lines.
+- Checked: no overflow and no JS errors at 1440 and 390 on all 64 pages; the catalogue lead popup appears after a few seconds by design (pi_lead_t0), not a bug. Backups: backups/pg-product-before-audit-2026-12-04.js, backups/pg-product-css-before-audit-2026-12-04.css.
+
+## 2026-12-04 - Home "Where Pilot equipment is used" -> one scroll-driven line + console errors fixed
+- Section 6 (tools/home.mjs + pi-home.css ?v=25 + pi-home.js ?v=13): the 3 marquee bands became ONE pinned line moved by the page scroll (idea from techinfinity.io; 1.25px of travel per px scrolled, sticky .pi-ind__pin, section height = pin + travel / 1.25). Pieces use the site palette, not the reference's: "Where Pilot [equipment] is used." with a paint-drip pill, a gold gear for 20+ that turns with the scroll, wide caps, riveted nameplates, blueprint dimension lines, weld sparks, outline MARINE that fills gold, a stencil box, a hazard stripe. All 20 areas appear once (the generator throws if one is missing).
+- Effects: .fx-gl words twist, slice and RGB-split (orange/gold) then settle, with a letter scramble, as they reach 88% of the width (re-arm when scrolled back). "Automobiles" is spray-painted in (speckled mist edge + drips, text only). "Carpet industry" is cut into 22 bits that tumble and fall as it leaves. User rejected product images in the effects.
+- index.html: generator is NOT byte-idempotent any more (other tools add decoding="async" etc.), so section 6 was spliced into the committed index.html instead of keeping the full regenerate.
+- pi-nav.js: the section label is now the section crossing 32% of the viewport (per-entry ratios never fired for the tall pinned section and let Manufacturing re-assert itself).
+- Console errors: (1) "Refused to apply style from '/'": Airlift's bv-font-style-lazyload script loaded (../)index.html as a stylesheet (301 to "/") on 45 pages -> removed by tools/fix-bv-font-lazyload.mjs. (2) "Unexpected token '<'": assets/js/swiper-min.js was a saved HTML page -> replaced with an empty commented script (original in backups/swiper-min-html-2026-12-04/). (3) Font Awesome all.css blocked by a stale CDN integrity hash on 224 pages -> tools/fix-fa-integrity.mjs drops it. Home, about-us, office, power-tools clean at 1440 and 390.
+- Backups: backups/pi-home-css-before-ind-scroll-2026-12-04.css, pi-home-js-..., home-mjs-... Not committed.
+
+## 2026-12-04 - Product hero empty space + circular area tiles (local until pushed)
+- Product pages (shared pg-product.css, desktop >=901px): hero text was bottom-aligned (align-items:end) against a tall photo column (7-8 thumbnails wrapped onto two rows), leaving ~300px empty above the title (e.g. PILOT - 12 CC). Now align-items:center and thumbnails stay on one row (.pgp--lean .pgp-thumbs nowrap, thumbs flex 1 1 0, max 84px). Hero 644px -> 527px on 12 CC.
+- Audit (62 product pages, 1280 and 775 wide): largest remaining text-vs-photo difference 178px (about 89px above and below the text), no page over 200px. Narrow gun photos (Evolution, Legacy 68 N, P 80) still sit in a square card at tablet/phone widths, so they show side margins inside the card (photo is tall and thin; not changed).
+- Circular area-of-application artwork (currency counters, currency sorter, 9 paper shredders = 15 pages; images paper, credit-card, cds, staples, u-pins and the five sector icons) now renders as plain circles: pg-product.js ROUNDIMG regex adds class pgp-areas--round; CSS: no border/background, border-radius 50%, max 104px, aspect 1:1. Tile lists with other artwork keep the rounded tiles.
+- Versions: pg-product.css?v=38, pg-product.js?v=40 on all pages. Temp tools/zz-*.mjs deleted.

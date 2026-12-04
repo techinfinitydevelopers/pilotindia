@@ -325,3 +325,103 @@
   band.addEventListener('pointerenter', function () { band.classList.add('is-hot'); });
   band.addEventListener('pointerleave', function () { band.classList.remove('is-hot'); clearTimeout(idle); rest(); });
 })();
+
+/* Industries: ONE line pulled sideways by the page scroll, techinfinity.io style (2026-12-04).
+   The section is made tall, its .pi-ind__pin sticks for the length of it, and the track moves left by progress * travel: the
+   first piece starts at the page gutter and the last one stops at the right gutter. Each .fx-gl word waits hidden until it
+   reaches ~88% of the width, then twists in (.is-gl, CSS) while its letters scramble and resolve; scrolling back past it
+   re-arms it. No script / reduced motion = no pin, the pieces wrap. */
+(function () {
+  var sec = document.querySelector('.pi-ind');
+  if (!sec) return;
+  var pin = sec.querySelector('.pi-ind__pin'), track = sec.querySelector('.pi-ind__track'), bar = sec.querySelector('.pi-ind__bar i'), gear = sec.querySelector('.fx-gear');
+  var wrap = document.querySelector('.pi-home__wrap');
+  if (!pin || !track) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var RATE = 1.25;                                   // px the line moves per px scrolled (techinfinity.io is ~1.1)
+  var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0;
+  var gls = Array.prototype.map.call(track.querySelectorAll('.fx-gl'), function (el) {
+    return { el: el, x: 0, w: 0, on: false, txt: el.getAttribute('data-scr') !== null ? el.textContent : null, t: 0 };
+  });
+  var fxs = Array.prototype.map.call(track.querySelectorAll('[data-fx]'), function (el) {
+    return { el: el, kind: el.getAttribute('data-fx'), x: 0, w: 0, k: -1 };
+  });
+  var GLYPHS = '#%&/\\<>_=+*?!$@{}[]01';
+
+  function scramble(g) {
+    if (!g.txt) return;
+    var t0 = performance.now(), dur = 620, src = g.txt, my = ++g.t;
+    (function tick(now) {
+      if (my !== g.t) return;
+      var k = Math.min(1, (now - t0) / dur), out = '';
+      for (var i = 0; i < src.length; i++) {
+        var c = src[i];
+        out += (c === ' ' || i < k * src.length) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      g.el.textContent = out;
+      if (k < 1) requestAnimationFrame(tick); else g.el.textContent = src;
+    })(t0);
+  }
+
+  function measure() {
+    sec.classList.add('is-on');
+    sec.style.height = '';
+    track.style.transform = 'none';
+    var gut = 24;
+    if (wrap) { var cs = getComputedStyle(wrap), wr = wrap.getBoundingClientRect(); gut = Math.max(16, wr.left + (parseFloat(cs.paddingLeft) || 0)); }
+    sec.style.setProperty('--ind-gut', gut + 'px');
+    vw = pin.clientWidth;
+    travel = Math.max(0, track.scrollWidth - vw);
+    if (travel < 4) { sec.classList.remove('is-on'); gls.forEach(function (g) { g.el.classList.remove('is-wait', 'is-gl'); }); return; }
+    var tr = track.getBoundingClientRect();
+    gls.forEach(function (g) { var r = g.el.getBoundingClientRect(); g.x = r.left - tr.left; g.w = r.width; });
+    fxs.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.x = r.left - tr.left; o.w = r.width; o.k = -1; });
+    span = travel / RATE;
+    sec.style.height = (pin.offsetHeight + span) + 'px';
+    update();
+    paint();
+  }
+
+  function paint() {
+    var dx = -cur * travel;
+    track.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,0,0)';
+    if (bar) bar.style.transform = 'scaleX(' + cur.toFixed(4) + ')';
+    if (gear) gear.style.setProperty('--turn', (cur * 540).toFixed(1) + 'deg');   // the count's gear turns with the line
+    // spray: painted while the word crosses from ~92% to ~35% of the width; shred: cut up from ~45% until its left edge leaves
+    for (var q = 0; q < fxs.length; q++) {
+      var o = fxs[q], l = o.x + dx, k;
+      if (o.kind === 'spray') k = (vw * 0.92 - l) / Math.max(1, vw * 0.57);
+      else k = (vw * 0.45 - l) / Math.max(1, vw * 0.45);
+      k = Math.min(1, Math.max(0, k));
+      if (Math.abs(k - o.k) > 0.001) { o.k = k; o.el.style.setProperty('--k', k.toFixed(4)); }
+    }
+    for (var i = 0; i < gls.length; i++) {
+      var g = gls[i], left = g.x + dx;
+      if (!g.on && left < vw * 0.88) {                // arrived: twist in + scramble
+        g.on = true; g.el.classList.remove('is-wait'); g.el.classList.add('is-gl'); scramble(g);
+      } else if (g.on && left > vw * 1.02) {          // scrolled back out to the right: re-arm
+        g.on = false; g.t++; if (g.txt) g.el.textContent = g.txt; g.el.classList.remove('is-gl'); g.el.classList.add('is-wait');
+      } else if (!g.on && !g.el.classList.contains('is-wait')) g.el.classList.add('is-wait');
+    }
+  }
+
+  function update() {
+    if (!sec.classList.contains('is-on')) return;
+    goal = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span));
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+
+  function step() {
+    raf = 0;
+    cur += (goal - cur) * 0.2;
+    if (Math.abs(goal - cur) < 0.0004) cur = goal; else raf = requestAnimationFrame(step);
+    paint();
+  }
+
+  measure();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', function () { clearTimeout(measure.t); measure.t = setTimeout(measure, 120); });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();

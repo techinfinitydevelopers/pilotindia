@@ -55,18 +55,25 @@
   background-color: #e9e6dc; background-size: cover; background-position: center; background-repeat: no-repeat;
   box-shadow: 0 16px 28px -16px rgba(17, 17, 20, 0.55), 0 1px 3px rgba(17, 17, 20, 0.25);
 }
-.pg-count__note .band {
-  position: absolute; left: 0; right: 0; top: 0; height: 27%; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 12px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(249, 246, 239, 0.95)); border-bottom: 2px solid var(--c-acc);
-  box-shadow: 0 2px 6px rgba(17, 17, 20, 0.18);
+/* the curl: while a note leans out of the machine it is drawn as thin strips (pg-count.js), each tipped a little more than the last */
+.pg-count__note .bend { position: absolute; inset: 0; display: none; }
+.pg-count__note .bend .s { position: absolute; left: 0; top: 0; display: block; background-repeat: no-repeat; transform-origin: 50% 0; will-change: transform; }
+.pg-count__note.is-bend { background-image: none !important; box-shadow: none; }
+.pg-count__note.is-bend .bend { display: block; }
+/* a point: a label above its note (v24), not printed on it */
+.pg-count__tag {
+  position: absolute; left: 0; top: 0; z-index: 70; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 9px; border-radius: 12px 12px 0 0;
+  background: #fff; border: 1px solid rgba(17, 17, 20, 0.1); border-bottom: 3px solid var(--c-acc); box-shadow: 0 -8px 16px -12px rgba(17, 17, 20, 0.45);
+  opacity: 0; will-change: transform, opacity; pointer-events: none; text-align: left;
 }
-.pg-count__note .band b { flex: none; display: grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--c-acc); color: #111114; font: 800 11px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.04em; }
-.pg-count__note .tag { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; color: #111114; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; }
+.pg-count__tag b { flex: none; display: grid; place-items: center; min-width: 28px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--c-acc); color: #111114; font: 800 12px/1 var(--pi-font-body, system-ui, sans-serif); letter-spacing: 0.04em; }
+.pg-count__tag .tag { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; color: #111114; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; }
+.pg-count.is-static .pg-count__tag { opacity: 1; }
 
 @media (max-width: 760px) {
   .pg-count__points { grid-template-columns: 1fr; }
-  .pg-count__note .band { gap: 8px; padding: 0 12px 0 9px; }
-  .pg-count__note .band b { min-width: 22px; height: 18px; font-size: 10px; }
+  .pg-count__tag { gap: 7px; padding: 0 10px 0 6px; border-radius: 9px 9px 0 0; }
+  .pg-count__tag b { min-width: 22px; height: 18px; font-size: 10px; }
   .pg-count.is-on .pg-count__cta { font-size: 19px; min-height: 66px; padding: 8px 8px 8px 28px; gap: 16px; }
   .pg-count.is-on .pg-count__cta i { width: 48px; height: 48px; }
   .pg-count.is-on .pg-count__cta svg { width: 22px; height: 22px; }

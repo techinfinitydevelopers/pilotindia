@@ -152,7 +152,7 @@
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
     ctx.strokeStyle = 'rgba(245,134,52,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
     var halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.16);
-    halo.addColorStop(0, 'rgba(245,134,52,.16)'); halo.addColorStop(1, 'rgba(245,134,52,0)');
+    halo.addColorStop(0, 'rgba(245,134,52,.05)'); halo.addColorStop(1, 'rgba(245,134,52,0)');
     ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, 6.2832); ctx.fill();
 
     // graticule (every 15 deg)

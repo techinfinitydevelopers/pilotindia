@@ -1283,185 +1283,245 @@
 }
 
 
-/* ============================ 6. industries (marquee bands) ============================
+/* ============================ 6. industries (one line, driven by scroll, techinfinity.io style) ============================
 
-   Three bands of application areas drifting past at different speeds.
+   2026-12-04: one pinned line pulled sideways by the page scroll (the scroll idea is from techinfinity.io;
+   the pieces are Pilot's own workshop vocabulary in the site palette): a paint pill with a drip, a gear
+   badge for the count, riveted nameplates, blueprint dimension lines, weld-spark bursts, a spray stencil,
+   a hazard stripe. Words with .fx-gl twist / scramble when they come in (pi-home.js adds .is-gl), then settle.
+   Sizes are in em of the track's font-size so the line scales as one piece.
+   No script / reduced motion: the pin is not sticky and the pieces wrap.
+   Earlier versions: backups/pi-home-css-before-ind-scroll-2026-12-04.css */
 
-   The first cut of this put the bands on a cursor-tilted 3D plane. Seen rendered,
-   the perspective sheared the type into a blurry pseudo-italic and threw the right
-   edge out of focus - the depth cost legibility and bought nothing, so the plane is
-   flat now and the interest comes from the type itself: alternating solid and
-   outlined words, which is a marquee convention and reads as deliberate rather than
-   as a grey wall of text. */
-
-.pi-ind {
+.pi-ind { position: relative; padding: 0; color: #fff; }
+.pi-ind__pin {
   position: relative;
-  background: var(--h-ink);
   overflow: hidden;
-  padding-bottom: clamp(24px, 2.6vw, 36px);
-}
-.pi-ind::before {
-  content: "";
-  position: absolute;
-  top: -25%;
-  right: -8%;
-  width: 52%;
-  height: 130%;
-  background: radial-gradient(closest-side, rgba(245, 134, 52, 0.11), transparent 72%);
-  pointer-events: none;
-}
-
-.pi-ind .pi-home__h2 { color: #fff; }
-.pi-ind .pi-home__lead { color: #a1a1aa; max-width: 46ch; }
-
-.pi-ind__head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
-  margin-bottom: 58px;
-}
-
-/* Stacked, so the numeral can carry real size: inline on a shared baseline it was
-   capped by the label beside it and read as a footnote rather than as the figure
-   the section is about. */
-.pi-ind__count {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  margin: 0;
-  --ind-lab: 12px;
-  font-size: var(--ind-lab);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #8a8a93;
-  white-space: nowrap;
-  /* Letter-spacing adds space AFTER the last glyph too, so right-aligned the label's
-     ink stops 0.2em short of the edge. The label is a bare text node, so the only
-     way to pull it out is to move this whole box by that amount... */
-  margin-right: calc(var(--ind-lab) * -0.2);
+  justify-content: center;
+  gap: clamp(20px, 4vh, 44px);
+  padding: clamp(72px, 10vh, 110px) 0 clamp(28px, 5vh, 56px);
 }
-.pi-ind__num {
-  font-family: var(--pi-font-heading, Roboto, system-ui, sans-serif);
-  font-size: clamp(64px, 7.5vw, 112px);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  color: var(--h-accent);
-  /* ...which would drag the numeral out with it, so it pays that back, and also the
-     0.017em its ink overshoots the box by (tight tracking trims the box while the
-     glyph's side bearing is small; measured with canvas actualBoundingBoxRight, and
-     it scales with the font size, hence em). */
-  margin-right: calc(var(--ind-lab) * 0.2 + 0.017em);
-}
+.pi-ind.is-on .pi-ind__pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
 
-/* ---- the bands ---- */
-
-.pi-ind__stage {
-  position: relative;
-  z-index: 1;
-  /* hairlines top and bottom so the three bands read as one contained block */
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 8px 0;
-}
-
-.pi-ind__deck {
-  display: flex;
-  flex-direction: column;
-}
-
-@keyframes pi-ind-run {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
-}
-
-.pi-ind__row {
-  overflow: hidden;
-  padding: 7px 0;
-  /* feathered ends, so names enter and leave rather than being chopped */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
+.pi-ind__stage { position: relative; z-index: 1; }
+.pi-ind.is-on .pi-ind__stage { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+.pi-ind__line { overflow: hidden; padding: 0.6em var(--ind-gut, 24px) 1.2em; }
 .pi-ind__track {
+  --o: var(--h-accent, #f58634);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  width: max-content;
-  animation: pi-ind-run var(--dur, 44s) linear infinite;
-}
-/* alternate direction so the bands counter-scroll */
-.pi-ind__row:nth-child(even) .pi-ind__track { animation-direction: reverse; }
-/* hovering a band holds it still so a name can actually be read */
-.pi-ind__row:hover .pi-ind__track,
-.pi-ind__row:focus-within .pi-ind__track { animation-play-state: paused; }
-
-/* Each area is a chip. The previous pass set them as huge display type with every
-   other word outlined, which read as hollow and unfinished rather than rhythmic,
-   and three rows of it was a wall. Chips are the vocabulary the rest of the site
-   already speaks - nav phone, footer contacts, FAQ marker - so the band belongs to
-   the page instead of shouting over it. */
-.pi-ind__word {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--pi-radius-pill, 999px);
-  background: rgba(255, 255, 255, 0.028);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: #c8c8ce;
-  cursor: default;
-  transition: color 0.24s ease, border-color 0.24s ease,
-              background 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* accent pip inside the chip, which gives the row texture without a separator
-   floating loose between items */
-.pi-ind__word::before {
-  content: "";
-  flex: none;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--h-accent);
-  opacity: 0.55;
-  transition: opacity 0.24s ease, transform 0.28s ease;
-}
-
-.pi-ind__word:hover {
+  gap: 1.6em 2.4em;
+  font-size: clamp(13px, 1.5vw, 26px);
+  font-family: var(--pi-font-body, system-ui, sans-serif);
   color: #fff;
-  border-color: rgba(245, 134, 52, 0.55);
-  background: rgba(245, 134, 52, 0.1);
-  transform: translateY(-2px);
+  line-height: 1;
 }
-.pi-ind__word:hover::before { opacity: 1; transform: scale(1.25); }
+.pi-ind.is-on .pi-ind__line { overflow: visible; padding-left: 0; padding-right: 0; }
+.pi-ind.is-on .pi-ind__track { flex-wrap: nowrap; width: max-content; padding: 0 var(--ind-gut, 24px); will-change: transform; }
+.pi-ind__track > * { flex: none; }
+
+/* foot: the lead line and the progress rule */
+.pi-ind__foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; }
+.pi-ind__lead { margin: 0; flex: none; max-width: 40ch; font-size: 14px; line-height: 1.5; color: rgba(250, 247, 242, 0.55); }
+.pi-ind__bar { display: none; }
+.pi-ind.is-on .pi-ind__bar { display: block; position: relative; flex: 1 1 auto; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+.pi-ind__bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--h-accent, #f58634); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* ---- pieces ---- */
+.pi-ind__track { --navy: var(--pi-navy, #1b365d); --char: var(--pi-charcoal, #2d2d2d); --gold: var(--pi-gold, #f4b400); --off: var(--pi-offwhite, #faf7f2); }
+
+/* the heading: "Where Pilot" / [equipment] / "is used." */
+.pi-ind .fx-head {
+  display: grid; justify-items: start; row-gap: 0.2em;
+  margin: 0; padding: 0; font: inherit; color: var(--off); text-transform: none; letter-spacing: 0;
+}
+.fx-sm { font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-size: 2.5em; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--off); }
+.fx-sm--r { justify-self: end; padding-right: 0.2em; color: var(--gold); }
+
+/* a fat paint pill with a drip running off its lower edge */
+.fx-pill {
+  position: relative; display: inline-block;
+  padding: 0.2em 0.72em 0.28em; border-radius: 999px;
+  background: var(--o); color: var(--char);
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic;
+  font-size: 4.2em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap;
+  box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.16);
+}
+.fx-pill > span { position: relative; z-index: 1; }
+.fx-pill::before, .fx-pill::after {
+  content: ""; position: absolute; top: 70%; width: 0.16em; border-radius: 0 0 0.1em 0.1em; background: inherit;
+  transform-origin: 50% 0; animation: fx-drip 3.6s ease-in-out infinite;
+}
+.fx-pill::before { left: 22%; height: 0.62em; }
+.fx-pill::after { left: 68%; width: 0.11em; height: 0.44em; animation-delay: -1.4s; }
+@keyframes fx-drip { 0%, 100% { transform: scaleY(0.75); } 50% { transform: scaleY(1.15); } }
+.fx-pill--gold { font-size: 3em; background: var(--gold); transform: rotate(-3deg); }
+
+/* the count sits in a gear that turns with the scroll (pi-home.js sets --turn) */
+.fx-gear { position: relative; display: grid; place-items: center; width: 7.2em; aspect-ratio: 1; }
+.fx-gear__cog { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--turn, 0deg)); }
+.fx-gear__cog polygon { fill: var(--gold); }
+.fx-gear__cog circle { fill: var(--navy); stroke: var(--char); stroke-width: 2; }
+.pi-ind .fx-gear b.pi-ind__num { position: relative; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-size: 2.3em; font-weight: 800; letter-spacing: -0.05em; color: var(--off) !important; }
+
+.fx-wide {
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic;
+  font-size: 4.6em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--off);
+  background: linear-gradient(transparent 82%, var(--o) 82%, var(--o) 90%, transparent 90%) no-repeat;
+}
+.fx-big { font-size: 3.3em; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; color: var(--off); }
+.fx-big::first-letter { color: var(--gold); }
+/* outline word that fills with gold as it arrives */
+.fx-outline {
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic;
+  font-size: 6em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 0.022em var(--off);
+  background: linear-gradient(90deg, var(--gold) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  transition: background-position 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.4s;
+}
+.fx-outline.is-gl { background-position: 0 0; }
+
+/* riveted nameplates */
+.fx-plates { display: flex; flex-direction: column; align-items: flex-start; gap: 0.16em; }
+.fx-plate {
+  position: relative; display: inline-block; padding: 0.16em 0.95em 0.2em;
+  border-radius: 0.14em; border: 0.05em solid rgba(45, 45, 45, 0.45);
+  font-size: 1.8em; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; color: var(--char);
+  background-image: radial-gradient(circle at 0.42em 50%, var(--char) 0.1em, transparent 0.12em),
+                    radial-gradient(circle at calc(100% - 0.42em) 50%, var(--char) 0.1em, transparent 0.12em);
+  box-shadow: 0 0.1em 0 rgba(0, 0, 0, 0.28);
+}
+.fx-plate--0 { background-color: var(--off); transform: rotate(-4deg); margin-left: 0.5em; }
+.fx-plate--1 { background-color: var(--gold); transform: rotate(2.5deg); margin-left: 1.5em; }
+.fx-plate--2 { background-color: var(--o); transform: rotate(-1.5deg); margin-left: 0.2em; }
+.fx-plate--3 { background-color: #c9d3e0; transform: rotate(3.5deg); margin-left: 1.1em; }
+.fx-plates--b .fx-plate--0 { background-color: var(--gold); }
+.fx-plates--b .fx-plate--1 { background-color: var(--off); }
+.fx-plates--c .fx-plate--1 { background-color: #c9d3e0; }
+.fx-plates--c .fx-plate--2 { background-color: var(--gold); }
+
+/* blueprint dimension line over a pair */
+.fx-dim { display: inline-flex; flex-direction: column; gap: 0.35em; }
+.fx-dim__rule { position: relative; height: 0.9em; margin: 0 0.1em; border-left: 1px solid var(--off); border-right: 1px solid var(--off); opacity: 0.6; }
+.fx-dim__rule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--off); }
+.fx-dim__rule::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 0.3em); height: 0.6em;
+  background: linear-gradient(135deg, transparent 45%, var(--off) 45% 55%, transparent 55%) left / 0.6em 0.6em no-repeat,
+              linear-gradient(-45deg, transparent 45%, var(--off) 45% 55%, transparent 55%) right / 0.6em 0.6em no-repeat;
+}
+.fx-dim__row { display: inline-flex; align-items: baseline; gap: 0.4em; font-size: 2.9em; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; color: var(--off); }
+.fx-dim__row i { font-style: normal; font-weight: 300; color: var(--gold); }
+
+/* weld spark */
+.fx-spark { position: relative; display: block; width: 5.4em; aspect-ratio: 1; }
+.fx-spark--sm { width: 4em; }
+.fx-spark__rays { width: 100%; height: 100%; animation: fx-flicker 1.6s steps(2, end) infinite; }
+.fx-spark__rays line { stroke: var(--gold); stroke-width: 3.4; stroke-linecap: round; }
+.fx-spark__rays line:nth-child(3n) { stroke: var(--o); }
+.fx-spark__rays circle { fill: var(--off); }
+@keyframes fx-flicker { 0% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: 0.7; transform: scale(0.92) rotate(8deg); } }
+
+/* spray stencil: dashed cut-out box, letters with a bridge gap */
+.fx-stencil {
+  padding: 0.22em 0.7em; border: 0.06em dashed var(--off); border-radius: 0.2em;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic;
+  font-size: 2.6em; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; color: var(--o);
+  -webkit-mask-image: linear-gradient(transparent 48%, #000 48%, #000 52%, transparent 52%), linear-gradient(#000, #000);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transform: rotate(2deg);
+}
+
+/* spray (text only): a faint ghost of the word; orange paint sweeps in with a speckled mist edge ahead of it,
+   a few overspray dots, then drips run down from the letters (--k 0..1 from pi-home.js) */
+.fx-spray { position: relative; display: inline-block; --k: 0; }
+.fx-spray__base, .fx-spray__paint, .fx-spray__mist {
+  display: block; white-space: nowrap;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic;
+  font-size: 4.6em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; padding: 0 0.14em;
+}
+.fx-spray__base { color: transparent; -webkit-text-stroke: 0.012em rgba(250, 247, 242, 0.2); }
+.fx-spray__paint, .fx-spray__mist { position: absolute; left: 0; top: 0; color: var(--o); }
+.fx-spray__paint {
+  text-shadow: 0 0 0.05em rgba(245, 134, 52, 0.6);
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--k) * 112% - 12%), transparent calc(var(--k) * 112% - 4%));
+  mask-image: linear-gradient(100deg, #000 calc(var(--k) * 112% - 12%), transparent calc(var(--k) * 112% - 4%));
+}
+/* the mist: a blurred, dotted copy just ahead of the solid paint */
+.fx-spray__mist {
+  filter: blur(0.025em);
+  -webkit-mask-image: radial-gradient(circle, #000 0.022em, transparent 0.03em), linear-gradient(100deg, transparent calc(var(--k) * 112% - 16%), #000 calc(var(--k) * 112% - 6%), transparent calc(var(--k) * 112% + 4%));
+  -webkit-mask-size: 0.075em 0.09em, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle, #000 0.022em, transparent 0.03em), linear-gradient(100deg, transparent calc(var(--k) * 112% - 16%), #000 calc(var(--k) * 112% - 6%), transparent calc(var(--k) * 112% + 4%));
+  mask-size: 0.075em 0.09em, 100% 100%;
+  mask-composite: intersect;
+  text-shadow: 0.04em -0.03em 0 var(--o), -0.05em 0.05em 0 var(--o), 0.02em 0.07em 0 var(--o);
+}
+/* drips: each starts once the paint has passed it */
+.fx-spray__drips { position: absolute; left: 0; right: 0; bottom: 0.55em; height: 0; font-size: 4.6em; pointer-events: none; }
+.fx-spray__drips i {
+  position: absolute; top: 0; width: 0.055em; height: var(--len); border-radius: 0 0 0.05em 0.05em; background: var(--o);
+  transform-origin: 50% 0; transform: scaleY(clamp(0, (var(--k) - var(--at)) * 3.2, 1));
+}
+.fx-spray__drips i::after { content: ""; position: absolute; left: 50%; bottom: -0.04em; width: 0.09em; height: 0.09em; margin-left: -0.045em; border-radius: 50%; background: inherit; }
+
+/* shred (text only): the whole word shows until --k > 0, then it is swapped for 22 bits that part, tumble and fall */
+.fx-shred { position: relative; display: inline-block; --k: 0; }
+.fx-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fx-shred__whole, .fx-shred__bit {
+  display: block; white-space: nowrap;
+  font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; text-transform: uppercase;
+  font-size: 3.6em; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; color: var(--off);
+}
+.fx-shred__whole { opacity: calc(1 - min(1, var(--k) * 400)); }
+.fx-shred__bit {
+  position: absolute; left: 0; top: 0;
+  --kk: clamp(0, (var(--k) - var(--d)) / (1 - var(--d)), 1);
+  opacity: calc(min(1, var(--k) * 400) * (1 - var(--kk)));
+  transform: translate(calc(var(--kk) * var(--dx)), calc(var(--kk) * var(--kk) * var(--dy) * 1.7)) rotate(calc(var(--kk) * var(--r)));
+  transform-origin: 50% 50%;
+}
+
+/* hazard stripe at the end of the line */
+.fx-hazard { display: block; width: 9em; height: 1.2em; border-radius: 0.15em; transform: skewX(-12deg);
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 0.5em, var(--char) 0.5em 1em); }
+
+/* ---- the glitch: twisted + split + sliced first, then normal ---- */
+.fx-gl { display: inline-block; }
+.fx-gl.is-gl { animation: fx-glitch 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fx-tag.fx-gl.is-gl:nth-child(2) { animation-delay: 0.08s; }
+.fx-tag.fx-gl.is-gl:nth-child(3) { animation-delay: 0.16s; }
+.fx-tag.fx-gl.is-gl:nth-child(4) { animation-delay: 0.24s; }
+@keyframes fx-glitch {
+  0%   { translate: 0.4em 0; rotate: -14deg; scale: 1.18 0.86; filter: blur(3px); opacity: 0.2;
+         text-shadow: -0.09em 0 #f58634, 0.09em 0 #f4b400; clip-path: inset(12% 0 52% 0); }
+  12%  { translate: -0.18em 0; rotate: 9deg; scale: 0.92 1.12; filter: blur(1px); opacity: 1;
+         clip-path: inset(58% 0 4% 0); }
+  24%  { translate: 0.12em 0; rotate: -6deg; scale: 1.08 0.94; text-shadow: 0.07em 0 #f58634, -0.07em 0 #f4b400;
+         clip-path: inset(28% 0 30% 0); }
+  36%  { translate: -0.06em 0; rotate: 4deg; scale: 1; filter: none; clip-path: inset(0 0 0 0); }
+  52%  { translate: 0.04em 0; rotate: -2deg; text-shadow: -0.035em 0 #f58634, 0.035em 0 #f4b400; }
+  70%  { translate: 0; rotate: 0.6deg; text-shadow: 0.015em 0 #f58634, -0.015em 0 #f4b400; }
+  100% { translate: 0; rotate: 0deg; scale: 1; filter: none; opacity: 1; text-shadow: none; clip-path: none; }
+}
+/* waiting (off to the right, not yet arrived) */
+.pi-ind.is-on .fx-gl.is-wait { opacity: 0; }
 
 @media (max-width: 680px) {
-  .pi-ind__head { margin-bottom: 38px; }
-  .pi-ind__num { font-size: 60px; }
-  .pi-ind__track { gap: 10px; }
-  .pi-ind__word { padding: 10px 16px; font-size: 13.5px; gap: 8px; }
+  .pi-ind__track { font-size: 15px; gap: 1.4em 2em; }
+  .pi-ind__foot { flex-direction: column; align-items: stretch; gap: 16px; }
+  .pi-ind__lead { font-size: 13px; }
 }
-
-/* Motion is the point here, so with it switched off the bands simply stop. Every
-   name stays present and legible. */
 @media (prefers-reduced-motion: reduce) {
-  .pi-ind__track { animation: none; }
-  .pi-ind__track { flex-wrap: wrap; }
-  .pi-ind__word:hover { transform: none; }
+  .fx-spark__rays, .fx-pill::before, .fx-pill::after { animation: none; }
+  .fx-gl.is-gl { animation: none; }
 }
+/* the theme makes <body> overflow-x:hidden on phones, which would turn it into a scroll container and break the pin; clip does not */
+body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !important; }
 
 /* ============================ 7. insights (blog: featured card + rail) ============================ */
 /* Master / detail: the newest post as a card with its image, the next five as a numbered rail. Image, excerpt and date are

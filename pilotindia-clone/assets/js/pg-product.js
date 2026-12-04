@@ -36,7 +36,7 @@
     function txt(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
 
     /* ---- the card's own content ---- */
-    function nameOf(sec) { return txt(sec.querySelector('h1')); }
+    function nameOf(sec) { return txt(sec.querySelector('h1')).replace(/\s*\(copy\)\s*$/i, ''); }   /* a CMS duplicate card is titled "... (copy)"; show the plain name */
     function subOf(sec) { var h = sec.querySelector('h1'), p = h && h.nextElementSibling; var t = p && p.tagName === 'P' ? txt(p) : ''; return t.length && t.length < 60 ? t : ''; }
     function imageOf(sec) {
       var col = sec.querySelector('.et_pb_row > .et_pb_column:nth-child(2)') || sec, mod = col.querySelector('.et_pb_image') || col;
@@ -227,7 +227,7 @@
 
     h += '<section class="pgp-hero"><div class="pgp-hero__txt">';
     if (code) h += '<span class="pgp-chip">' + esc(code) + '</span>';
-    h += '<h1 class="pgp-title">' + esc(name) + '</h1>';
+    h += '<h1 class="pgp-title' + (name.length > 26 ? ' pgp-title--long' : '') + '">' + esc(name) + '</h1>';
     if (sub) h += '<p class="pgp-sub">' + esc(sub) + '</p>';
     if (!LEAN && figs.length) {
       h += '<ul class="pgp-figs">';
@@ -245,7 +245,10 @@
     h += '<a class="pgp-btn pgp-btn--line" href="' + esc(enqHref) + '">Enquire Now' + ic('go') + '</a>' + (buyHref ? '<div class="pgp-buywrap">' + buyPill() + onAmazon() + '</div>' : buyPill()) + '</div>';
     if (!buyHref) h += onAmazon();
     if (LEAN && areas.length) {                                           // TYPE 59 N: buttons, then the application cards, in the hero
-      h += '<div class="pgp-heroareas"><span class="pgp-label">Areas of application</span><ul class="pgp-areas">';
+      /* circular artwork (currency counters, sorters, paper shredders): shown as plain circles, no rectangular tile around them */
+      var ROUNDIMG = /\/(paper|credit-card|cds|staples|u-pins|corporate-commercial-offices|banking-financial-institutions|government-financial-institutions|religious-establishments|transport-logistics)(-12)?\.png/;
+      var roundAreas = areas.every(function (a) { return a.img && ROUNDIMG.test(a.img); });
+      h += '<div class="pgp-heroareas"><span class="pgp-label">Areas of application</span><ul class="pgp-areas' + (roundAreas ? ' pgp-areas--round' : '') + '">';
       areas.forEach(function (a) { h += '<li>' + (a.img ? '<img src="' + esc(a.img) + '" alt="" width="64" height="64" decoding="async">' : '') + '<span>' + esc(a.t) + '</span></li>'; });
       h += '</ul></div>';
     }

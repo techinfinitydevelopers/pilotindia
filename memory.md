@@ -385,3 +385,26 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 
 ## Currency gallery (2026-12-04)
 - assets/img/currency/c-10-uv-mg-1..7.jpg wired via GALLERY. C-50 UV MG photos (3) unused: no card. CBF-30, CBT-30, CV-70, PILOT-2101 still have no new photos.
+
+## Office note scene v25 (2026-12-04)
+- Tags are separate labels above landed notes; notes show full image (per-note aspect); slight lean 16 + K=8 strip curl. Revert: backups/pg-count-v23-before-tags-2026-12-04.js + css v14.
+
+### Preloader pace (2026-12-04)
+- WRITE is 2.8 s now (was 3.6 s). Tag is pi-preload.js?v=9 in serve.mjs.
+- Headless Chrome here does not fire requestAnimationFrame (even on the plain home page), so preloader frame timing cannot be measured with Playwright. Check smoothness in a real browser.
+
+- Office scene v26: tags are attached tabs moving with their note (see memory note-counting-scene).
+
+### About Us globe glow + goal (2026-12-04)
+- Globe halo alpha .05 in pi-globe.js. Goal copy is one short paragraph; edit it in tools/about-us.mjs and rerun the generator (V=30). No python on this machine: use node for scripted edits.
+- Product audit 2026-12-04: see product-pages-audit-2026-12-04.md; fixes listed in BUILD_LOG.
+
+## 2026-12-04 Home industries scroll line + console errors
+- Section 6 = one pinned line moved by scroll; glitch/spray/shred text effects; site palette only; no product images in effects (user rule).
+- Generator not byte-idempotent: splice section 6 only into index.html.
+- Console fixes: tools/fix-bv-font-lazyload.mjs (index.html loaded as CSS on 45 pages), swiper-min.js was an HTML page (now empty), tools/fix-fa-integrity.mjs (all.css stale integrity, 224 pages).
+
+### Product hero gap + round area tiles (2026-12-04)
+- Desktop hero text is vertically centred (not end-aligned) and thumbnails are one row; the 300px gap above the title on pages with many photos is gone.
+- Round area tiles: pg-product.js ROUNDIMG regex -> .pgp-areas--round (15 pages: counters, sorter, shredders). Add new circular icon names to that regex.
+- Local server rate-limits bursts of Playwright loads (timeouts); space them out, use the Browser pane for single checks. Another chat edits the same tree (pi-home, pg-count, pi-nav): git status shows files you did not touch.

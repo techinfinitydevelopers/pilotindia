@@ -189,7 +189,7 @@ button.pgp-arrow { border: 0; padding: 0; cursor: pointer; font: inherit; z-inde
 .pgp--lean .pgp-heroareas .pgp-areas { flex-wrap: nowrap; gap: 12px; }
 .pgp--lean .pgp-heroareas .pgp-areas li { position: relative; flex: 1 1 0; width: auto; min-width: 0; height: 84px; padding: 0; gap: 0; border-radius: 16px; overflow: visible; background: #fff; }
 .pgp--lean .pgp-heroareas .pgp-areas img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border-radius: 15px; object-fit: cover; }
-.pgp--lean .pgp-heroareas .pgp-areas li span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.2; }
+.pgp--lean .pgp-heroareas .pgp-areas li span { position: absolute; left: 0; right: 0; top: 100%; margin-top: 9px; font-size: 13px; font-weight: 600; white-space: normal; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }   /* 2026-12-04: labels wrap inside their own tile (were nowrap and overlapped the next tile) */
 .pgp-cta { align-items: flex-start; }
 .pgp-buywrap { display: flex; flex-direction: column; align-items: center; gap: 9px; }   /* the Amazon line always sits under the Buy Now button */
 .pgp-buywrap p.pgp-on { margin: 0; justify-content: center; }
@@ -241,3 +241,13 @@ button.pgp-arrow { border: 0; padding: 0; cursor: pointer; font: inherit; z-inde
 /* 2026-12-04: the airless studio photos have a grey backdrop (not white), so the edge showed as a box inside the card.
    Brightening the photo display-time (files untouched) lifts the backdrop to the card colour; product detail kept. */
 .pgp-studio img { filter: brightness(1.15) contrast(1.08); }
+/* 2026-12-04: multi-model technical data table (Pneumatic PP 38-79, Electro Hydraulic PEH) */
+.pgp-mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; -webkit-overflow-scrolling: touch; }
+.pgp-mx { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; min-width: 0; }
+.pgp-mx--wide { min-width: 640px; }
+.pgp-mx th, .pgp-mx td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pgp-mx thead th { background: #f7f5f1; color: var(--ink); font-weight: 700; }
+.pgp-mx tbody th { color: var(--ink); font-weight: 600; min-width: 200px; }
+.pgp-mx td { color: var(--mut); }
+.pgp-mx tbody tr:last-child th, .pgp-mx tbody tr:last-child td { border-bottom: 0; }
+

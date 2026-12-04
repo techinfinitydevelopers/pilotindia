@@ -363,3 +363,25 @@ Three cards same height via pi-about.css block at the 3-column rule (clamp 260-3
 
 ### Studio photo fill (2026-12-04)
 Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance < 205 product bounds; CSS .pgp-studio img brightens the photo so the backdrop blends into the card. Do not replace with white-backdrop logic.
+
+## Power Tools gallery (2026-12-04)
+- 9 images in assets/img/powertools/ (hg-25, bl-25, bl-26vs x3); GALLERY entry in pg-product.js; CROPS regen trick: feed tools/product-crops.py a JSON of current CROPS keys so existing crops are preserved.
+- Power-tools model pages show .pgp below the hub landing sections (y~5981) - open issue, not fixed.
+- Zip videos (mp4, 50-59 MB) not added.
+
+## Welding gallery (2026-12-04)
+- assets/img/welding/: gct-07 x3, gt-18-detachable x2, premium+standard torch cards x4 each (GTD 1-2, GTS 3-4), regulators x2 each (oxygen = single-stage-regulator, acetylene = -2). FBA-25 photos + videos unused (no card).
+
+### Paper shredder galleries (2026-12-04)
+- 9 shredder models have photos in assets/img/shredders/ (from OneDrive_2_12-4-2026.zip). Zip folder PILOT-16SC = pilot-16, PILOT-26SC = pilot-26, PILOT-35SC = pilot-8211-35 (confirm with user).
+- Zip folders PILOT-08CC, PILOT-25CC, PILOT-31SC have no card on the site: not added.
+- Photo duplicates kept as supplied: 22-cc / 26 (7 shared), 16-cc / 16 (5 shared).
+
+### Technical data tables (2026-12-04)
+- tablesOf() in pg-product.js renders every multi-column table (not 2-col spec) as .pgp-mx, header row if labelled or first cell blank. Replaces matrixOf(). Not on electric-airless (its spec is the aside).
+
+### Area label overlap (2026-12-04)
+- Hero area labels sit absolute under their tile; verified no overlaps on 10 pages at 1440 and 390. Fix lives in pg-product.css .pgp--lean .pgp-heroareas .pgp-areas li span.
+
+## Currency gallery (2026-12-04)
+- assets/img/currency/c-10-uv-mg-1..7.jpg wired via GALLERY. C-50 UV MG photos (3) unused: no card. CBF-30, CBT-30, CV-70, PILOT-2101 still have no new photos.

@@ -2836,3 +2836,43 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - pg-product.js: photos in *-airless folders get class pgp-studio; pg-product.css: `.pgp-studio img { filter: brightness(1.15) contrast(1.08) }` lifts the backdrop to the card colour (display only, files untouched). Legacy and the other series were already filling and are unchanged.
 - Versions: pg-product.css v30, pg-product.js v33 (other session edits to pg-product.css/js were also present; the version numbers changed under this work).
 - Verified 1440 and 390: fit fills frame (e.g. 462x406 in 500x450), no overflow, no errors.
+
+## 2026-12-04 - Power Tools product images (local, not pushed)
+- Source: Downloads/OneDrive_1_12-4-2026.zip ("1) Product" images). 9 jpgs copied byte-identical to pilotindia-clone/assets/img/powertools/: hg-25, bl-25, bl-26vs, 3 each (-1..-3).
+- pg-product.js: GALLERY += ['powertools', 3, ['hg-25','bl-25','bl-26vs']]; CROPS regenerated (174 = 165 + 9) via tools/product-crops.py ('powertools' added to its folders). Images not modified.
+- Not used: the mp4s (50-59 MB) and extra WhatsApp/product jpegs in the zip.
+- Verified 1440 and 390: 3 thumbs, arrows 1/3 -> 2/3, no overflow, no JS errors.
+- Observation: on /power-tools/<model> the model view (.pgp) renders below the hub landing sections (series picker, scroll track, chain, tech), y~5981; other categories show it at the top. Not changed.
+- Backup: backups/pg-product-before-powertools-2026-12-04.js. Deleted temp tools/zz-p*.mjs, zz-shots.mjs.
+
+## 2026-12-04 - Welding product images (local, not pushed)
+- Source: Downloads/OneDrive_1_12-4-2026 (1).zip. 17 jpgs copied byte-identical to pilotindia-clone/assets/img/welding/ (named <card-slug>-N.jpg).
+- Mapping: gct-07 <- GCT-07 (3); gt-18-detachable <- GT-18 (2); gas-torches-premium/standard-detachable-and-swage <- GTD 1-2 + GTS 1-2 (4 each, same photos on both cards: card names do not say which is GTD/GTS); single-stage-regulator <- GRO oxygen (2); single-stage-regulator-2 <- GRA acetylene (2).
+- pg-product.js: 3 GALLERY lines (welding); CROPS regenerated (191); tools/product-crops.py folders += 'welding'. ?v=37 on gas-regulators / gas-cutting-torches / gas-welding-brazing-torches pages.
+- Not used: FBA-25 images (no FBA-25 card on the site) and the 5 mp4s (~70 MB each).
+- Verified 1440 + 390: thumbs and counters 1/3, 1/2, 1/4, no overflow, no JS errors. Backup: backups/pg-product-before-welding-2026-12-04.js.
+
+## 2026-12-04 - Paper shredder galleries (local, not pushed)
+- Source: Downloads/OneDrive_2_12-4-2026.zip. Photos extracted unchanged to assets/img/shredders/ (pilot-12-cc x7, pilot-15-cc x7, pilot-08-mc x4, pilot-16-cc x8, pilot-16 x8, pilot-22-cc x8, pilot-26 x7, pilot-28-cc x1, pilot-8211-35 x1).
+- Mapping by zip folder: PILOT-16SC -> pilot-16; PILOT-26SC -> pilot-26; PILOT-35SC -> pilot-8211-35 (confirm).
+- Not added (no matching card on site): PILOT-08CC, PILOT-25CC, PILOT-31SC.
+- Duplicates kept as supplied: pilot-22-cc and pilot-26 share 7 identical photos; pilot-16-cc and pilot-16 share 5.
+- pg-product.js: 12 GALLERY rows; CROPS regenerated via tools/product-crops.py ('shredders' folder added).
+- Verified 1440 and 390 on all nine pages: thumbs, arrows, crop fills frame, no overflow, no JS errors.
+
+## 2026-12-04 - Technical data tables (local, not pushed)
+- tablesOf(sec) in pg-product.js reads every non-image, non-2-column table on a model card into <section class="pgp-tech pgp-tech--mx"> with <table class="pgp-mx">. Header row used when labelled or first cell blank. Replaces matrixOf().
+- pg-product.css: .pgp-mx-wrap (horizontal scroll), .pgp-mx, .pgp-mx--wide (min-width 640px).
+- Now showing: pneumatic-airless 6x6, electro-hydraulic 5x5, pressure-feed-tanks 4x3, single-stage-regulator 3x6, gas cutting torch gct-07 8x7. electric-airless keeps its 5-row aside spec (no extra table).
+- Checked: gct-07 nozzle table readable at 1440.
+
+## 2026-12-04 - Area of application label overlap (local, not pushed)
+- Hero area labels (.pgp--lean .pgp-heroareas .pgp-areas li span) are absolute under each tile, left/right 0, centred, normal wrap, overflow-wrap anywhere.
+- Measured 10 pages at 1440 and 390 (pneumatic-airless, electro-hydraulic, electric-airless, ab-10, single-stage-regulator, pressure-feed-tanks, ag-03, pilot-12-cc, cbt-30, type-p-80): 0 overlaps, 0 labels outside their tile, 0 sideways overflow.
+- Temp verification scripts tools/zz-*.mjs deleted.
+
+## 2026-12-04 - Office products: C-10 UV/MG currency counter images (local, not pushed)
+- Source: Downloads/OneDrive_1_12-4-2026 (2).zip. C-10 UV MG 1-7 copied byte-identical (largest 4466 px, 1.7 MB; nothing recompressed) to pilotindia-clone/assets/img/currency/c-10-uv-mg-1..7.jpg.
+- pg-product.js: GALLERY += ['currency', 7, ['c-10-uv-mg']]; CROPS regenerated (249); tools/product-crops.py folders += 'currency'; currency-counters.html -> pg-product.js?v=38.
+- NOT used: PILOT-C-50 UV MG (3 images): the site has no C-50 card (only a tile image on /office), so nowhere to show it.
+- Verified 1440 + 390: 7 thumbs (two rows), counter 1/7 -> 2/7, no overflow, no JS errors. Backup: backups/pg-product-before-currency-2026-12-04.js.

@@ -10,7 +10,7 @@ urls = set()
 for rows in json.load(open(sys.argv[1], encoding='utf8')).values():
     for _id, u in rows:
         if u: urls.add(u)
-for folder in ('evolution', 'legacy', 'airbrush', 'electric', 'service', 'tanks', 'electric-airless', 'pneumatic-airless', 'electro-hydraulic-airless', 'products'):            # photo sets supplied per model (GALLERY in pg-product.js, or the products/ drop folder)
+for folder in ('evolution', 'legacy', 'airbrush', 'electric', 'service', 'tanks', 'powertools', 'welding', 'electric-airless', 'pneumatic-airless', 'electro-hydraulic-airless', 'shredders', 'currency', 'products'):            # photo sets supplied per model (GALLERY in pg-product.js, or the products/ drop folder)
     for f in glob.glob(os.path.join(ROOT, 'assets', 'img', folder, '*.jpg')):
         urls.add('/assets/img/' + folder + '/' + os.path.basename(f))
 

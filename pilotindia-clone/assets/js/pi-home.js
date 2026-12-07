@@ -67,6 +67,23 @@
       }
     }
 
+    /* Layout-shift guard (2026-12-07): the list is as tall as its tallest "one row open" state from the start, so rows
+       opening / closing (auto-reveal, hover, tap) never push the sections below. Measured with transitions off. */
+    function reserveCapH() {
+      var prev = capList.querySelector('.pi-cap.is-open'), max = 0;
+      capList.style.minHeight = '';
+      capList.classList.add('is-measuring');
+      for (var i = 0; i < caps.length; i++) { setActiveCard(caps[i]); max = Math.max(max, capList.offsetHeight); }
+      setActiveCard(prev);
+      capList.offsetHeight;
+      capList.classList.remove('is-measuring');
+      if (max) capList.style.minHeight = max + 'px';
+    }
+    reserveCapH();
+    window.addEventListener('load', reserveCapH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveCapH);
+    window.addEventListener('resize', function () { clearTimeout(reserveCapH.t); reserveCapH.t = setTimeout(reserveCapH, 150); });
+
     /* Nothing is open when the page loads. The first item opens by itself the moment the list is reached, so the
        section "unfolds" for the visitor instead of sitting open off screen; after that, hover / tap / focus take over. */
     var reduceCaps = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,7 +108,7 @@
     }
 
     // the open row closes when the pointer leaves the list, or on a click / focus anywhere outside it
-    capList.addEventListener('mouseleave', function () { setActiveCard(null); });
+    capList.addEventListener('mouseleave', function () { capList.classList.add('is-touched'); setActiveCard(null); });
     document.addEventListener('click', function (e) {
       if (!e.target.closest || !e.target.closest('.pi-cap__list')) setActiveCard(null);
     });
@@ -101,14 +118,17 @@
 
     caps.forEach(function (card) {
       card.addEventListener('mouseenter', function () {
+        capList.classList.add('is-touched');
         setActiveCard(card);
       });
 
       card.addEventListener('click', function () {
+        capList.classList.add('is-touched');
         setActiveCard(card);
       });
 
       card.addEventListener('focus', function () {
+        capList.classList.add('is-touched');
         setActiveCard(card);
       });
     });
@@ -339,19 +359,76 @@
   if (!pin || !track) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var RATE = 1.25;                                   // px the line moves per px scrolled (techinfinity.io is ~1.1)
-  var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0;
+  var RATE = 2.5;                                    // px the line moves per px scrolled: higher = shorter section, less dead scroll
+  var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0, topOff = 0, secTop = 0, lastT = 0;
   var gls = Array.prototype.map.call(track.querySelectorAll('.fx-gl'), function (el) {
     return { el: el, x: 0, w: 0, on: false, txt: el.getAttribute('data-scr') !== null ? el.textContent : null, t: 0 };
   });
   var fxs = Array.prototype.map.call(track.querySelectorAll('[data-fx]'), function (el) {
     return { el: el, kind: el.getAttribute('data-fx'), x: 0, w: 0, k: -1 };
   });
+  /* spray drips (2026-12-07): placed from the letters themselves. Each letter is drawn on a canvas in the live font; ink that
+     reaches the baseline is where paint would pool, so a drip (flare, neck, bead: see .fx-dr) runs down from exactly there. */
+  function buildDrips(el) {
+    var host = el.querySelector('.fx-spray__drips'), src = el.querySelector('.fx-spray__paint');
+    if (!host || !src || !src.firstChild || !el.offsetWidth) return;
+    try {
+      var S = 180, cs = getComputedStyle(src), fs = parseFloat(cs.fontSize), txt = src.firstChild.nodeValue;
+      var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }), w, h;
+      cv.width = w = Math.ceil(S * 1.6); cv.height = h = Math.ceil(S * 1.7);
+      var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + S + 'px ' + cs.fontFamily;
+      cx.font = font;
+      var fd = cx.measureText('x').fontBoundingBoxDescent;
+      if (!(fd > 0)) return;
+      var R = el.getBoundingClientRect(), sc = R.width / el.offsetWidth || 1, W = R.width / sc / fs;
+      var rg = document.createRange(), cand = [], X0 = S * 0.3, YB = Math.round(S * 1.1), i, x, y, r;
+      for (i = 0; i < txt.length; i++) {
+        var ch = txt.charAt(i);
+        if (/s/.test(ch)) continue;
+        rg.setStart(src.firstChild, i); rg.setEnd(src.firstChild, i + 1);
+        var rc = rg.getBoundingClientRect();
+        cx.clearRect(0, 0, w, h); cx.font = font; cx.textBaseline = 'alphabetic'; cx.fillStyle = '#000'; cx.fillText(ch, X0, YB);
+        var d = cx.getImageData(0, 0, w, h).data, low = -1;
+        for (y = h - 1; y >= 0 && low < 0; y--) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 140) { low = y; break; }
+        if (low < 0) continue;
+        var row = low - Math.round(S * 0.03), runs = [], a = -1;
+        for (x = 0; x <= w; x++) {
+          var on = x < w && d[(row * w + x) * 4 + 3] > 140;
+          if (on && a < 0) a = x; else if (!on && a >= 0) { runs.push([a, x - 1]); a = -1; }
+        }
+        var baseEm = (rc.bottom - R.top) / sc / fs - fd / S;
+        for (r = 0; r < runs.length; r++) {
+          var x0 = runs[r][0], x1 = runs[r][1], bot = row;
+          for (y = h - 1; y > row; y--) { var hit = false; for (x = x0; x <= x1; x++) if (d[(y * w + x) * 4 + 3] > 140) { hit = true; break; } if (hit) { bot = y; break; } }
+          cand.push({ x: (rc.left - R.left) / sc / fs + ((x0 + x1) / 2 - X0) / S, w: (x1 - x0) / S, y: baseEm + (bot - YB) / S - 0.012 });
+        }
+      }
+      cand.sort(function (p, q) { return p.x - q.x; });
+      var GAP = [0.85, 0.62, 0.98, 0.72], LEN = [0.62, 0.4, 0.86, 0.5, 0.72, 0.36], NECK = [1, 0.8, 0.95, 0.72, 0.9, 0.78];
+      var out = '', last = -9, n = 0, c, best;
+      for (i = 0; i < cand.length; i++) {
+        c = cand[i];
+        if (c.x < 0.3 || c.x > W - 0.3 || c.x < last + GAP[n % GAP.length]) continue;
+        best = c;                                           // within the next 0.4em of letters, the narrowest stroke (a stem, not a bowl)
+        for (var j = i + 1; j < cand.length && cand[j].x < c.x + 0.4; j++) if (cand[j].w < best.w) best = cand[j];
+        var at = Math.min(0.78, (best.x / W + 0.15) / 1.12), wn = Math.min(0.072, Math.max(0.038, best.w * 0.48)) * NECK[n % NECK.length];
+        out += '<i class="fx-dr" style="--x:' + best.x.toFixed(3) + 'em;--y:' + best.y.toFixed(3) + 'em;--at:' + at.toFixed(3) + ';--w:' + wn.toFixed(3) + 'em;--len:' + LEN[n % LEN.length] + 'em"><b></b></i>';
+        last = best.x; n++;
+      }
+      host.innerHTML = out;
+    } catch (e) { /* no drips rather than wrong ones */ }
+  }
+  var sprays = Array.prototype.filter.call(track.querySelectorAll('[data-fx="spray"]'), Boolean);
+  function dripAll() { sprays.forEach(buildDrips); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(dripAll); else dripAll();
+
   var GLYPHS = '#%&/\\<>_=+*?!$@{}[]01';
 
   function scramble(g) {
     if (!g.txt) return;
     var t0 = performance.now(), dur = 620, src = g.txt, my = ++g.t;
+    // pin the word's width while its letters scramble, so neighbours do not jump (layout shift)
+    g.el.style.width = g.el.offsetWidth + 'px'; g.el.style.whiteSpace = 'nowrap'; g.el.style.textAlign = 'left';
     (function tick(now) {
       if (my !== g.t) return;
       var k = Math.min(1, (now - t0) / dur), out = '';
@@ -360,7 +437,7 @@
         out += (c === ' ' || i < k * src.length) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
       }
       g.el.textContent = out;
-      if (k < 1) requestAnimationFrame(tick); else g.el.textContent = src;
+      if (k < 1) requestAnimationFrame(tick); else { g.el.textContent = src; g.el.style.width = g.el.style.whiteSpace = g.el.style.textAlign = ''; }
     })(t0);
   }
 
@@ -378,7 +455,11 @@
     gls.forEach(function (g) { var r = g.el.getBoundingClientRect(); g.x = r.left - tr.left; g.w = r.width; });
     fxs.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.x = r.left - tr.left; o.w = r.width; o.k = -1; });
     span = travel / RATE;
+    /* the band is centred in the viewport while it is pinned, so the screen is not empty above or below it */
+    topOff = Math.max(0, (window.innerHeight - pin.offsetHeight) / 2);
+    pin.style.top = topOff + 'px';
     sec.style.height = (pin.offsetHeight + span) + 'px';
+    secTop = sec.getBoundingClientRect().top + window.pageYOffset;   // cached so the scroll handler reads no layout
     update();
     paint();
   }
@@ -401,20 +482,22 @@
       if (!g.on && left < vw * 0.88) {                // arrived: twist in + scramble
         g.on = true; g.el.classList.remove('is-wait'); g.el.classList.add('is-gl'); scramble(g);
       } else if (g.on && left > vw * 1.02) {          // scrolled back out to the right: re-arm
-        g.on = false; g.t++; if (g.txt) g.el.textContent = g.txt; g.el.classList.remove('is-gl'); g.el.classList.add('is-wait');
+        g.on = false; g.t++; if (g.txt) { g.el.textContent = g.txt; g.el.style.width = g.el.style.whiteSpace = g.el.style.textAlign = ''; } g.el.classList.remove('is-gl'); g.el.classList.add('is-wait');
       } else if (!g.on && !g.el.classList.contains('is-wait')) g.el.classList.add('is-wait');
     }
   }
 
   function update() {
     if (!sec.classList.contains('is-on')) return;
-    goal = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span));
-    if (!raf) raf = requestAnimationFrame(step);
+    goal = Math.min(1, Math.max(0, (window.pageYOffset + topOff - secTop) / span));
+    if (!raf) { lastT = 0; raf = requestAnimationFrame(step); }
   }
 
-  function step() {
+  function step(now) {
     raf = 0;
-    cur += (goal - cur) * 0.2;
+    var dt = lastT ? Math.min(64, now - lastT) : 16.7;   // frame-rate independent easing
+    lastT = now;
+    cur += (goal - cur) * (1 - Math.exp(-dt / 70));
     if (Math.abs(goal - cur) < 0.0004) cur = goal; else raf = requestAnimationFrame(step);
     paint();
   }
@@ -423,5 +506,7 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', function () { clearTimeout(measure.t); measure.t = setTimeout(measure, 120); });
   window.addEventListener('load', measure);
+  // late fonts / images above can change the page height: keep the cached section top honest
+  if (window.ResizeObserver) new ResizeObserver(function () { var t = sec.getBoundingClientRect().top + window.pageYOffset; if (Math.abs(t - secTop) > 1) { secTop = t; update(); } }).observe(document.body);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();

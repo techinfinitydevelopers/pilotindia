@@ -21,3 +21,6 @@ admin-backups/
 
 # catalogue-download leads (visitors' personal details) - never commit
 data/
+
+# local AI upscaler binary (not deployed)
+tools/esrgan/

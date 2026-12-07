@@ -70,9 +70,20 @@
     }
     function codeOf(sec) { var s = specsOf(sec); for (var i = 0; i < s.length; i++) if (/^(code|model)/i.test(s[i][0])) return s[i][1]; return ''; }
     function featuresOf(sec) { var out = []; sec.querySelectorAll('.et_pb_text_inner ul li').forEach(function (li) { var t = txt(li); if (t) out.push(t); }); return out; }
+    /* 2026-12-07: application tiles that pointed at a cut-down thumbnail use the full-size original of the same photo (files untouched) */
+    var AREA_HD = { 'artistry-300x300.png': 'artistry.png', 'electrical-equipment-300x300.png': 'electrical-equipment.png', 'exterior-painting-300x300.png': 'exterior-painting.png',
+      'handicrafts-300x300.png': 'handicrafts.png', 'laboratory-300x300.png': 'laboratory.png', 'structural-fabrication-300x300.png': 'structural-fabrication.png',
+      'industrial-painting-300x300.png': 'industrial-painting-04.png', 'service-stations-v3.png': 'service-stations.png' };
+    /* AI-upscaled copies (Real-ESRGAN x4, assets/img/hd/<name>.jpg) of the soft 90-400 px application photos; originals untouched */
+    var AREA_AI = '2,3,4,artistry,automobile,automobiles,beverages,brazing,carpet-industry,chemicals,cutting,design-fashion-studios,disinfection-sanitization,electrical-equipment,fabrication,flooring-and-roof-coatings,food-decoration,furniture-1,furniture,garages-v2,garages,glass-industry,grouting-chemicals,handicrafts,heating,hg-25-1,hg-25-2,hg-25-3,hg-25-4,industrial-painting,industrial,infrastructure,insecticides,laboratory,laundry-dry-cleaners,makeup-body-art-tanning,marine-v2,marine,paint-protective-coatings,peb-industrial-structural-fabrication,pharmaceuticals-300x300,photo-studio,photographers,pipe-other-protective-coating,preservatives,process-control,purging,putty-airless-plasters,railway,railways,road-marking-and-curb-coatings,sculpture-1,sculpture-2,ship-building,ship-painting,sports,textile,walls,water-proofing-materials,welding,wood-ceramic-leather,wrought-iron-furniture'.split(',');
+    function hdArea(u) {
+      var n = u.split('/').pop(), dir = u.slice(0, u.length - n.length), stem = n.replace(/.[^.]+$/, '');
+      if (AREA_HD[n]) return dir + AREA_HD[n];
+      return AREA_AI.indexOf(stem) > -1 ? dir + 'hd/' + stem + '.jpg' : u;
+    }
     function areasOf(sec) {
       var out = [], box = sec.querySelector('.pg-areas');
-      if (box) box.querySelectorAll('td').forEach(function (td) { var im = td.querySelector('img'), t = txt(td); if (t) out.push({ t: t, img: im ? (im.getAttribute('bv-data-src') || im.getAttribute('src')) : '' }); });
+      if (box) box.querySelectorAll('td').forEach(function (td) { var im = td.querySelector('img'), t = txt(td); if (t) out.push({ t: t, img: im ? hdArea(im.getAttribute('bv-data-src') || im.getAttribute('src')) : '' }); });
       return out;
     }
     var name = nameOf(cur), sub = subOf(cur), specs = specsOf(cur), code = codeOf(cur), feats = featuresOf(cur), areas = areasOf(cur), pic = imageOf(cur);
@@ -248,6 +259,8 @@
       /* circular artwork (currency counters, sorters, paper shredders): shown as plain circles, no rectangular tile around them */
       var ROUNDIMG = /\/(paper|credit-card|cds|staples|u-pins|corporate-commercial-offices|banking-financial-institutions|government-financial-institutions|religious-establishments|transport-logistics)(-12)?\.png/;
       var roundAreas = areas.every(function (a) { return a.img && ROUNDIMG.test(a.img); });
+      /* 2026-12-07: display-only sharpening for the soft 400px application photos (files untouched) */
+      h += '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pgpSharp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></svg>';
       h += '<div class="pgp-heroareas"><span class="pgp-label">Areas of application</span><ul class="pgp-areas' + (roundAreas ? ' pgp-areas--round' : '') + '">';
       areas.forEach(function (a) { h += '<li>' + (a.img ? '<img src="' + esc(a.img) + '" alt="" width="64" height="64" decoding="async">' : '') + '<span>' + esc(a.t) + '</span></li>'; });
       h += '</ul></div>';

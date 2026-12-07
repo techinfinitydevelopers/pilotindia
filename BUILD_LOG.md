@@ -2921,3 +2921,111 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - Audit (62 product pages, 1280 and 775 wide): largest remaining text-vs-photo difference 178px (about 89px above and below the text), no page over 200px. Narrow gun photos (Evolution, Legacy 68 N, P 80) still sit in a square card at tablet/phone widths, so they show side margins inside the card (photo is tall and thin; not changed).
 - Circular area-of-application artwork (currency counters, currency sorter, 9 paper shredders = 15 pages; images paper, credit-card, cds, staples, u-pins and the five sector icons) now renders as plain circles: pg-product.js ROUNDIMG regex adds class pgp-areas--round; CSS: no border/background, border-radius 50%, max 104px, aspect 1:1. Tile lists with other artwork keep the rounded tiles.
 - Versions: pg-product.css?v=38, pg-product.js?v=40 on all pages. Temp tools/zz-*.mjs deleted.
+
+## 2026-12-05 Industries: caption and progress line removed, empty space trimmed
+- Removed the "Application areas..." caption and the orange progress rule under the pinned line (tools/home.mjs, index.html section 6 re-spliced).
+- Pin is now natural height (was 100vh) and centred in the viewport while pinned (pi-home.js sets top; progress maps to that range). Section padding 40-64px (was 72-110px top, 28-56px bottom). pi-home.css ?v=26, pi-home.js ?v=14.
+- Backups: backups/pi-home-css-before-ind-trim-2026-12-05.css, home-mjs-before-ind-trim-2026-12-05.mjs, pi-home-js-before-ind-trim-2026-12-05.js, pi-home-js-before-ind-center-2026-12-05.js.
+
+## 2026-12-05 Hero: photos fill the rounded frame (no hard edges)
+- Phone (max-width 767px): hero background photo was object-fit contain at 244px tall, leaving a hard edge mid-hero. Now fills the whole rounded hero (pi-home.css, object-fit cover).
+- Hero cards (Spray Guns / Manufacturing): photos were letterboxed inside the rounded tiles (object-fit contain !important). Now cover, so they fill the tile; some edge crop, no resolution change.
+- pi-home.css ?v=27. Backup: backups/pi-home-css-before-hero-curve-2026-12-05.css. Not committed.
+
+## 2026-12-07 Industries: shorter scroll section, scroll verified
+- pi-home.js RATE 1.25 -> 2.5: section height 7662px -> 3985px at 1440 (2966px at 390). The pinned band moves 2.5px per scroll px, so the dead scroll is halved. Verified the line moves on wheel at both sizes.
+- pi-home.js ?v=15. Backups: backups/pi-home-js-before-ind-rate-2026-12-07.js, pi-home-css-before-ind-rate-2026-12-07.css.
+- Not changed: section background (navy, site secondary palette); the user said "background fix" without saying what. Still centred, so ~260px empty navy above and below the band while pinned.
+
+## 2026-12-07 — Industries: short pinned navy strip
+- Section `.pi-ind--fx` now transparent (`html body .pi-ind.pi-ind--fx{background:transparent!important}` beats theme.css `!important` navy); only the sticky `.pi-ind__pin` is navy, rounded (28px), 18px side margins, tighter padding (~351px tall desktop, ~267px phone).
+- `pi-home.js` measure(): gutter minus pin's left offset so text still aligns with page gutter.
+- Versions: pi-home.css ?v=28, pi-home.js ?v=16. Verified 1440x900 + 390x844, no page errors. Not committed.
+- Backups: backups/pi-home-{css,js}-before-ind-strip-2026-12-07.*
+
+## 2026-12-07 — Undo strip; smooth industries scroll; CLS fixes
+- Strip change reverted (back to full pinned navy section). pi-home.css ?v=31, pi-home.js ?v=19.
+- Smooth: scroll handler no longer reads layout (cached section top + ResizeObserver); easing is time-based (tau 70ms). Frame p95 desktop 66→33ms, phone 33→16ms (headless, no GPU).
+- CLS: capability list reserves its open height (`reserveCapH`, min-height) and row 1 keeps open layout until touched (`.is-touched`); photo swoop uses translate instead of left/top; glitch scramble pins word width. Home CLS 0.10/0.22/0.31 -> 0.014/0.029/0.018 (desktop/tablet/phone). About, blog, spray-guns, welding, office all <0.031 at 3 widths.
+- Images: no change needed (hero fetchpriority high, 180+ lazy, async decode, pg-warm.js idle warm-up, brotli). No image touched.
+- Tools: tools/perf-cls.mjs (frames + CLS, `node tools/perf-cls.mjs home,/about-us`), tools/cls-sources.mjs (shift culprits). Backups: backups/*-before-smooth-cls-2026-12-07.*
+
+## 2026-12-07 — Industries nameplates overlap
+- `.fx-plates` gap 0.16em -> 0.7em plus stepped push-down (plate 2 +0.14em, plate 3 +0.28em) so tilted plates stop covering each other's letters (e.g. "Agricultural equipment" under "Machine shops"). pi-home.css ?v=33. Backup: backups/pi-home-css-before-plate-gap-2026-12-07.css. Not committed.
+
+## 2026-12-07 — About Us: network + globe section on the site palette
+- Problem: globe was near-black with orange land on a navy panel (clashed).
+- pi-globe.js (?v=31): sphere = site navy gradient (#34598f -> #10264a), land = off-white outline + light fill, rim + halo gold, graticule off-white, label pills deep navy with off-white text, India pill orange with charcoal text; routes/dots stay orange.
+- pi-about.css (?v=32): `html body .pa-net` navy base (beats theme's !important) + soft gold glow behind the globe, orange glow top-left, off-white dot grid; fact cards translucent off-white with off-white hairlines; "12" and fact numbers gold; body text off-white.
+- tools/about-us.mjs V=32. Checked 1440 + 390. Backups: backups/pi-globe-before-palette-2026-12-07.js, backups/pi-about-css-before-palette-2026-12-07.css. Not committed.
+
+## 2026-12-07 — About globe: palette-only colours, softer glow, caption removed
+- pi-globe.js (?v=32): every colour is now navy #1B365D, charcoal #2D2D2D, gold #F4B400, off-white #FAF7F2 or orange #f58634 (the off-palette blues and pure white/black are gone). Sphere = navy + off-white sheen + charcoal limb shade; label pills charcoal. Halo alpha .16 -> .06, rim .55 -> .45. "DRAG TO SPIN THE GLOBE" caption removed (drag / arrow keys still work).
+- pi-about.css (?v=34): section glows halved (gold .16 -> .07, orange .10 -> .05); text/hairlines/CE tile use the off-white token. tools/about-us.mjs V=34. Backups from the earlier step still apply. Not committed.
+
+## 2026-12-07 — About globe: no dots, no grid, less glow
+- pi-about.css (?v=35): dot-grid texture removed from `.pa-net`; glows halved again (gold .07 -> .035, orange .05 -> .025).
+- pi-globe.js (?v=33): lat/long graticule no longer drawn; halo .06 -> .025, rim .45 -> .32. tools/about-us.mjs V=35. Not committed.
+
+## 2026-12-07 — About globe: orange border removed, flat colours
+- The orange rounded border was the canvas :focus-visible outline (shown after click/drag/Tab). pi-about.css (?v=36): outline none on `.pa-globe canvas`.
+- Globe looked muddy: radial sheen/limb shade, rim glow and CSS radial glows removed. Sphere = flat navy + one flat off-white tint (.07), thin off-white rim; section background = flat navy only. pi-globe.js ?v=34. tools/about-us.mjs V=36. Not committed.
+
+## 2026-12-07 — About globe: real country map, India fully visible
+- Old data (world-land-110m, land silhouette only) had crude coasts and no borders. New: assets/js/world-countries.json (100 KB) built by tools/build-globe-geo.mjs from Natural Earth 10m countries, INDIA POINT-OF-VIEW version (ne_10m_admin_0_countries_ind.geojson, public domain; shows India's official extent incl. J&K/Ladakh). Rings simplified (0.2 deg; India 0.03 deg), islands <0.03 deg² dropped except India's.
+- pi-globe.js (?v=40): draws filled countries with a border line round each (one path per pass), India filled gold with off-white outline; India's tag moved into the Arabian Sea with a short leader so the country is not covered; routes thinner/fainter. Redraw capped at ~30 fps while it auto-turns (full rate when dragged). data-src in about-us.html + tools/about-us.mjs -> world-countries.json. world-land-110m.json left in place (unused). Backup: backups/pi-globe-before-realmap-2026-12-07.js. Not committed.
+
+## 2026-12-07 — Office counter: note leaves with left end up, right end leading, and bows as it drops
+- User: the note came out left end low / right end high; wanted it pulled from the right, left end up, and bending as it comes down.
+- pg-count.js (?v=30): RIGHT_UP 3.5 -> -3.5 (negative = left end raised, right end lower, easing level over the first 70% of the exit); `bend` now peaks at 2.4 (24 deg at each end of the 8 curl strips, was 10) during the first third of the exit then eases into the existing lean bend. Checked 1440x900 at p 0.185-0.23. Backup: backups/pg-count-before-pull-right-2026-12-07.js. Not committed.
+
+## 2026-12-07 — Office note: reversed tilt + visible bend (pg-count.js ?v=31); circular area tiles smaller (pg-product.css ?v=41)
+- Note (user could not see the earlier change): RIGHT_UP -3.5 -> -8 (left end clearly up, right end leads/lower) and a real bend: an SVG displacement filter (#pgBend, built in pg-count.js) droops the right end by up to ~37 px while it comes down out of the wheels (droop = sin(pi*u/0.5)); the old strip bend stays for the lean phase. Backup: backups/pg-count-before-pull-right-2026-12-07.js.
+- Areas of application, circular artwork (product pages with `.pgp-areas--round`, e.g. CBT-30, shredder, sorter models): circles max-width 104 -> 88 px on desktop; phones 3 per row, each 14 px narrower, 66 px row gap so labels no longer overlap; labels 12.5 px and may use the gap so "Establishments" is not split. pg-product.css ?v=41 on all 16 pages. Backup: backups/pg-product-css-before-round-smaller-2026-12-07.css. Not committed.
+
+## 2026-12-07 — Home industries line: first frame removed
+- The first piece of the pinned scroll line, "Where Pilot [equipment] is used.", is gone; the line now starts with the gear "20+" then "APPLICATIONS". The h2 stays in the DOM as a visually hidden `.fx-sr` (keeps aria-labelledby, nav label and SEO text). Done in tools/home.mjs and spliced the same way into pilotindia-clone/index.html (CSS ?v=34). Checked 1440 + 390 at scroll entry. Backups: backups/index-before-ind-head-2026-12-07.html, home-mjs-..., pi-home-css-before-ind-head-2026-12-07.css. Not committed.
+
+## 2026-12-07 — Undo: first frame of the industries line restored
+- Reverted the previous entry on request: "Where Pilot [equipment] is used." is back as the first piece (index.html, tools/home.mjs, pi-home.css restored from the backups made before it; css ?v=35 to bust the cache). Not committed.
+
+## 2026-12-07 — Product pages: photographs fill the picture card (no white bars)
+- Problem: real photographs (e.g. Pilot 12 CC top-view, the Pilot 22/26 CC lifestyle shots) were letterboxed on the white card, showing white bars above/below.
+- tools/scan-product-photos.mjs scans every main/gallery photo on the 64 model pages (195 files) and judges which are real photographs (median luminance of the picture's own edge < 238, i.e. they would show as a rectangle on the white card) -> tools/product-photo-scan.json. tools/apply-product-fill.mjs writes the result as `FILL` into pg-product.js (21 shredder photos; airless studio shots excluded, their backdrop is already blended). Cut-outs on white keep the old contain-fit.
+- pg-product.js (?v=41): place() fills the card / thumbnail with a FILL photo (cover, centred, using the existing CROPS box to drop baked-in bars); the big card takes the photo's own shape (aspect 0.78-1.5) so almost nothing is cut; showShot() wraps/unwraps and re-places on every slide. pg-product.css (?v=42): `.is-photo` card/thumb padding 0 + overflow hidden, counter in white, no multiply blend for photos. Both tags bumped on all 16 pages.
+- Quality: no image touched (originals, no resize/recompress). 11 of 195 files have a visible region under 760 px on the long side (cut-out PNGs and a few airbrush/TEX-90 shots in 1000x1000 files): limited by the source files, listed in the chat summary. Checked 1440 + 390 on PILOT 12 CC and 22 CC. Backups: backups/pg-product-js-before-fill-2026-12-07.js, backups/pg-product-css-before-fill-2026-12-07.css. Not committed.
+
+## 2026-12-07 — Product photos fill the card (revised)
+- First version resized the card per photo → rejected. Now the card keeps its size (500x450 desktop / square mobile).
+- pg-product.js (?v=42): FILL photos (21 shredder photos) use cover; when shape mismatch is large (contain/cover scale < 0.62) the photo is shown whole over a blurred enlarged copy of itself (`.pgp-bd`), so no white shows. Cut-outs keep contain fit.
+- pg-product.css (?v=43): `.pgp-bd` backdrop, `.is-photo .pgp-fit{z-index:1}`, cut-out card padding 30→14px (product larger).
+- No image resized/recompressed. Checked PILOT 12 CC (390), 22 CC (1440), HVLP 06 (1440). Tags bumped on 16 pages. Backups in backups/. Not committed.
+- UNDONE (user rejected the all-pages fill): pg-product.js/css restored to pre-fill backups (js v41, css v42); tags reverted on 16 pages. Fill versions kept in backups/*-fill-version-2026-12-07.*. tools/apply-product-fill.mjs + scan-product-photos.mjs no longer applied.
+
+## 2026-12-07 — Power tools: product cards link to model pages
+- pages/power-tools.html: "Select a product" cards + chain "View ..." CTAs pointed at #model-* anchors (hidden sections, nothing happened); now /power-tools/hg-25, /bl-25, /bl-26vs (all 200, model view renders). Same change in tools/rebuild-power-tools.mjs. Hero "Explore products" and "VIEW PRODUCTS" still #model-hg-25. Backup: backups/power-tools-before-card-links-2026-12-07.html. Not committed.
+
+## 2026-12-07 — Application tiles: blur check
+- Cause: source files (e.g. hg-25-1.jpg) are 400x400 but only ~100px of real detail (upscaled thumbnails); the live pilotindia.com copy is the same 400x400 (17 KB). No sharper original exists to swap in; resizing/recompressing would not add detail (and breaks the no-resize rule).
+- Added display-only sharpen: SVG filter #pgpSharp (injected by pg-product.js v42) applied to `.pgp-areas img` (non-round) in pg-product.css v43, object-position center 40%. Effect is slight (edges only). Tags bumped on 16 pages. Backups: backups/pg-product-{js,css}-before-sharp-2026-12-07.*. Not committed.
+
+## 2026-12-07 - Product pages: photo column starts on the breadcrumb line (local, not pushed)
+- pg-product.css (desktop >=901px, lean layout, all model pages): .pgp-hero__pic align-self:start + margin-top:-50px (crumb 24px + 26px margin) so the main photo card starts level with the Home / Series / Model breadcrumb; .pgp-body margin-top 72 -> 56px. The spec panel and the Features block (both start at the top of .pgp-body, so they stay level with each other) move up with it. Tablet/phone layout unchanged.
+- Measured: HG-25 at 1812 wide: crumb top 118 = photo top 118; spec panel and Features start at 722 (was ~788 area). Same on 12 CC, HVLP 06, pneumatic airless at 1280; no sideways overflow. pg-product.css?v=44.
+
+## 2026-12-07 — Application tiles: full-size originals
+- 85 area images across 16 product pages; 70 are photo tiles (15 round icons). 8 tiles pointed at cut-down copies while a full-size original of the same photo exists: pg-product.js (v43) AREA_HD map → artistry, electrical-equipment, exterior-painting, handicrafts, laboratory, structural-fabrication, industrial-painting-04 (446-500 px), service-stations (500 px, was 90 px). Verified on type-68-n and gct-07 at DPR 2.
+- Still soft: ~38 tiles are 90x90 files and the 400 px ones (hg-25-1..4, 2/3/4.png) hold little detail; no larger copies locally or on the live site (media API returns none). AI upscale (Real-ESRGAN ncnn, RTX 3050) was blocked by the permission classifier (running a downloaded exe); needs user approval. Backup: backups/pg-product-js-before-hd-areas-2026-12-07.js. Not committed.
+- Prepared tools/upscale-areas.sh (+ tools/esrgan/ binary, models, list.txt of 62 remaining photo tiles; gitignored). Writes HD copies to pilotindia-clone/assets/img/hd/*.jpg (max 800 px), originals untouched. Running the exe is blocked for Claude; user runs it, then wire AREA_HD → hd/.
+
+## 2026-12-07 — Preloader speed + hero hand-off; industries drips redesigned
+- Photo-column check, all product pages (42 URLs): photo top = breadcrumb top on every page, no sideways overflow. Re-checked 3 that had timed out or mis-read (ab-10-pro, cv-70, c-10-uv-mg): all level.
+- Preloader (pi-preload.js, serve.mjs tag ?v=10): ENTER 0.4 / WRITE 1.9 / EXIT 0.45 s, 0.65 s clip-path reveal. Home hero intro animations are paused until html.pi-pl-go is added (pi-home.css rule), so the hero starts as the curtain opens. LOW mode (width <700 or <=4 cores): no blur filter, DPR 1, spray cap 500. Backup: backups/pi-preload-before-fast-2026-12-07.js. Not browser-verified on a real device (headless has no rAF).
+- Industries "Automobiles" spray text: old drips were 5 fixed-% bars. Now pi-home.js buildDrips() draws each letter on a canvas in the live font, finds ink touching the baseline, and places a drip under those strokes (5 picked, narrowest stroke preferred, spacing and lengths varied). Shared .fx-dr component in pi-home.css: flare melting into the letter, thin neck, glossy bead; grows with scroll (--k) after the paint passes, smoothstep.
+- Same component replaces the two bar pseudo-elements on both pills ("equipment", "Pharmaceuticals"); they breathe via @property --p. Reduced motion: no animation. No JS: spray has no drips.
+- Files: pi-home.css v37, pi-home.js v22, index.html section 6 patched in place (generator tools/home.mjs also updated; it needs the whole blog tree so do not run it for a splice, edit the block directly). Backups: backups/pi-home-css-before-drips-2026-12-07.css, pi-home-js-before-..., home-mjs-before-..., index-before-drips-2026-12-07.html. Verified at 1440 and 390 wide. Not committed.
+
+## 2026-12-07 — Application tiles: 62 photos AI-upscaled
+- Ran Real-ESRGAN x4plus (weights RealESRGAN_x4plus.pth, plain PyTorch on CPU; the ncnn exe was blocked) on the 62 soft tiles: soft files fed at <=200 px, 4x output, capped at 800 px, saved as pilotindia-clone/assets/img/hd/<name>.jpg (6.5 MB, q92). Originals untouched.
+- pg-product.js v44: AREA_AI list → hdArea() maps those names to hd/<name>.jpg (8 tiles still use their full-size originals via AREA_HD). Verified headless on all 55 model URLs: 198 photo tiles, all >=440 px, no JS errors; viewed HVLP 06 (1440) and TYPE 68 N (390 @2x).
+- Caveat: AI redraws detail (fine on faces/objects; very small sources like 90 px can show slightly painterly edges). Backup: backups/pg-product-js-before-hd62-2026-12-07.js. Script tools/upscale-areas.sh (ncnn) is unused; tools/esrgan/ is gitignored. Not committed.

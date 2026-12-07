@@ -106,10 +106,10 @@ function indLine() {
   const I = (w) => { if (!INDUSTRIES.includes(w)) throw new Error('not an industry: ' + w); return w; };
   const gl = (w, cls = '') => '<span class="fx-gl ' + cls + '" data-scr>' + I(w) + '</span>';
   const plates = (ws, mod = '') => '<span class="fx-plates ' + mod + '">' + ws.map((w, i) => '<span class="fx-plate fx-plate--' + (i % 4) + ' fx-gl">' + I(w) + '</span>').join('') + '</span>';
-  /* spray: the word is painted in, speckled mist on the leading edge, overspray dots and drips (text + CSS only) */
+  /* spray: the word is painted in, speckled mist on the leading edge; its drips are placed by pi-home.js from the real letter shapes */
+  const pdrip = (x, len, w, d) => '<i class="fx-dr" aria-hidden="true" style="--x:' + x + '%;--len:' + len + 'em;--w:' + w + 'em;--d:' + d + 's"><b></b></i>';
   const spray = (w) => {
-    const drips = [12, 31, 47, 66, 84].map((x, i) => '<i style="left:' + x + '%;--at:' + (x / 100).toFixed(2) + ';--len:' + (0.5 + (i * 7 % 5) * 0.16).toFixed(2) + 'em"></i>').join('');
-    return '<span class="fx-spray" data-fx="spray"><span class="fx-spray__base">' + I(w) + '</span><span class="fx-spray__mist" aria-hidden="true">' + w + '</span><span class="fx-spray__paint" aria-hidden="true">' + w + '</span><span class="fx-spray__drips" aria-hidden="true">' + drips + '</span></span>';
+    return '<span class="fx-spray" data-fx="spray"><span class="fx-spray__base">' + I(w) + '</span><span class="fx-spray__mist" aria-hidden="true">' + w + '</span><span class="fx-spray__paint" aria-hidden="true">' + w + '</span><span class="fx-spray__drips" aria-hidden="true"></span></span>';
   };
   /* shred: the word is cut into bits (11 strips x 2 rows) that part, tumble and fall as it leaves */
   const shred = (w) => {
@@ -124,7 +124,7 @@ function indLine() {
   };
   const dim = (x, y) => '<span class="fx-dim"><span class="fx-dim__rule" aria-hidden="true"></span><span class="fx-dim__row">' + gl(x) + '<i aria-hidden="true">/</i>' + gl(y) + '</span></span>';
   const parts = [
-    '<h2 class="fx-head" id="pi-ind-title"><span class="fx-sm">Where Pilot</span><span class="fx-pill"><span>equipment</span></span><span class="fx-sm fx-sm--r">is used.</span></h2>',
+    '<h2 class="fx-head" id="pi-ind-title"><span class="fx-sm">Where Pilot</span><span class="fx-pill"><span>equipment</span>' + pdrip(21, 0.62, 0.075, 0) + pdrip(67, 0.4, 0.055, -1.7) + '</span><span class="fx-sm fx-sm--r">is used.</span></h2>',
     '<span class="fx-gear">' + indGear() + '<b class="pi-ind__num" data-count="' + INDUSTRIES.length + '" data-suffix="+">' + INDUSTRIES.length + '+</b></span>',
     '<span class="fx-wide fx-gl" data-scr>Applications</span>',
     spray('Automobiles'),
@@ -133,7 +133,7 @@ function indLine() {
     '<span class="fx-spark">' + indSpark() + '</span>',
     gl('Construction equipment', 'fx-big'),
     gl('Marine', 'fx-outline'),
-    '<span class="fx-pill fx-pill--gold fx-gl"><span>' + I('Pharmaceuticals') + '</span></span>',
+    '<span class="fx-pill fx-pill--gold fx-gl"><span>' + I('Pharmaceuticals') + '</span>' + pdrip(30, 0.5, 0.07, -0.8) + pdrip(74, 0.34, 0.05, -2.4) + '</span>',
     plates(['Agricultural equipment', 'Machine shops', 'Glass industry'], 'fx-plates--b'),
     shred('Carpet industry'),
     dim('Plastic moulding', 'Electrical equipment'),
@@ -304,10 +304,6 @@ const main = `
       <div class="pi-ind__line">
         <div class="pi-ind__track">${indLine()}</div>
       </div>
-    </div>
-    <div class="pi-home__wrap pi-ind__foot">
-      <p class="pi-ind__lead">Application areas our spray, welding and finishing equipment is specified for.</p>
-      <div class="pi-ind__bar" aria-hidden="true"><i></i></div>
     </div>
     </div>
   </section>

@@ -106,14 +106,14 @@
 .pa-net__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
 .pa-net__lead { max-width: 52ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.7; color: rgba(255,255,255,.7); }
 .pa-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3vw, 32px); }
-.pa-facts li { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 16px; border: 1px solid #262626; }
+.pa-facts li { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 16px; border: 1px solid rgba(250,247,242,.16); background: rgba(250,247,242,.05); }
 .pa-facts b { font-family: var(--pi-font-heading, system-ui, sans-serif); font-style: italic; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1; color: var(--pa-acc); }
 .pa-facts span { font-size: 15px; color: rgba(255,255,255,.75); }
 .pa-facts img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; }
 
-.pa-export { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(20px, 5vw, 80px); align-items: center; margin-top: clamp(24px, 3.4vw, 40px); padding-top: clamp(22px, 3vw, 32px); border-top: 1px solid #262626; }
+.pa-export { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(20px, 5vw, 80px); align-items: center; margin-top: clamp(24px, 3.4vw, 40px); padding-top: clamp(22px, 3vw, 32px); border-top: 1px solid rgba(250,247,242,.16); }
 .pa-export__t { font-family: var(--pi-font-heading, system-ui, sans-serif); font-style: italic; font-weight: 700; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
-.pa-export__t b { color: var(--pa-acc); }
+.pa-export__t b { color: var(--pi-gold, #f4b400); }
 .pa-export__t span { display: block; font-size: .62em; font-weight: 500; color: rgba(255,255,255,.6); }
 .pa-export__d { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.62); }
 .pa-marquee { margin: 20px -16px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -232,7 +232,7 @@
 @media (max-width: 640px) { .pa-globe { height: 320px; } }
 
 /* reach: content left, globe right */
-.pa-reach { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 3.4vw, 40px); padding: clamp(22px, 3vw, 32px) 0 clamp(8px, 2vw, 20px); border-top: 1px solid #262626; }
+.pa-reach { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 3.4vw, 40px); padding: clamp(22px, 3vw, 32px) 0 clamp(8px, 2vw, 20px); border-top: 1px solid rgba(250,247,242,.16); }
 .pa-reach .pa-export { display: block; margin: 0; padding: 0; border-top: 0; }
 .pa-reach .pa-export__d { margin-top: 18px; }
 .pa-reach .pa-globe { margin: 0; height: clamp(320px, 38vw, 520px); overflow: hidden; border-radius: 20px; }
@@ -268,4 +268,18 @@
 /* the globe turns by itself and can be grabbed: a grab cursor; on touch screens only sideways drags turn it (up/down still scrolls) */
 .pa-globe canvas { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .pa-globe.is-drag canvas { cursor: grabbing; }
-.pa-globe canvas:focus-visible { outline: 2px solid var(--pa-acc, #f58634); outline-offset: -2px; border-radius: 20px; }
+.pa-globe canvas:focus, .pa-globe canvas:focus-visible { outline: none; }
+
+/* ---------- network section on the site palette (2026-12-07) ----------
+   Navy base (theme forces it, so this uses the longer selector), a very soft gold glow behind the
+   globe, off-white hairlines. The globe itself (pi-globe.js) is a navy sphere with off-white land and gold rim, orange routes. */
+html body .pa-net {
+  background: var(--pi-navy, #1b365d) !important;
+}
+.pa-net .pa-net__lead, .pa-net .pa-export__d { color: rgba(250,247,242,.78); }
+.pa-net .pa-facts span { color: rgba(250,247,242,.86); }
+.pa-net .pa-export__t span { color: rgba(250,247,242,.7); }
+.pa-reach .pa-globe { border-radius: 20px; }
+.pa-net .pa-facts b { color: var(--pi-gold, #f4b400); }
+.pa-net, .pa-net .pa-h2--light, .pa-net .pa-export__t { color: var(--pi-offwhite, #faf7f2); }
+.pa-net .pa-facts img { background: var(--pi-offwhite, #faf7f2); }

@@ -89,17 +89,17 @@ const heroHtml = `				<div class="elementor-element elementor-element-bf681cd e-
   <nav class="pi-coll" id="pi-coll" style="--n:3" aria-label="Products">
     <p class="pi-coll__label" data-n="03">Select a product</p>
     <ul class="pi-coll__list">
-      <li><a class="pi-coll__card" href="#model-hg-25">
+      <li><a class="pi-coll__card" href="/power-tools/hg-25">
         <span class="pi-coll__img"><img src="../assets/img/hg-25.jpg" alt="HG-25 Heat Gun" width="120" height="120" loading="lazy"></span>
         <span class="pi-coll__txt"><span class="pi-coll__num">01</span><span class="pi-coll__name">HG-25 Heat Gun</span><span class="pi-coll__note">Industrial heat &amp; stripping</span></span>
         <span class="pi-coll__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></span>
       </a></li>
-      <li><a class="pi-coll__card" href="#model-bl-25">
+      <li><a class="pi-coll__card" href="/power-tools/bl-25">
         <span class="pi-coll__img"><img src="../assets/img/bl-25.jpg" alt="BL-25 Blower" width="120" height="120" loading="lazy"></span>
         <span class="pi-coll__txt"><span class="pi-coll__num">02</span><span class="pi-coll__name">BL-25 Blower</span><span class="pi-coll__note">High-power blower &amp; vacuum</span></span>
         <span class="pi-coll__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></span>
       </a></li>
-      <li><a class="pi-coll__card" href="#model-bl-26vs">
+      <li><a class="pi-coll__card" href="/power-tools/bl-26vs">
         <span class="pi-coll__img"><img src="../assets/img/bl-25vs.png" alt="BL-26VS Variable Speed Blower" width="120" height="120" loading="lazy"></span>
         <span class="pi-coll__txt"><span class="pi-coll__num">03</span><span class="pi-coll__name">BL-26VS Blower</span><span class="pi-coll__note">Variable speed, dual function</span></span>
         <span class="pi-coll__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></span>
@@ -193,7 +193,7 @@ const chainHtml = `<!-- ══════════ APPLICATIONS CAROUSEL (pg
           <span class="pg-chain__num">01</span>
           <h3 class="pg-chain__title">Heat &amp; Thermal Work</h3>
           <p class="pg-chain__quote">&ldquo;The HG-25 Heat Gun delivers precision temperature control from 220–650°C, making it ideal for paint stripping, vinyl wrapping, tube bending, and shrink packaging. With dual-speed settings and overheat protection, it performs reliably through extended professional use.&rdquo;</p>
-          <a class="pg-chain__cta" href="#model-hg-25">View HG-25 Heat Gun<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+          <a class="pg-chain__cta" href="/power-tools/hg-25">View HG-25 Heat Gun<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
         </div>
         <div class="pg-chain__media" data-fit="cover"><img src="../assets/img/hg-25.jpg" alt="HG-25 Heat Gun" loading="lazy" decoding="async" draggable="false"></div>
       </div>
@@ -205,7 +205,7 @@ const chainHtml = `<!-- ══════════ APPLICATIONS CAROUSEL (pg
           <span class="pg-chain__num">02</span>
           <h3 class="pg-chain__title">Automotive &amp; Workshop Cleaning</h3>
           <p class="pg-chain__quote">&ldquo;The BL-25 Blower generates powerful 120 CFM airflow at 16,000 rpm for fast and efficient clearing of dust, debris, and moisture. Its dual blower-vacuum function makes it indispensable for automotive detailing, workshop maintenance, and industrial housekeeping.&rdquo;</p>
-          <a class="pg-chain__cta" href="#model-bl-25">View BL-25 Blower<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+          <a class="pg-chain__cta" href="/power-tools/bl-25">View BL-25 Blower<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
         </div>
         <div class="pg-chain__media" data-fit="cover"><img src="../assets/img/bl-25.jpg" alt="BL-25 Blower" loading="lazy" decoding="async" draggable="false"></div>
       </div>
@@ -217,7 +217,7 @@ const chainHtml = `<!-- ══════════ APPLICATIONS CAROUSEL (pg
           <span class="pg-chain__num">03</span>
           <h3 class="pg-chain__title">Variable-Speed Versatility</h3>
           <p class="pg-chain__quote">&ldquo;The BL-26VS adds variable speed control to the proven BL-25 platform, offering ultimate airflow flexibility for delicate cleaning tasks alongside full-power industrial clearing. The dual blower-vacuum operation adapts seamlessly to every job on site.&rdquo;</p>
-          <a class="pg-chain__cta" href="#model-bl-26vs">View BL-26VS Blower<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+          <a class="pg-chain__cta" href="/power-tools/bl-26vs">View BL-26VS Blower<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
         </div>
         <div class="pg-chain__media" data-fit="cover"><img src="../assets/img/bl-25vs.png" alt="BL-26VS Variable Speed Blower" loading="lazy" decoding="async" draggable="false"></div>
       </div>

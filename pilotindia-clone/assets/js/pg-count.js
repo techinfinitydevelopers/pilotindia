@@ -24,7 +24,7 @@
   // 2026-12-04 (c), how a real counter runs: the bundle stands in the top hopper; the feed roller pulls the front note down; it is
   // counted; the stacker wheels drop it into the front pocket. Then the note is taken out of the pocket and travels left or right
   // (alternately) to its corner, where it stops with its point on the band.
-  var STK = [345, 524], STK_SKEW = 10, REST_SKEW = 2, RIGHT_UP = 3.5, CAV_TOP = [275, 425, 480, 460]; // rest of a counted note in the front pocket; top edge of the stacker cavity
+  var STK = [345, 524], STK_SKEW = 10, REST_SKEW = 2, RIGHT_UP = -8, CAV_TOP = [275, 425, 480, 460]; // rest of a counted note in the front pocket; top edge of the stacker cavity
   var FRONT = '200,516 228,512 245,503 263,500 285,575 297,540 333,541 372,600 404,645 470,700 200,700';   // the pocket's front supports (drawn over the notes)
   var SLOPE = 18.4, TS = Math.tan(SLOPE * Math.PI / 180);             // the hopper's front lip runs down to the right at about 18 degrees (measured on the photo)
   var TILT = [-2.2, 1.8, 2.0, -1.6], EDGE = 530, LEAN = 16, BEND = 10, K = 8;   // v24: only a slight lean (LEAN deg) and a slight curl (BEND deg at each end, K strips)          // a counted note leans forward LEAN degrees against the pocket's front edges (photo y EDGE)
@@ -57,6 +57,14 @@
     n._s = [].slice.call(n.querySelectorAll('.s')); n._bent = 0;
     cvs.appendChild(n); return n;
   });
+  // the bend: a displacement map that pushes the note's right end down in proportion to x squared (scale set per frame)
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var bendSvg = document.createElementNS(SVGNS, 'svg');
+  bendSvg.setAttribute('width', '0'); bendSvg.setAttribute('height', '0'); bendSvg.setAttribute('aria-hidden', 'true'); bendSvg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  var MAPURI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="10" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="rgb(128,0,0)"/><stop offset=".25" stop-color="rgb(120,0,0)"/><stop offset=".5" stop-color="rgb(96,0,0)"/><stop offset=".75" stop-color="rgb(56,0,0)"/><stop offset="1" stop-color="rgb(0,0,0)"/></linearGradient></defs><rect width="100" height="10" fill="url(#g)"/></svg>');
+  bendSvg.innerHTML = '<filter id="pgBend" filterUnits="userSpaceOnUse" x="0" y="-90" width="340" height="420" color-interpolation-filters="sRGB"><feImage href="' + MAPURI + '" x="0" y="-90" width="340" height="420" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="G" yChannelSelector="R"/></filter>';
+  cvs.appendChild(bendSvg);
+  var bendMap = bendSvg.querySelector('feDisplacementMap');
   var tags = texts.map(function (t, i) {                              // the four points: a label above each landed note, never over it
     var g = el('div', 'pg-count__tag', '<b>0' + (i + 1) + '</b><span class="tag"></span>');
     g.setAttribute('aria-hidden', 'true'); g.querySelector('.tag').textContent = t;
@@ -114,7 +122,7 @@
   function render(p, run, now) {
     var i, counted = 0, gone = 0, busy = 0;
     for (i = 0; i < N; i++) {
-      var n = notes[i], NH = n._h, c = (p - (T0 + i * CYC)) / CYC, x, y, sc, rot = 0, skew = SLOPE, z, clipB = 0, clipT = 0, show = true, swing = 0, lean = 0, piv = 0, bend = 0, tagA = 0;
+      var n = notes[i], NH = n._h, c = (p - (T0 + i * CYC)) / CYC, x, y, sc, rot = 0, skew = SLOPE, z, clipB = 0, clipT = 0, show = true, swing = 0, lean = 0, piv = 0, bend = 0, tagA = 0, droop = 0;
       counted += clamp((c - 0.28) / 0.12, 0, 1);
       if (c > 0 && c < 1) busy = 1;
       // 2026-12-04: the waiting notes stand IN the upper hopper (the gap between the two black guide rails), their lower part
@@ -140,13 +148,14 @@
         swing = 80 * (1 - ax);
         lean = -LEAN * smooth(clamp((u - 0.16) / 0.24, 0, 1)) * (1 - smooth(clamp((bx - 0.05) / 0.55, 0, 1)));
         piv = P; bend = -lean / LEAN;
+        droop = Math.sin(Math.PI * clamp(u / 0.5, 0, 1));                 // 2026-12-07: the note visibly bends (right end drooping) as it comes down out of the wheels
         // position: wheels -> pocket, then a quadratic curve that rises clear of the edge and comes down at the corner
         var px = lerp(G.ox, G.rx, ax), py = lerp(G.oy - NH * G.sa * 0.4, G.ry, ax);
         var cx = lerp(G.rx, L.x, 0.4), cy = Math.min(G.ry, L.y) - (mobile ? 70 : 120);
         var q0 = (1 - e) * (1 - e), q1 = 2 * (1 - e) * e, q2 = e * e;
         x = bx > 0 ? q0 * px + q1 * cx + q2 * L.x : px; y = bx > 0 ? q0 * py + q1 * cy + q2 * L.y : py;
         sc = lerp(G.sa, 1, e); skew = bx > 0 ? lerp(REST_SKEW, 0, e) : lerp(lerp(SLOPE, STK_SKEW, clamp(ax * 3, 0, 1)), REST_SKEW, smooth(clamp((ax - 0.4) / 0.5, 0, 1)));   // v27: slanted like the cavity rim only while it is still being cut by it, then almost parallel to the screen
-        rot = dir * 7 * Math.sin(Math.PI * e) + TILT[i % 4] * e * 0.6 - RIGHT_UP * (1 - smooth(clamp(u / 0.7, 0, 1)));   // v27: right end a little raised as it drops out, easing level
+        rot = dir * 7 * Math.sin(Math.PI * e) + TILT[i % 4] * e * 0.6 - RIGHT_UP * (1 - smooth(clamp(u / 0.7, 0, 1)));   // 2026-12-07: RIGHT_UP < 0 = the LEFT end is raised and the right end leads (pulled out from the right), easing level
         if (bx > 0) { z = 60 + i; clipB = (NH - P) * (1 - smooth(clamp(bx / 0.3, 0, 1))); tagA = smooth(clamp((bx - 0.1) / 0.3, 0, 1)); }   // in front now; the part behind the edge slides up into view
         else {
           z = 40 + i;
@@ -175,6 +184,7 @@
         if (!n._bent) { n.classList.add('is-bend'); n._bent = 1; }
         fl += ' drop-shadow(0 12px 10px rgba(17,17,20,0.28))';
       } else if (n._bent) { n.classList.remove('is-bend'); n._bent = 0; }
+      if (droop > 0.02) { fl = 'url(#pgBend) ' + fl; bendMap.setAttribute('scale', (74 * droop).toFixed(1)); }   // SVG warp: right end sags, left end stays up
       n.style.filter = fl;
       n.style.clipPath = clipB > 0.5 ? 'inset(-4px -4px ' + clipB.toFixed(1) + 'px -4px)' : clipT > 0.5 ? 'inset(' + clipT.toFixed(1) + 'px -4px -4px -4px)' : 'none';
       n.style.opacity = show ? '1' : '0';

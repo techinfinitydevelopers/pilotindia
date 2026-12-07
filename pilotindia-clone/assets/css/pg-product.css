@@ -197,6 +197,10 @@ button.pgp-arrow { border: 0; padding: 0; cursor: pointer; font: inherit; z-inde
   /* 2026-12-04: the text was bottom-aligned, which left ~300px of empty space above the title when the photo column was tall.
      Now: text centred against the photo column, and the thumbnails stay on ONE row (7-8 photos wrapped onto two rows). */
   .pgp--lean .pgp-hero { align-items: center; }
+  /* 2026-12-07: the photo column starts on the breadcrumb line (crumb 24px + 26px margin = 50px up). Everything below it (the
+     spec panel, and with it the Features block, which stays level with the spec panel) moves up by the same amount. */
+  .pgp--lean .pgp-hero__pic { align-self: start; margin-top: -50px; }
+  .pgp--lean .pgp-body { margin-top: 56px; }
   .pgp--lean .pgp-thumbs { flex-wrap: nowrap; gap: 10px; }
   .pgp--lean .pgp-thumb { flex: 1 1 0; min-width: 0; width: auto; max-width: 84px; height: auto; aspect-ratio: 1 / 1; }
 }
@@ -272,8 +276,15 @@ body.pg-view-model #faq.pi-faq { display: none !important; }   /* the hub's why/
 body.pg-view-model:has(.pgp) .et_pb_section.et_pb_section_1:not(.pg-prod) { display: none !important; }
 
 /* 2026-12-04: circular area-of-application artwork is shown as plain circles (no rounded-rectangle tile or border around it) */
-.pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round li { flex: 1 1 0; max-width: 104px; height: auto; aspect-ratio: 1 / 1; border: 0; border-radius: 50%; background: transparent; box-shadow: none; overflow: visible; }
+.pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round li { flex: 1 1 0; max-width: 88px; height: auto; aspect-ratio: 1 / 1; border: 0; border-radius: 50%; background: transparent; box-shadow: none; overflow: visible; }
 .pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round img { border-radius: 50%; object-fit: contain; }
 @media (max-width: 640px) {
-  .pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round li { flex: 0 0 calc((100% - 20px) / 3); max-width: none; height: auto; }
+  .pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round { justify-content: space-around; }
+  .pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round li { flex: 0 0 calc((100% - 20px) / 3 - 14px); max-width: none; height: auto; }   /* 2026-12-07: circles ~15% smaller */
 }
+/* 2026-12-07: with the smaller circles, labels may use the gap between circles so "Establishments" is not cut mid-word */
+.pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round li span { left: -6px; right: -6px; font-size: 12.5px; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 640px) { .pgp--lean .pgp-heroareas .pgp-areas.pgp-areas--round { row-gap: 66px; } .pgp--lean .pgp-heroareas { margin-bottom: 56px; } }
+
+/* application photos: the source files are soft 400px images; crisp edges + high-quality scaling, files untouched */
+.pgp--lean .pgp-heroareas .pgp-areas:not(.pgp-areas--round) img { filter: url(#pgpSharp); image-rendering: -webkit-optimize-contrast; object-position: center 40%; }

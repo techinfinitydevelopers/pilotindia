@@ -1,0 +1,3902 @@
+{
+ "/assets/img/airbrush/ab-10-pro-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-10-pro-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-12-pro-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-12-pro-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-15-pro-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-15-pro-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-16-pro-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-16-pro-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-10-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-10-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-12-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-12-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-15-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/airbrush/ab-15-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-1.jpg": {
+  "W": 4175,
+  "H": 3520,
+  "crop": [
+   0.0444,
+   0.0461,
+   0.925,
+   0.9211
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.031,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-2.jpg": {
+  "W": 4466,
+  "H": 4228,
+  "crop": [
+   0.0333,
+   0.0264,
+   0.9417,
+   0.9472
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.073,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-3.jpg": {
+  "W": 1042,
+  "H": 1042,
+  "crop": [
+   0.0556,
+   0.0222,
+   0.8778,
+   0.95
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.206,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-4.jpg": {
+  "W": 2306,
+  "H": 2160,
+  "crop": [
+   0.0444,
+   0.0356,
+   0.9139,
+   0.9258
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.125,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-5.jpg": {
+  "W": 1290,
+  "H": 1000,
+  "crop": [
+   0.0278,
+   0.0394,
+   0.9389,
+   0.9211
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.084,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-6.jpg": {
+  "W": 1395,
+  "H": 1000,
+  "crop": [
+   0.0222,
+   0.0388,
+   0.9556,
+   0.9147
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.172,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/currency/c-10-uv-mg-7.jpg": {
+  "W": 1356,
+  "H": 1000,
+  "crop": [
+   0.05,
+   0.034,
+   0.9083,
+   0.9132
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.108,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/cv-70-uv-mg-ir-mixed-value-counter.png": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.2194,
+   0.2944,
+   0.5639,
+   0.4083
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.057,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/cbt-30-bundle-counter.png": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.2583,
+   0.2944,
+   0.4806,
+   0.4056
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.119,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/cbf-30-bundle-counter.png": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.2722,
+   0.1528,
+   0.4306,
+   0.6806
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.085,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/pilot-2101-currency-sorter.png": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.275,
+   0.2417,
+   0.45,
+   0.5222
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.189,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/pilot-2101-currency-sorter-12.png": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.275,
+   0.2417,
+   0.45,
+   0.5222
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.189,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric-airless/electric-airless-1.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0.075,
+   0.4861,
+   0.8708,
+   0.4972
+  ],
+  "bg": [
+   238,
+   238,
+   240
+  ],
+  "edge": 0.032,
+  "ringMed": 240,
+  "bgShare": 0.38,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric-airless/electric-airless-2.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0.0292,
+   0.3389,
+   0.9333,
+   0.6306
+  ],
+  "bg": [
+   249,
+   246,
+   253
+  ],
+  "edge": 0.044,
+  "ringMed": 249,
+  "bgShare": 0.97,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric-airless/electric-airless-3.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0.0625,
+   0.4306,
+   0.8333,
+   0.55
+  ],
+  "bg": [
+   239,
+   237,
+   242
+  ],
+  "edge": 0.083,
+  "ringMed": 240,
+  "bgShare": 0.46,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric-airless/electric-airless-4.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0.175,
+   0.9792,
+   0.7722
+  ],
+  "bg": [
+   233,
+   232,
+   240
+  ],
+  "edge": 0.226,
+  "ringMed": 232,
+  "bgShare": 0.35,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/electric-airless/electric-airless-5.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0.1083,
+   0.175,
+   0.8542,
+   0.7972
+  ],
+  "bg": [
+   238,
+   237,
+   243
+  ],
+  "edge": 0.041,
+  "ringMed": 239,
+  "bgShare": 0.6,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric-airless/electric-airless-6.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0,
+   0.9292,
+   1
+  ],
+  "bg": [
+   229,
+   224,
+   231
+  ],
+  "edge": 0.377,
+  "ringMed": 225,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/electric/e-88-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric/e-88-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric/tex-90-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electric/tex-90-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electro-hydraulic-airless/electro-hydraulic-1.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0.2639,
+   1,
+   0.6639
+  ],
+  "bg": [
+   243,
+   242,
+   248
+  ],
+  "edge": 0.252,
+  "ringMed": 237,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/electro-hydraulic-airless/electro-hydraulic-2.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0.0208,
+   0.3111,
+   0.9792,
+   0.5722
+  ],
+  "bg": [
+   245,
+   244,
+   249
+  ],
+  "edge": 0.036,
+  "ringMed": 243,
+  "bgShare": 0.86,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/electro-hydraulic-airless/electro-hydraulic-3.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0,
+   0.9292,
+   1
+  ],
+  "bg": [
+   229,
+   224,
+   231
+  ],
+  "edge": 0.377,
+  "ringMed": 225,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/evolution/hvlp-03-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-03-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-03-3.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   171,
+   171,
+   171
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-06-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   171,
+   171,
+   171
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-06-2.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   182,
+   182,
+   182
+  ],
+  "edge": 0.999,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-06-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   182,
+   182,
+   182
+  ],
+  "edge": 0.999,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   119,
+   119,
+   119
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-2.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   140,
+   140,
+   142
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   139,
+   139,
+   141
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-without-cup-1.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9972
+  ],
+  "bg": [
+   120,
+   120,
+   121
+  ],
+  "edge": 1,
+  "ringMed": 248,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-without-cup-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   120,
+   120,
+   120
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hvlp-08-without-cup-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   120,
+   120,
+   120
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-59-n-1.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   187,
+   188,
+   190
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-59-n-2.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   186,
+   187,
+   189
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-59-n-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   187,
+   187,
+   189
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-64-n-1.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   161,
+   161,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-64-n-2.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   167,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-64-n-3.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   168,
+   170
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-68-n-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-68-n-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/evolution/hp-68-n-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   165,
+   165,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/hp-p70.jpg": {
+  "W": 1080,
+  "H": 1080,
+  "crop": [
+   0.2083,
+   0.0139,
+   0.5806,
+   0.9722
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.122,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/hp-p70-wc.jpg": {
+  "W": 1080,
+  "H": 1080,
+  "crop": [
+   0.15,
+   0.0139,
+   0.6972,
+   0.9722
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.04,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gct-07-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gct-07-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.98,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gct-07-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   163,
+   164,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.83,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/single-stage-regulator-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   168,
+   168,
+   168
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/single-stage-regulator-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   170
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.84,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/single-stage-regulator-2-1.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   175,
+   175,
+   175
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/single-stage-regulator-2-2.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   175,
+   175,
+   175
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gt-18-detachable-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   170,
+   170,
+   170
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gt-18-detachable-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   168
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-standard-detachable-and-swage-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-standard-detachable-and-swage-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-standard-detachable-and-swage-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-standard-detachable-and-swage-4.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-premium-detachable-and-swage-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-premium-detachable-and-swage-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-premium-detachable-and-swage-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/welding/gas-torches-premium-detachable-and-swage-4.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-n-1.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   193,
+   194,
+   197
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-n-2.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   186,
+   187,
+   189
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-n-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   186,
+   187,
+   190
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-s-1.jpg": {
+  "W": 3006,
+  "H": 3006,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   208,
+   208,
+   208
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-s-2.jpg": {
+  "W": 3006,
+  "H": 3006,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   208,
+   208,
+   208
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-59-s-3.jpg": {
+  "W": 3006,
+  "H": 3006,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   208,
+   208,
+   208
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-n-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   165,
+   163,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-n-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-n-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-s-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-s-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   165,
+   163,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-64-s-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-1.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   193,
+   194,
+   197
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-4.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-5.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-68-n-6.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-with-cup-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-with-cup-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   162,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-with-cup-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   182,
+   182,
+   182
+  ],
+  "edge": 0.999,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-without-cup-1.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   193,
+   194,
+   197
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-without-cup-2.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   186,
+   187,
+   191
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-70-without-cup-3.jpg": {
+  "W": 1002,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   182,
+   182,
+   182
+  ],
+  "edge": 0.999,
+  "ringMed": 255,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-80-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-80-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/legacy/type-p-80-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-1.jpg": {
+  "W": 2098,
+  "H": 3135,
+  "crop": [
+   0.0415,
+   0.0222,
+   0.8963,
+   0.975
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.038,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-2.jpg": {
+  "W": 2500,
+  "H": 3040,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.043,
+  "ringMed": 255,
+  "bgShare": 0.96,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-3.jpg": {
+  "W": 1500,
+  "H": 1006,
+  "crop": [
+   0.0389,
+   0.0415,
+   0.9278,
+   0.9087
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.483,
+  "ringMed": 203,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-12-cc-4.jpg": {
+  "W": 1364,
+  "H": 1816,
+  "crop": [
+   0.0593,
+   0.0361,
+   0.8889,
+   0.9472
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.182,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-5.jpg": {
+  "W": 1241,
+  "H": 1682,
+  "crop": [
+   0.0301,
+   0.0444,
+   0.906,
+   0.9361
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.199,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-6.jpg": {
+  "W": 1015,
+  "H": 1809,
+  "crop": [
+   0.0594,
+   0.0306,
+   0.9059,
+   0.9417
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.161,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-12-cc-7.jpg": {
+  "W": 1329,
+  "H": 1760,
+  "crop": [
+   0.0625,
+   0.0278,
+   0.9007,
+   0.9639
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.287,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-1.jpg": {
+  "W": 2391,
+  "H": 2993,
+  "crop": [
+   0.0764,
+   0.0556,
+   0.8576,
+   0.8806
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.047,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-2.jpg": {
+  "W": 2780,
+  "H": 3282,
+  "crop": [
+   0.0492,
+   0.0306,
+   0.9049,
+   0.9389
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.154,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-3.jpg": {
+  "W": 2372,
+  "H": 3181,
+  "crop": [
+   0.0485,
+   0.0333,
+   0.9067,
+   0.9389
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.376,
+  "ringMed": 238,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-4.jpg": {
+  "W": 2113,
+  "H": 3510,
+  "crop": [
+   0.0737,
+   0.0222,
+   0.8986,
+   0.9556
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.106,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-5.jpg": {
+  "W": 2444,
+  "H": 3253,
+  "crop": [
+   0.0407,
+   0.0361,
+   0.9111,
+   0.9389
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.179,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-6.jpg": {
+  "W": 2055,
+  "H": 3338,
+  "crop": [
+   0.027,
+   0.0222,
+   0.9189,
+   0.95
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.164,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-15-cc-7.jpg": {
+  "W": 3425,
+  "H": 2485,
+  "crop": [
+   0.0278,
+   0.0268,
+   0.9444,
+   0.9387
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.319,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-08-mc-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-08-mc-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-08-mc-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   165,
+   165,
+   165
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-08-mc-4.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   163,
+   163,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-1.jpg": {
+  "W": 2099,
+  "H": 3135,
+  "crop": [
+   0.0207,
+   0.0278,
+   0.9585,
+   0.9389
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.076,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-2.jpg": {
+  "W": 2368,
+  "H": 3266,
+  "crop": [
+   0.0383,
+   0.0222,
+   0.9272,
+   0.9611
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.124,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-3.jpg": {
+  "W": 3207,
+  "H": 2308,
+  "crop": [
+   0.0333,
+   0.0425,
+   0.9306,
+   0.8996
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.158,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-4.jpg": {
+  "W": 2500,
+  "H": 3504,
+  "crop": [
+   0.0467,
+   0.0139,
+   0.9533,
+   0.9861
+  ],
+  "bg": [
+   246,
+   246,
+   246
+  ],
+  "edge": 0.347,
+  "ringMed": 239,
+  "bgShare": 0.68,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-5.jpg": {
+  "W": 2500,
+  "H": 4040,
+  "crop": [
+   0,
+   0,
+   0.9686,
+   1
+  ],
+  "bg": [
+   233,
+   233,
+   233
+  ],
+  "edge": 0.102,
+  "ringMed": 233,
+  "bgShare": 0.91,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-16-cc-6.jpg": {
+  "W": 2500,
+  "H": 3021,
+  "crop": [
+   0,
+   0,
+   0.9899,
+   0.9778
+  ],
+  "bg": [
+   248,
+   248,
+   248
+  ],
+  "edge": 0.23,
+  "ringMed": 248,
+  "bgShare": 0.74,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-cc-7.jpg": {
+  "W": 2500,
+  "H": 3613,
+  "crop": [
+   0,
+   0,
+   0.9839,
+   1
+  ],
+  "bg": [
+   232,
+   232,
+   232
+  ],
+  "edge": 0.412,
+  "ringMed": 222,
+  "bgShare": 0.57,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-16-cc-8.jpg": {
+  "W": 3240,
+  "H": 2160,
+  "crop": [
+   0,
+   0.0167,
+   1,
+   0.9833
+  ],
+  "bg": [
+   253,
+   253,
+   253
+  ],
+  "edge": 0.527,
+  "ringMed": 231,
+  "bgShare": 0.49,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-16-1.jpg": {
+  "W": 2099,
+  "H": 3135,
+  "crop": [
+   0.0207,
+   0.0278,
+   0.9585,
+   0.9389
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.062,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-2.jpg": {
+  "W": 2452,
+  "H": 3235,
+  "crop": [
+   0.0549,
+   0.0389,
+   0.9011,
+   0.9306
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.083,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-3.jpg": {
+  "W": 3267,
+  "H": 2309,
+  "crop": [
+   0.0389,
+   0.0394,
+   0.9222,
+   0.9134
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.149,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-4.jpg": {
+  "W": 2500,
+  "H": 3504,
+  "crop": [
+   0.0467,
+   0.0139,
+   0.9533,
+   0.9861
+  ],
+  "bg": [
+   246,
+   246,
+   246
+  ],
+  "edge": 0.347,
+  "ringMed": 239,
+  "bgShare": 0.68,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-5.jpg": {
+  "W": 2500,
+  "H": 3021,
+  "crop": [
+   0,
+   0,
+   0.9899,
+   0.9778
+  ],
+  "bg": [
+   248,
+   248,
+   248
+  ],
+  "edge": 0.23,
+  "ringMed": 248,
+  "bgShare": 0.74,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-16-6.jpg": {
+  "W": 2500,
+  "H": 4040,
+  "crop": [
+   0,
+   0,
+   0.9686,
+   1
+  ],
+  "bg": [
+   233,
+   233,
+   233
+  ],
+  "edge": 0.102,
+  "ringMed": 233,
+  "bgShare": 0.91,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-16-7.jpg": {
+  "W": 2500,
+  "H": 3613,
+  "crop": [
+   0,
+   0,
+   0.9839,
+   1
+  ],
+  "bg": [
+   232,
+   232,
+   232
+  ],
+  "edge": 0.412,
+  "ringMed": 222,
+  "bgShare": 0.57,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-16-8.jpg": {
+  "W": 3240,
+  "H": 2160,
+  "crop": [
+   0,
+   0.0167,
+   1,
+   0.9833
+  ],
+  "bg": [
+   253,
+   253,
+   253
+  ],
+  "edge": 0.527,
+  "ringMed": 231,
+  "bgShare": 0.49,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-1.jpg": {
+  "W": 1605,
+  "H": 2160,
+  "crop": [
+   0,
+   0.0139,
+   1,
+   0.9861
+  ],
+  "bg": [
+   254,
+   254,
+   254
+  ],
+  "edge": 0.574,
+  "ringMed": 228,
+  "bgShare": 0.44,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-2.jpg": {
+  "W": 1257,
+  "H": 1693,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "bg": [
+   227,
+   226,
+   227
+  ],
+  "edge": 0.485,
+  "ringMed": 214,
+  "bgShare": 0.31,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-3.jpg": {
+  "W": 1143,
+  "H": 2077,
+  "crop": [
+   0.0202,
+   0,
+   0.9798,
+   1
+  ],
+  "bg": [
+   234,
+   232,
+   233
+  ],
+  "edge": 0.428,
+  "ringMed": 225,
+  "bgShare": 0.58,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-4.jpg": {
+  "W": 1143,
+  "H": 2008,
+  "crop": [
+   0.039,
+   0,
+   0.961,
+   1
+  ],
+  "bg": [
+   234,
+   232,
+   233
+  ],
+  "edge": 0.525,
+  "ringMed": 210,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-5.jpg": {
+  "W": 1794,
+  "H": 1933,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "bg": [
+   233,
+   231,
+   232
+  ],
+  "edge": 0.495,
+  "ringMed": 218,
+  "bgShare": 0.44,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-6.jpg": {
+  "W": 1800,
+  "H": 1099,
+  "crop": [
+   0.0083,
+   0,
+   0.9917,
+   1
+  ],
+  "bg": [
+   217,
+   222,
+   225
+  ],
+  "edge": 0.535,
+  "ringMed": 202,
+  "bgShare": 0.39,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-7.jpg": {
+  "W": 1444,
+  "H": 1565,
+  "crop": [
+   0.012,
+   0,
+   0.9759,
+   1
+  ],
+  "bg": [
+   228,
+   234,
+   232
+  ],
+  "edge": 0.283,
+  "ringMed": 232,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-22-cc-8.jpg": {
+  "W": 1452,
+  "H": 637,
+  "crop": [
+   0.0278,
+   0.0696,
+   0.9722,
+   0.8734
+  ],
+  "bg": [
+   254,
+   254,
+   254
+  ],
+  "edge": 0.103,
+  "ringMed": 254,
+  "bgShare": 0.92,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-26-1.jpg": {
+  "W": 1605,
+  "H": 2160,
+  "crop": [
+   0,
+   0.0139,
+   1,
+   0.9861
+  ],
+  "bg": [
+   254,
+   254,
+   254
+  ],
+  "edge": 0.574,
+  "ringMed": 228,
+  "bgShare": 0.44,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-2.jpg": {
+  "W": 1257,
+  "H": 1693,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "bg": [
+   227,
+   226,
+   227
+  ],
+  "edge": 0.485,
+  "ringMed": 214,
+  "bgShare": 0.31,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-3.jpg": {
+  "W": 1143,
+  "H": 2077,
+  "crop": [
+   0.0202,
+   0,
+   0.9798,
+   1
+  ],
+  "bg": [
+   234,
+   232,
+   233
+  ],
+  "edge": 0.428,
+  "ringMed": 225,
+  "bgShare": 0.58,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-4.jpg": {
+  "W": 1143,
+  "H": 2008,
+  "crop": [
+   0.039,
+   0,
+   0.961,
+   1
+  ],
+  "bg": [
+   234,
+   232,
+   233
+  ],
+  "edge": 0.525,
+  "ringMed": 210,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-5.jpg": {
+  "W": 1794,
+  "H": 1933,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "bg": [
+   233,
+   231,
+   232
+  ],
+  "edge": 0.495,
+  "ringMed": 218,
+  "bgShare": 0.44,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-6.jpg": {
+  "W": 1800,
+  "H": 1099,
+  "crop": [
+   0.0083,
+   0,
+   0.9917,
+   1
+  ],
+  "bg": [
+   217,
+   222,
+   225
+  ],
+  "edge": 0.535,
+  "ringMed": 202,
+  "bgShare": 0.39,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-26-7.jpg": {
+  "W": 1444,
+  "H": 1565,
+  "crop": [
+   0.012,
+   0,
+   0.9759,
+   1
+  ],
+  "bg": [
+   228,
+   234,
+   232
+  ],
+  "edge": 0.283,
+  "ringMed": 232,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/shredders/pilot-28-cc-1.jpg": {
+  "W": 982,
+  "H": 1383,
+  "crop": [
+   0.0234,
+   0.0222,
+   0.9492,
+   0.9583
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.048,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/shredders/pilot-8211-35-1.jpg": {
+  "W": 974,
+  "H": 1372,
+  "crop": [
+   0.0234,
+   0.0167,
+   0.957,
+   0.9694
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.037,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/pneumatic-airless/pneumatic-airless-1.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0.2444,
+   0.9667,
+   0.6917
+  ],
+  "bg": [
+   241,
+   240,
+   245
+  ],
+  "edge": 0.207,
+  "ringMed": 237,
+  "bgShare": 0.53,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/pneumatic-airless/pneumatic-airless-2.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0.2611,
+   0.925,
+   0.6861
+  ],
+  "bg": [
+   249,
+   245,
+   245
+  ],
+  "edge": 0.103,
+  "ringMed": 248,
+  "bgShare": 0.84,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/pneumatic-airless/pneumatic-airless-3.jpg": {
+  "W": 3648,
+  "H": 5472,
+  "crop": [
+   0,
+   0,
+   0.9292,
+   1
+  ],
+  "bg": [
+   229,
+   224,
+   231
+  ],
+  "edge": 0.377,
+  "ringMed": 225,
+  "bgShare": 0.52,
+  "pages": 1,
+  "photo": true
+ },
+ "/assets/img/powertools/hg-25-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 0.756,
+  "ringMed": 255,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/hg-25-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9972
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 0.755,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/hg-25-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 0.755,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-25-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   163,
+   163,
+   163
+  ],
+  "edge": 0.754,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-25-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-25-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-26vs-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 0.757,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-26vs-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   164,
+   164,
+   164
+  ],
+  "edge": 0.755,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/powertools/bl-26vs-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9944
+  ],
+  "bg": [
+   161,
+   161,
+   161
+  ],
+  "edge": 0.757,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/tanks/pressure-feed-tanks-1.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0,
+   0.0028,
+   0.9972,
+   0.9972
+  ],
+  "bg": [
+   167,
+   163,
+   162
+  ],
+  "edge": 0.997,
+  "ringMed": 249,
+  "bgShare": 0.26,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/tanks/pressure-feed-tanks-2.jpg": {
+  "W": 1001,
+  "H": 1002,
+  "crop": [
+   0.0028,
+   0,
+   0.9944,
+   1
+  ],
+  "bg": [
+   164,
+   154,
+   152
+  ],
+  "edge": 0.998,
+  "ringMed": 249,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-03-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-03-2.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-03-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   163,
+   163,
+   163
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-16-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   165,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.72,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-16-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   164,
+   165,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 253,
+  "bgShare": 0.81,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ag-16-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-17-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   168,
+   168,
+   168
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.74,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-17-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-17-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.74,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-03-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   161,
+   162,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-03-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   161,
+   162,
+   164
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/fg-03-3.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   169,
+   169,
+   169
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/pcg-01-1.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.99,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/pcg-01-2.jpg": {
+  "W": 1002,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9972
+  ],
+  "bg": [
+   162,
+   162,
+   162
+  ],
+  "edge": 0.999,
+  "ringMed": 253,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/pcg-01-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/og-03-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0583,
+   0.2222,
+   0.8889,
+   0.5583
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.057,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/og-03-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0444,
+   0.3,
+   0.9139,
+   0.4083
+  ],
+  "bg": [
+   255,
+   255,
+   255
+  ],
+  "edge": 0.122,
+  "ringMed": 255,
+  "bgShare": 1,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/og-03-3.jpg": {
+  "W": 1000,
+  "H": 1000,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   167,
+   167,
+   167
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/sbg-03-g-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9972
+  ],
+  "bg": [
+   161,
+   161,
+   161
+  ],
+  "edge": 0.999,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/sbg-03-g-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9972,
+   0.9972
+  ],
+  "bg": [
+   160,
+   160,
+   160
+  ],
+  "edge": 0.999,
+  "ringMed": 254,
+  "bgShare": 0.5,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/sbg-03-s-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   168,
+   168,
+   168
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/sbg-03-s-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   168,
+   168,
+   168
+  ],
+  "edge": 1,
+  "ringMed": 255,
+  "bgShare": 0.74,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ubg-03-1.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ },
+ "/assets/img/service/ubg-03-2.jpg": {
+  "W": 1001,
+  "H": 1001,
+  "crop": [
+   0.0028,
+   0.0028,
+   0.9944,
+   0.9944
+  ],
+  "bg": [
+   166,
+   166,
+   166
+  ],
+  "edge": 1,
+  "ringMed": 254,
+  "bgShare": 0.75,
+  "pages": 1,
+  "photo": false
+ }
+}

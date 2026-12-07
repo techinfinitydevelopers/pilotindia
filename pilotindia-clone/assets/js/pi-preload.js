@@ -30,7 +30,7 @@
 
   var WORD = 'PILOT', GUN = '/assets/img/tex-90.png', FONT = '/assets/fonts/pi-dm-sans-italic-latin.woff2';
   var NOZ = [0.185, 0.553];                  // the nozzle tip, as a fraction of the 1000 x 1000 cut-out
-  var ENTER = 0.6, WRITE = 2.8, EXIT = 0.6;  // seconds: gun comes in, the fastest the drawing may go (a hand's pace), gun leaves
+  var ENTER = 0.4, WRITE = 1.9, EXIT = 0.45;  // seconds: gun comes in, the fastest the drawing may go (a hand's pace), gun leaves
   // the logo (pilot-logo-1.png, 3384 x 802): the capitals are 574 px tall; each wing picture is 802 px tall with its stripes' flat
   // edges on the capitals' rows (114-687); 66 px between the left wing and the P, 60 px between the T and the right wing.
   var CAPL = 574, WH = 802, GAPL = 66, GAPR = 60;
@@ -41,8 +41,10 @@
 
   var CSS =
     'html.pi-pl-on{overflow:hidden!important}' +
+    'html.pi-pl-on:not(.pi-pl-go) .pi-hero,html.pi-pl-on:not(.pi-pl-go) .pi-hero *{animation-play-state:paused!important}' +   // the home hero's own intro waits for the card to lift, so it is seen coming in
+    
     '@font-face{font-family:"PI Pre";font-style:italic;font-weight:300 800;font-display:block;src:url(' + FONT + ') format("woff2")}' +
-    '#pi-pl{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 46%,#fff 0,#f7f5f1 72%);overflow:hidden;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);-webkit-font-smoothing:antialiased;cursor:pointer}' +
+    '#pi-pl{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 46%,#fff 0,#f7f5f1 72%);overflow:hidden;clip-path:inset(0);transition:clip-path .65s cubic-bezier(.65,0,.25,1);-webkit-font-smoothing:antialiased;cursor:pointer}' +
     '#pi-pl.is-out{clip-path:inset(0 0 100% 0)}' +
     '#pi-pl *{box-sizing:border-box}' +
     '#pi-pl .pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
@@ -99,11 +101,11 @@
     timers.forEach(clearTimeout);
     if (ov.parentNode) ov.parentNode.removeChild(ov);
     if (st.parentNode) st.parentNode.removeChild(st);
-    de.classList.remove('pi-pl-on');
+    de.classList.remove('pi-pl-on', 'pi-pl-go');
     try { w.dispatchEvent(new Event('pi-preloader-done')); } catch (e) { /* old browser */ }
   }
   var skipped = false;
-  function skip() { if (skipped || finished) return; skipped = true; ov.classList.add('is-out'); later(finish, 700); }
+  function skip() { if (skipped || finished) return; skipped = true; ov.classList.add('is-out'); de.classList.add('pi-pl-go'); later(finish, 700); }
   ov.addEventListener('click', skip);
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') skip(); });
   later(finish, 12000);        // whatever happens, the page is never held longer than this
@@ -117,6 +119,7 @@
     var cv = ov.querySelector('.pl-fx'), ctx = cv.getContext('2d'), wall = ov.querySelector('.pl-wall'), wctx = wall.getContext('2d'), rule = ov.querySelector('.pl-rule'), bar = rule.firstChild;
     var meta = ov.querySelector('.pl-meta'), pct = meta.querySelector('.pl-pct');
     var u = 100, S = 120, W = 0, H = 0, oX = 0, oY = 0, gunOk = true;
+    var LOW = innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;   // phones and weak devices: lighter canvas, no blur filter
 
     // How far the page really is: parsing (creeps up while the HTML arrives), then the images already on the page (visible,
     // non-lazy ones), then 100% at the load event. After 7 s it counts as done whatever is pending, so one slow third-party
@@ -248,7 +251,7 @@
         text.textContent = ch;
         var grp = { rect: safety, segs: [], done: false }; groups.push(grp);
         strokesOf[ch]().forEach(function (pts) {
-          var p = el('path', { d: pathD(pts), fill: 'none', stroke: '#fff', 'stroke-width': ch === 'O' ? bw * 1.05 : bw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#plf' + li + ')' }, mask);
+          var p = el('path', { d: pathD(pts), fill: 'none', stroke: '#fff', 'stroke-width': ch === 'O' ? bw * 1.05 : bw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: LOW ? 'none' : 'url(#plf' + li + ')' }, mask);
           var len = p.getTotalLength() || 1, N = 40, sp2 = [];
           for (var j = 0; j <= N; j++) { var q1 = p.getPointAtLength(len * j / N); sp2.push({ x: ox + q1.x, y: oy + q1.y }); }
           p.setAttribute('stroke-dasharray', len + ' ' + (len + 2)); p.setAttribute('stroke-dashoffset', len); p.style.display = 'none';
@@ -276,7 +279,7 @@
       var wrect = word.getBoundingClientRect(); ruleTop = wrect.bottom + u * 0.12;
       rule.style.left = (wrect.left + u * 0.08) + 'px'; rule.style.top = (wrect.bottom + u * 0.12) + 'px'; rule.style.width = (wrect.width - u * 0.16) + 'px';
       meta.style.left = rule.style.left; meta.style.top = (wrect.bottom + u * 0.12 + 15) + 'px'; meta.style.width = rule.style.width;
-      var dpr = Math.min(1.5, w.devicePixelRatio || 1);
+      var dpr = Math.min(LOW ? 1 : 1.5, w.devicePixelRatio || 1);
       cv.width = wall.width = Math.round(W * dpr); cv.height = wall.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -329,7 +332,7 @@
         ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      if (parts.length > 1200) parts.splice(0, parts.length - 1200);
+      var CAP = LOW ? 500 : 1200; if (parts.length > CAP) parts.splice(0, parts.length - CAP);
     }
     function spawnDrip(sg) {                      // a drop of paint runs down from the lowest point of a fresh letter stroke
       if (Math.random() > 0.6) return;
@@ -411,7 +414,7 @@
       // done drawing (so the page has loaded): the logo pops, the gun leaves and the card wipes up
       if (!exitAt && !skipped && prog >= 0.999) {
         if (!doneAt) { doneAt = now; ov.classList.add('is-done'); }
-        else if (now - doneAt > 500) { exitAt = now; later(function () { ov.classList.add('is-out'); }, 260); later(finish, 1250); }
+        else if (now - doneAt > 260) { exitAt = now; later(function () { ov.classList.add('is-out'); de.classList.add('pi-pl-go'); }, 90); later(finish, 800); }
       }
       raf = requestAnimationFrame(frame);
     }

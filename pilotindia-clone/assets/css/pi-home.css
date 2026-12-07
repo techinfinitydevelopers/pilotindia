@@ -958,6 +958,14 @@
   position: relative;
 }
 
+/* Layout-shift guard: until the visitor touches the list, row 1 already has its open height (space reserved), only its
+   look (text fade, photo swoop, colours) waits for the reveal. Opening it then moves nothing below. */
+.pi-cap__list:not(.is-touched) .pi-cap:first-child .pi-cap__d { grid-template-rows: 1fr; }
+.pi-cap__list:not(.is-touched) .pi-cap:first-child .pi-cap__shot-wrap { height: var(--cap-open-h); }
+
+.pi-cap__list.is-measuring,
+.pi-cap__list.is-measuring * { transition: none !important; }
+
 .pi-cap {
   position: relative;
   isolation: isolate;
@@ -1106,18 +1114,17 @@
   position: absolute;
   width: var(--cap-shot-w);
   height: var(--cap-shot-h);
-  left: -120px;
-  top: 70px;
+  left: 16px;
+  top: 0;
   border: 3px solid #fff;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transform: rotate(66deg);
+  transform: translate(-136px, 70px) rotate(66deg);   /* was left/top: animating those counted as layout shift; translate is the same move on the compositor */
   will-change: transform, opacity;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease,
-              left 0.5s cubic-bezier(0.25, 1, 0.5, 1), top 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
 }
 .pi-cap__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
@@ -1183,12 +1190,9 @@
 .pi-cap:hover .pi-cap__shot,
 .pi-cap:focus-visible .pi-cap__shot {
   opacity: 1;
-  left: 16px;
-  top: 0;
-  transform: rotate(-4deg);
+  transform: translate(0, 0) rotate(-4deg);
   box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.28), 0 6px 14px rgba(0, 0, 0, 0.08);
   transition: transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.15) 0.12s, opacity 0.4s ease 0.08s,
-              left 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, top 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
               box-shadow 0.6s ease;
 }
 
@@ -1217,9 +1221,7 @@
 .pi-cap__list:has(.pi-cap:hover) .pi-cap.is-open:not(:hover) .pi-cap__shot-wrap { height: var(--cap-closed-h); transition-duration: 0.5s; }
 .pi-cap__list:has(.pi-cap:hover) .pi-cap.is-open:not(:hover) .pi-cap__shot {
   opacity: 0;
-  left: -120px;
-  top: 70px;
-  transform: rotate(66deg);
+  transform: translate(-136px, 70px) rotate(66deg);
   transition-duration: 0.5s;
 }
 .pi-cap__list:has(.pi-cap:hover) .pi-cap.is-open:not(:hover) .pi-cap__go {
@@ -1286,7 +1288,7 @@
 /* ============================ 6. industries (one line, driven by scroll, techinfinity.io style) ============================
 
    2026-12-04: one pinned line pulled sideways by the page scroll (the scroll idea is from techinfinity.io;
-   the pieces are Pilot's own workshop vocabulary in the site palette): a paint pill with a drip, a gear
+   the pieces are Pilot's own workshop vocabulary in the site palette): a paint pill with drips, a gear
    badge for the count, riveted nameplates, blueprint dimension lines, weld-spark bursts, a spray stencil,
    a hazard stripe. Words with .fx-gl twist / scramble when they come in (pi-home.js adds .is-gl), then settle.
    Sizes are in em of the track's font-size so the line scales as one piece.
@@ -1300,14 +1302,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(20px, 4vh, 44px);
-  padding: clamp(72px, 10vh, 110px) 0 clamp(28px, 5vh, 56px);
+  gap: 0;
+  padding: clamp(40px, 6vh, 64px) 0;
 }
-.pi-ind.is-on .pi-ind__pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+/* sticky at its natural height: the band sits in the section with no empty screen above or below it */
+.pi-ind.is-on .pi-ind__pin { position: sticky; top: 0; }
 
 .pi-ind__stage { position: relative; z-index: 1; }
 .pi-ind.is-on .pi-ind__stage { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
-.pi-ind__line { overflow: hidden; padding: 0.6em var(--ind-gut, 24px) 1.2em; }
+.pi-ind__line { overflow: hidden; padding: 0.3em var(--ind-gut, 24px) 0.3em; }
 .pi-ind__track {
   --o: var(--h-accent, #f58634);
   display: flex;
@@ -1324,12 +1327,6 @@
 .pi-ind__track > * { flex: none; }
 
 /* foot: the lead line and the progress rule */
-.pi-ind__foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; }
-.pi-ind__lead { margin: 0; flex: none; max-width: 40ch; font-size: 14px; line-height: 1.5; color: rgba(250, 247, 242, 0.55); }
-.pi-ind__bar { display: none; }
-.pi-ind.is-on .pi-ind__bar { display: block; position: relative; flex: 1 1 auto; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
-.pi-ind__bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--h-accent, #f58634); transform: scaleX(0); transform-origin: 0 50%; }
-
 /* ---- pieces ---- */
 .pi-ind__track { --navy: var(--pi-navy, #1b365d); --char: var(--pi-charcoal, #2d2d2d); --gold: var(--pi-gold, #f4b400); --off: var(--pi-offwhite, #faf7f2); }
 
@@ -1341,7 +1338,7 @@
 .fx-sm { font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-size: 2.5em; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--off); }
 .fx-sm--r { justify-self: end; padding-right: 0.2em; color: var(--gold); }
 
-/* a fat paint pill with a drip running off its lower edge */
+/* a fat paint pill with two drips running off its lower edge (markup: .fx-dr, styled further down) */
 .fx-pill {
   position: relative; display: inline-block;
   padding: 0.2em 0.72em 0.28em; border-radius: 999px;
@@ -1351,13 +1348,6 @@
   box-shadow: inset 0 -0.08em 0 rgba(0, 0, 0, 0.16);
 }
 .fx-pill > span { position: relative; z-index: 1; }
-.fx-pill::before, .fx-pill::after {
-  content: ""; position: absolute; top: 70%; width: 0.16em; border-radius: 0 0 0.1em 0.1em; background: inherit;
-  transform-origin: 50% 0; animation: fx-drip 3.6s ease-in-out infinite;
-}
-.fx-pill::before { left: 22%; height: 0.62em; }
-.fx-pill::after { left: 68%; width: 0.11em; height: 0.44em; animation-delay: -1.4s; }
-@keyframes fx-drip { 0%, 100% { transform: scaleY(0.75); } 50% { transform: scaleY(1.15); } }
 .fx-pill--gold { font-size: 3em; background: var(--gold); transform: rotate(-3deg); }
 
 /* the count sits in a gear that turns with the scroll (pi-home.js sets --turn) */
@@ -1386,7 +1376,10 @@
 .fx-outline.is-gl { background-position: 0 0; }
 
 /* riveted nameplates */
-.fx-plates { display: flex; flex-direction: column; align-items: flex-start; gap: 0.16em; }
+/* gap + a stepped push-down (2nd card lower, 3rd lower still): the tilted plates no longer cover each other's letters */
+.fx-plates { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7em; }
+.fx-plates .fx-plate--1 { margin-top: 0.14em; }
+.fx-plates .fx-plate--2 { margin-top: 0.28em; }
 .fx-plate {
   position: relative; display: inline-block; padding: 0.16em 0.95em 0.2em;
   border-radius: 0.14em; border: 0.05em solid rgba(45, 45, 45, 0.45);
@@ -1461,13 +1454,43 @@
   mask-composite: intersect;
   text-shadow: 0.04em -0.03em 0 var(--o), -0.05em 0.05em 0 var(--o), 0.02em 0.07em 0 var(--o);
 }
-/* drips: each starts once the paint has passed it */
-.fx-spray__drips { position: absolute; left: 0; right: 0; bottom: 0.55em; height: 0; font-size: 4.6em; pointer-events: none; }
-.fx-spray__drips i {
-  position: absolute; top: 0; width: 0.055em; height: var(--len); border-radius: 0 0 0.05em 0.05em; background: var(--o);
-  transform-origin: 50% 0; transform: scaleY(clamp(0, (var(--k) - var(--at)) * 3.2, 1));
+/* drips (2026-12-07): pi-home.js reads the real letters and puts a drip under each baseline-touching stroke it picks */
+.fx-spray__drips { position: absolute; left: 0; top: 0; width: 100%; height: 0; font-size: 4.6em; pointer-events: none; }
+.fx-spray .fx-dr {
+  --t: clamp(0, (var(--k) - var(--at)) * 4, 1);
+  --p: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+  filter: drop-shadow(0 0 0.035em rgba(245, 134, 52, 0.55));
 }
-.fx-spray__drips i::after { content: ""; position: absolute; left: 50%; bottom: -0.04em; width: 0.09em; height: 0.09em; margin-left: -0.045em; border-radius: 50%; background: inherit; }
+
+/* ---- one paint drip, used by the spray word and the pill: a flare that melts into the surface, a thinning neck, a heavy bead.
+   --x/--y where it leaves the surface, --w neck width, --len run length, --p 0..1 how far it has run (set by the context) ---- */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
+.fx-dr {
+  position: absolute; left: var(--x); top: var(--y, calc(100% - 0.03em)); width: 0; height: 0; pointer-events: none;
+  --w: 0.06em; --len: 0.6em; --bead: calc(var(--w) * 1.85);
+  color: var(--o);
+}
+.fx-dr::before {
+  content: ""; position: absolute; left: calc(var(--w) * -1.15); top: -0.03em; width: calc(var(--w) * 2.3); height: 0.15em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 92.3% 10%, 86.1% 22%, 79.5% 38%, 75.2% 54%, 72.5% 74%, 71.7% 100%, 28.3% 100%, 27.5% 74%, 24.8% 54%, 20.5% 38%, 13.9% 22%, 7.7% 10%);
+  opacity: calc(min(1, var(--p) * 40));
+}
+.fx-dr b {
+  position: absolute; left: calc(var(--w) * -0.5); top: 0.04em; width: var(--w); height: var(--len);
+  background: currentColor; transform-origin: 50% 0; transform: scaleY(var(--p));
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+}
+.fx-dr::after {
+  content: ""; position: absolute; left: calc(var(--bead) * -0.5); top: calc(var(--bead) * -0.5 + 0.04em); width: var(--bead); height: calc(var(--bead) * 1.3);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse 26% 22% at 34% 60%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%), currentColor;
+  transform: translateY(calc(var(--p) * var(--len)));
+  opacity: calc(min(1, var(--p) * 40));
+}
+.fx-pill .fx-dr { animation: fx-run 4.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.fx-pill--gold .fx-dr { color: var(--gold); }
+@keyframes fx-run { 0%, 100% { --p: 0.8; } 50% { --p: 1.06; } }
 
 /* shred (text only): the whole word shows until --k > 0, then it is swapped for 22 bits that part, tumble and fall */
 .fx-shred { position: relative; display: inline-block; --k: 0; }
@@ -1513,11 +1536,9 @@
 
 @media (max-width: 680px) {
   .pi-ind__track { font-size: 15px; gap: 1.4em 2em; }
-  .pi-ind__foot { flex-direction: column; align-items: stretch; gap: 16px; }
-  .pi-ind__lead { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx-spark__rays, .fx-pill::before, .fx-pill::after { animation: none; }
+  .fx-spark__rays, .fx-pill .fx-dr { animation: none; }
   .fx-gl.is-gl { animation: none; }
 }
 /* the theme makes <body> overflow-x:hidden on phones, which would turn it into a scroll container and break the pin; clip does not */
@@ -1865,7 +1886,7 @@ body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !impo
    expand-on-hover row, where a closed card only ever shows a slice of its photo by design.) */
 .pi-about__media .pi-about__shot:not(.pi-about__shot--below) img,
 .pi-about__media .pi-about__shot--below img { height: auto; aspect-ratio: auto; object-fit: contain; }
-.pi-hero__card-img { object-fit: contain !important; background: rgba(255, 255, 255, 0.04); }
+.pi-hero__card-img { object-fit: cover !important; background: rgba(255, 255, 255, 0.04); }
 .pi-ins__img { aspect-ratio: 16 / 10; }
 .pi-ins__img img { object-fit: contain; }
 
@@ -1880,7 +1901,8 @@ body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !impo
   .pi-exp__card::after { display: none; }
 }
 @media (max-width: 767px) {
-  .pi-hero .pi-hero__media { inset: 0 0 auto 0; height: auto; aspect-ratio: 2560 / 1707; object-fit: contain; }
+  /* phone: the photo fills the whole rounded frame (it used to stop at a hard edge about 240px down) */
+  .pi-hero .pi-hero__media { inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
 
 /* home blog feature: same filled frame */

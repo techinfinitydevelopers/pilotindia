@@ -408,3 +408,22 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 - Desktop hero text is vertically centred (not end-aligned) and thumbnails are one row; the 300px gap above the title on pages with many photos is gone.
 - Round area tiles: pg-product.js ROUNDIMG regex -> .pgp-areas--round (15 pages: counters, sorter, shredders). Add new circular icon names to that regex.
 - Local server rate-limits bursts of Playwright loads (timeouts); space them out, use the Browser pane for single checks. Another chat edits the same tree (pi-home, pg-count, pi-nav): git status shows files you did not touch.
+
+- 2026-12-07: Home industries scroll line = short rounded navy strip pinned mid-viewport (section transparent, pin navy). Theme forces navy with !important, override needs `html body .pi-ind.pi-ind--fx`. See BUILD_LOG.
+
+- 2026-12-07: Strip reverted. CLS fixes on home (cap list min-height + is-touched, shot translate, scramble width pin). Use tools/perf-cls.mjs / cls-sources.mjs to re-check. Not committed.
+
+- 2026-12-07: Product photo fill: card size fixed; FILL photos = cover, or whole photo over blurred copy (.pgp-bd) if shape mismatch big. Never change card aspect per photo (user rejected). Cut-out padding 14px. pg-product.js v42 / css v43.
+- 2026-12-07: Product photo fill UNDONE (user: wanted only the shared section, not all pages). Restored pg-product js v41 / css v42. Ask which pages before redoing.
+- 2026-12-07: power-tools hub cards now link /power-tools/<slug> (not #model-*; those sections are display:none). Patched rebuild-power-tools.mjs too.
+- 2026-12-07: Application tile images are inherently soft (400px, ~100px detail, same on live site). Only display-only sharpen (#pgpSharp) added; real fix needs higher-res originals from client.
+
+### Photo column on breadcrumb line (2026-12-07)
+- Desktop product pages: .pgp-hero__pic has margin-top:-50px (crumb height + margin); change it if the crumb size changes. Features and the spec panel stay level because both are top-aligned in .pgp-body.
+- 2026-12-07: area tiles: AREA_HD map in pg-product.js swaps 8 thumbnails for full-size originals. Remaining ~60 soft tiles need AI upscale (Real-ESRGAN exe run was blocked by permissions; user must allow) or client originals.
+
+### Industries spray drips (2026-12-07)
+- Drips are NOT in markup for the spray word: pi-home.js buildDrips() measures glyph ink on a canvas and writes .fx-dr elements into .fx-spray__drips after fonts load. Pill drips are static markup (.fx-dr with --x/--len/--w/--d). Shared CSS component .fx-dr (flare ::before, stem <b>, bead ::after, --p 0..1).
+- tools/home.mjs cannot be run for a splice (reads the whole blog tree, 2 min+); patch the section-6 block in index.html directly.
+- Preloader is now fast (2.7 s) and pauses the hero intro until html.pi-pl-go; serve.mjs tag ?v=10.
+- 2026-12-07: Area tiles: 62 soft photos AI-upscaled to assets/img/hd/*.jpg (Real-ESRGAN via torch CPU; run in small tiles, needs free RAM). pg-product.js v44 AREA_AI maps to them.

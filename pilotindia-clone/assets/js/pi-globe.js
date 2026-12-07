@@ -2,7 +2,7 @@
    country. The globe REVOLVES a full 360 degrees about its own axis: it turns by itself, slowly and for ever, and you can grab
    it with the mouse (or a finger) and spin it either way; let go and it keeps turning with the momentum you gave it, then
    settles back into its slow turn. Dragging up or down tilts it a little (mouse only; on a phone vertical drags still scroll
-   the page) and it eases back to its resting tilt. Land comes from world-land-110m.json (world-atlas, topojson). Without JS /
+   the page) and it eases back to its resting tilt. Land and borders come from world-countries.json (Natural Earth 10m countries, India point-of-view, built by tools/build-globe-geo.mjs); India is filled gold. Without JS /
    canvas the pills inside .pa-globe stay visible. Reduced motion: no automatic turning (dragging still works). */
 (function () {
   var box = document.querySelector('.pa-globe');
@@ -39,7 +39,27 @@
   var vL = 0, vP = 0;                          // momentum after a drag, radians per second
   var drag = null, idleAt = 0, hint = 1, cL = 1, sL = 0, cP = 1, sP = 0;
 
-  /* ---------- topojson -> polygons ---------- */
+  /* ---------- compact country rings -> {pts, ind, c, r} (c = unit vector of the middle, r = cos of its widest reach) ---------- */
+  function decodeCountries(data) {
+    var out = [];
+    data.c.forEach(function (c) {
+      c.r.forEach(function (flat) {
+        var pts = [], x = 0, y = 0, sx = 0, sy = 0, sz = 0;
+        for (var i = 0; i < flat.length; i += 2) {
+          x += flat[i]; y += flat[i + 1];
+          var g = geo(x / 100, y / 100); pts.push(g);
+          sx += g[0] * g[2]; sy += g[1]; sz += g[0] * g[3];
+        }
+        var m = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1, ex = sx / m, ey = sy / m, ez = sz / m, minDot = 1;
+        for (var k = 0; k < pts.length; k++) { var g2 = pts[k]; var d = g2[0] * g2[2] * ex + g2[1] * ey + g2[0] * g2[3] * ez; if (d < minDot) minDot = d; }
+        var cg = geo(Math.atan2(ez, ex) / D2R, Math.asin(Math.max(-1, Math.min(1, ey))) / D2R);
+        out.push({ pts: pts, ind: c.n === 'India', g: cg, sr: minDot < 0.05 ? 2 : Math.sin(Math.acos(Math.min(1, minDot))) });
+      });
+    });
+    return out;
+  }
+
+  /* (older topojson reader, unused now) */
   function decode(topo) {
     var sc = topo.transform.scale, tr = topo.transform.translate;
     var arcs = topo.arcs.map(function (a) {
@@ -101,7 +121,7 @@
     // Leader line if tag is displaced vertically from its map dot
     if (Math.abs(y - dotY) > 3) {
       ctx.globalAlpha = alpha * 0.45;
-      ctx.strokeStyle = 'rgba(245,134,52,.6)';
+      ctx.strokeStyle = 'rgba(244,180,0,.65)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       var tagEdgeX = side === 'l' ? lx + w : lx;
@@ -111,10 +131,10 @@
     }
 
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = 'rgba(14,14,14,.85)';
+    ctx.fillStyle = 'rgba(45,45,45,.94)';
     ctx.beginPath(); (ctx.roundRect ? ctx.roundRect(lx, ly, w, h, 11) : ctx.rect(lx, ly, w, h)); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(text, lx + 8, y + 0.5);
+    ctx.strokeStyle = 'rgba(250,247,242,.28)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#FAF7F2'; ctx.textBaseline = 'middle'; ctx.fillText(text, lx + 8, y + 0.5);
     ctx.globalAlpha = 1;
   }
 
@@ -139,7 +159,11 @@
     P0 += (P_REST - P0) * (1 - Math.exp(-dt * 1.4));
   }
 
+  var lastDraw = 0;
   function frame(now) {
+    // the real map is ~25k points: draw at ~30 fps while it turns by itself (invisible at 8 deg/s), full rate while dragged
+    if (!drag && lastDraw && now - lastDraw < 30) { if (running) raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
     var t = (now - t0) / 1000, dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016; lastT = now;
     step(dt);
     trig();
@@ -148,31 +172,42 @@
 
     // sphere
     var g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    g.addColorStop(0, '#1d1d1f'); g.addColorStop(1, '#0b0b0c');
+    g.addColorStop(0, '#1B365D'); g.addColorStop(1, '#1B365D');   // flat site navy, no gradients
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
-    ctx.strokeStyle = 'rgba(245,134,52,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    var lit = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);   // off-white sheen top left, charcoal shade at the limb
+    lit.addColorStop(0, 'rgba(250,247,242,.07)'); lit.addColorStop(1, 'rgba(250,247,242,.07)');   // one flat off-white tint so the sphere reads against the section
+    ctx.fillStyle = lit; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(250,247,242,.28)'; ctx.lineWidth = 1.2; ctx.stroke();
     var halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.16);
-    halo.addColorStop(0, 'rgba(245,134,52,.05)'); halo.addColorStop(1, 'rgba(245,134,52,0)');
+    halo.addColorStop(0, 'rgba(250,247,242,0)'); halo.addColorStop(1, 'rgba(250,247,242,0)');
     ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, 6.2832); ctx.fill();
 
     // graticule (every 15 deg)
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.09)';
-    for (var gl = -180; gl < 180; gl += 15) { strokeLine(function (u) { return vec(gl, -90 + 180 * u); }, 90); }
-    for (var gp = -75; gp <= 75; gp += 15) { strokeLine(function (u) { return vec(-180 + 360 * u, gp); }, 120); }
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(250,247,242,.11)';
+    // (the lat / long grid lines were removed on request)
 
-    // land outlines
-    ctx.lineWidth = 1.15; ctx.strokeStyle = 'rgba(245,134,52,.8)'; ctx.fillStyle = 'rgba(245,134,52,.07)';
-    for (var i = 0; i < land.length; i++) {
-      var ring = land[i], open = false;
+    // countries: filled land + a border line round every country (coasts and land borders alike); India filled gold.
+    // One path per pass (a single fill + stroke each) keeps the frame cheap; far-side points are pinned to the rim.
+    for (var pass = 0; pass < 2; pass++) {              // pass 0: everything but India, pass 1: India on top
       ctx.beginPath();
-      for (var j = 0; j < ring.length; j++) {
-        var pg = ring[j], cdl = pg[2] * cL + pg[3] * sL, sdl = pg[3] * cL - pg[2] * sL;
-        var z = sP * pg[1] + cP * pg[0] * cdl;
-        if (z > 0) {
-          var px = cx + pg[0] * sdl * R, py = cy - (cP * pg[1] - sP * pg[0] * cdl) * R;
-          open ? ctx.lineTo(px, py) : ctx.moveTo(px, py); open = true;
-        } else open = false;
+      for (var i = 0; i < land.length; i++) {
+        var cn = land[i];
+        if ((pass === 1) !== cn.ind) continue;
+        if (vecG(cn.g)[2] < -cn.sr - 0.01) continue;     // wholly on the far side
+        var ring = cn.pts;
+        for (var j = 0; j < ring.length; j++) {
+          var pg = ring[j], cdl = pg[2] * cL + pg[3] * sL, sdl = pg[3] * cL - pg[2] * sL;
+          var px = pg[0] * sdl, py = cP * pg[1] - sP * pg[0] * cdl, z = sP * pg[1] + cP * pg[0] * cdl;
+          if (z < 0) { var ll = Math.sqrt(px * px + py * py) || 1; px /= ll; py /= ll; }
+          var X = cx + px * R, Y = cy - py * R;
+          j ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+        }
+        ctx.closePath();
       }
+      ctx.fillStyle = pass ? 'rgba(244,180,0,.92)' : 'rgba(250,247,242,.15)';
+      ctx.fill();
+      ctx.lineJoin = 'round'; ctx.lineWidth = pass ? 1.3 : 0.8;
+      ctx.strokeStyle = pass ? 'rgba(250,247,242,.95)' : 'rgba(250,247,242,.5)';
       ctx.stroke();
     }
 
@@ -181,13 +216,13 @@
     for (var k = 0; k < DEST.length; k++) {
       var d = DEST[k], vd = vecG(d.g), lift = 0.1 + 0.2 * (d.om / Math.PI), N = 56, prev = null;
       var head = reduce ? 1 : ((t * 0.32 + d.ph) % 1.6);
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       for (var s = 0; s <= N; s++) {
         var u = s / N, v = slerp(vIndia, vd, u), rr = 1 + lift * Math.sin(Math.PI * u);
         var q = proj(v, rr);
         if (prev && prev[2] > 0 && q[2] > 0) {
           var fade = Math.max(0, 1 - Math.abs(head - u) * 3.2);
-          ctx.strokeStyle = 'rgba(245,134,52,' + (0.22 + 0.78 * fade).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(245,134,52,' + (0.14 + 0.8 * fade).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
         }
         prev = q;
@@ -195,7 +230,7 @@
       // travelling spark
       if (head <= 1) {
         var sp = proj(slerp(vIndia, vd, head), 1 + lift * Math.sin(Math.PI * head));
-        if (sp[2] > 0) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sp[0], sp[1], 2.2, 0, 6.2832); ctx.fill(); }
+        if (sp[2] > 0) { ctx.fillStyle = '#FAF7F2'; ctx.beginPath(); ctx.arc(sp[0], sp[1], 2.2, 0, 6.2832); ctx.fill(); }
       }
       var dp = proj(vd, 1);
       if (dp[2] > 0.08) {
@@ -211,8 +246,13 @@
       ctx.strokeStyle = 'rgba(245,134,52,' + (0.6 * (1 - pulse)).toFixed(3) + ')'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(ip[0], ip[1], 6 + pulse * 22, 0, 6.2832); ctx.stroke();
       ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(ip[0], ip[1], 6, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-      labels.push(['India', ip[0], ip[1] - 22, 'c', Math.min(1, ip[2] * 4)]);
+      ctx.strokeStyle = '#FAF7F2'; ctx.lineWidth = 2; ctx.stroke();
+      // the tag sits in the Arabian Sea with a short line back to the dot, so the country itself stays clear
+      var lp = proj(vec(INDIA.lon - 15, INDIA.lat - 9), 1);
+      if (lp[2] > 0.1) {
+        ctx.strokeStyle = 'rgba(245,134,52,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ip[0], ip[1]); ctx.lineTo(lp[0], lp[1]); ctx.stroke();
+        labels.push(['India', lp[0], lp[1], 'c', Math.min(1, lp[2] * 4)]);
+      }
     }
 
     var regularLabels = [];
@@ -225,7 +265,7 @@
         ctx.beginPath();
         (ctx.roundRect ? ctx.roundRect(l[1] - w / 2, l[2] - 12, w, 24, 12) : ctx.rect(l[1] - w / 2, l[2] - 12, w, 24));
         ctx.fill();
-        ctx.fillStyle = '#111';
+        ctx.fillStyle = '#2D2D2D';
         ctx.textBaseline = 'middle';
         ctx.fillText(l[0], l[1] - w / 2 + 10, l[2] + 0.5);
         ctx.globalAlpha = 1;
@@ -276,12 +316,7 @@
       label(item.text, item.dotX, item.dotY, item.side, item.alpha, item.y, item.w);
     });
 
-    // a small hint, until the first drag (or ~9 s)
-    if (hint > 0) {
-      if (t > 9) hint = Math.max(0, hint - dt * 0.8);
-      ctx.globalAlpha = 0.7 * hint; ctx.fillStyle = '#fff'; ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('DRAG TO SPIN THE GLOBE', cx, cy + R + Math.min(26, (H - cy - R) * 0.55 + 6)); ctx.textAlign = 'start'; ctx.globalAlpha = 1;
-    }
+    // (the "drag to spin" caption was removed on request; dragging and arrow keys still work)
 
     if (running) raf = requestAnimationFrame(frame);
   }
@@ -328,8 +363,8 @@
     Lc += (k === 'ArrowLeft' ? 1 : -1) * 12 * D2R; idleAt = performance.now() + HOLD; hint = 0; redraw(); e.preventDefault();
   });
 
-  fetch(box.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (topo) {
-    decode(topo).forEach(function (poly) { poly.forEach(function (r) { land.push(r.map(function (q) { return geo(q[0], q[1]); })); }); });
+  fetch(box.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (data) {
+    land = decodeCountries(data);
     box.classList.add('pa-globe--on');
     size();
     idleAt = 0;

@@ -83,7 +83,7 @@
     }
     function areasOf(sec) {
       var out = [], box = sec.querySelector('.pg-areas');
-      if (box) box.querySelectorAll('td').forEach(function (td) { var im = td.querySelector('img'), t = txt(td); if (t) out.push({ t: t, img: im ? hdArea(im.getAttribute('bv-data-src') || im.getAttribute('src')) : '' }); });
+      if (box) box.querySelectorAll('td').forEach(function (td) { var im = td.querySelector('img'), c = td.cloneNode(true), t; [].forEach.call(c.querySelectorAll('br'), function (br) { br.replaceWith(' '); }); t = txt(c); if (t) out.push({ t: t, img: im ? hdArea(im.getAttribute('bv-data-src') || im.getAttribute('src')) : '' }); });
       return out;
     }
     var name = nameOf(cur), sub = subOf(cur), specs = specsOf(cur), code = codeOf(cur), feats = featuresOf(cur), areas = areasOf(cur), pic = imageOf(cur);
@@ -156,7 +156,7 @@
     var path = location.pathname.replace(/\/+$/, ''), seg = path.split('/').pop(), base = single ? path : path.slice(0, path.length - seg.length - 1);
     /* 2026-12-04: layout first built on TYPE 59 N, now on all product pages: no figure tiles in the hero (they repeat the spec panel); the hero shows the Download / Enquire /
        Buy Now buttons (ONCE, hero only) and the Areas of application; the Features sit below in the main column */
-    var GROUPED = seg === 'type-59-n';                                    // 2026-12-04: Technical Data as grouped cards (trial on TYPE 59 N only)
+    var GROUPED = false;                                                  // 2026-12-04 trial: Technical Data as grouped cards on TYPE 59 N only; switched off 2026-12-08 so the page matches every other model (set seg === 'type-59-n' to bring it back)
     var LEAN = true;                                                      // 2026-12-04: the TYPE 59 N layout is now the layout of every product page
     function urlOf(sec) { return base + '/' + sec.id.replace(/^model-/, ''); }
     var seriesName = (function () {
@@ -334,8 +334,8 @@
     if (vids.length) h += '<section class="pgp-vid"><h2 class="pgp-h2">Product Video</h2><div class="pgp-vid__box"></div></section>';
     if (mainHas) h += '</main>';
     if (specs.length && !GROUPED) h += '<aside class="pgp-spec" aria-label="Technical data"><div class="pgp-spec__hd"><span class="pgp-spec__ic">' + ic('clip') + '</span><div><small>' + (specs.length ? 'Spec sheet' : 'Interested?') + '</small><b>' + (specs.length ? 'Technical Data' : 'Get this product') + '</b></div></div>' + (specs.length ? '<dl>' : '');
-    specs.forEach(function (r) { h += '<div><dt>' + ic(specIcon(r[0]), 'pgp-i pgp-i--sm') + '<span>' + esc(r[0]) + '</span></dt><dd>' + esc(r[1]) + '</dd></div>'; });
-    h += (specs.length ? '</dl>' : '');
+    if (!GROUPED) specs.forEach(function (r) { h += '<div><dt>' + ic(specIcon(r[0]), 'pgp-i pgp-i--sm') + '<span>' + esc(r[0]) + '</span></dt><dd>' + esc(r[1]) + '</dd></div>'; });
+    if (!GROUPED) h += (specs.length ? '</dl>' : '');
     if (!LEAN) {
       h += '<div class="pgp-spec__ft">';
       if (catHref) h += '<a class="pgp-btn pgp-btn--dark" href="' + esc(catHref) + '"><span class="pgp-btn__ic">' + ic('dl') + '</span>Download Catalogue<em>PDF</em></a>';

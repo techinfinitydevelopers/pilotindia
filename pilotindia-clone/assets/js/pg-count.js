@@ -1,5 +1,5 @@
 /* "Why professionals trust Pilot" as a note-counting scene (Office products page, 2026-11-27). Styles: assets/css/pg-count.css.
-   The machine is Pilot's own CV-70 mixed value counter (its transparent product photo, assets/img/cv-70-uv-mg-ir-mixed-value-counter.png),
+   The machine is Pilot's own C-10 counter, front view (assets/img/c10-front-counter.jpg, silhouette mask c10-front-mask.png; was the tilted CV-70 until 2026-12-08),
    the notes are real Indian notes (RBI images, Government Open Data License India: assets/img/pg-inr-500/100/50/20.jpg). Four notes wait
    in a stack above the hopper; as you scroll, one note at a time is fed into the hopper, the machine's red display counts it, and it
    comes out of the front stacker, larger, with one of the four points on its paper band, and settles on a pile below; then the button.
@@ -24,10 +24,10 @@
   // 2026-12-04 (c), how a real counter runs: the bundle stands in the top hopper; the feed roller pulls the front note down; it is
   // counted; the stacker wheels drop it into the front pocket. Then the note is taken out of the pocket and travels left or right
   // (alternately) to its corner, where it stops with its point on the band.
-  var STK = [345, 524], STK_SKEW = 10, REST_SKEW = 2, RIGHT_UP = -8, CAV_TOP = [275, 425, 480, 460]; // rest of a counted note in the front pocket; top edge of the stacker cavity
-  var FRONT = '200,516 228,512 245,503 263,500 285,575 297,540 333,541 372,600 404,645 470,700 200,700';   // the pocket's front supports (drawn over the notes)
-  var SLOPE = 18.4, TS = Math.tan(SLOPE * Math.PI / 180);             // the hopper's front lip runs down to the right at about 18 degrees (measured on the photo)
-  var TILT = [-2.2, 1.8, 2.0, -1.6], EDGE = 530, LEAN = 16, BEND = 10, K = 8;   // v24: only a slight lean (LEAN deg) and a slight curl (BEND deg at each end, K strips)          // a counted note leans forward LEAN degrees against the pocket's front edges (photo y EDGE)
+  var STK = [498, 816], STK_SKEW = 0, REST_SKEW = 0, RIGHT_UP = 0, CAV_TOP = [352, 555, 649, 555]; // rest of a counted note in the front pocket; top edge of the stacker cavity
+  var FRONT = '0,968 0,882 254,882 322,760 423,757 455,882 543,882 568,758 679,757 744,882 1000,882 1000,968';   // the pocket's front supports (drawn over the notes)
+  var SLOPE = 0, TS = Math.tan(SLOPE * Math.PI / 180);             // the hopper's front lip runs down to the right at about 18 degrees (measured on the photo)
+  var TILT = [-2.2, 1.8, 2.0, -1.6], EDGE = 856, LEAN = 16, BEND = 10, K = 8;   // v24: only a slight lean (LEAN deg) and a slight curl (BEND deg at each end, K strips)          // a counted note leans forward LEAN degrees against the pocket's front edges (photo y EDGE)
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -39,15 +39,16 @@
 
   /* ---- the counter photo, measured in its own 1000 x 1000 pixels: body x 218-782 / y 294-705; feed slot (620,382) along the hopper
      guide; front stacker (notes come out) about (400,470); red count digit of the side display about (705,470) ---- */
-  var SLOT = [588, 350], OUTP = [400, 470];                          // SLOT: middle of the hopper's front lip, (496,319)-(673,378)
-  var mach = el('div', 'pg-count__mach', '<img src="' + IMG + 'cv-70-uv-mg-ir-mixed-value-counter.png" alt="" decoding="async" draggable="false">' +
-    '<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><filter id="pgcLed" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-    '<rect x="690" y="453" width="32" height="33" rx="4" fill="#2a2a2b"/>' +
-    '<g transform="translate(706 481) skewX(-7) translate(-706 -481)" font-family="\'Courier New\',monospace" font-size="31" font-weight="700" text-anchor="middle">' +
-    '<text x="706" y="481" fill="#3a1d1d">8</text><text class="pgc-led" x="706" y="481" fill="#ff2b22" filter="url(#pgcLed)">0</text></g></svg>');
+  var SLOT = [498, 205], OUTP = [498, 600];                          // SLOT: middle of the hopper's front lip, (496,319)-(673,378)
+  /* 2026-12-08: the FRONT view of Pilot's C-10 counter (photo assets/img/c10-front-counter.jpg, untouched; its silhouette is the mask c10-front-mask.png,
+     see pg-count.css). Frame = 1000 units wide; the photo is 2306 x 2160 so it sits 31.65 units down. Notes go into the hopper at the top, come out
+     under the two stacker wheels into the front pocket; the count shows on the machine's own LCD. */
+  var mach = el('div', 'pg-count__mach', '<img src="' + IMG + 'c10-front-counter.jpg" alt="" decoding="async" draggable="false">' +
+    '<svg viewBox="0 0 1000 1000" aria-hidden="true"><g font-family="Courier New, monospace" font-weight="700" text-anchor="end">' +
+        '<text class="pgc-led" x="474" y="372" font-size="76" fill="#243322" opacity=".92">0</text></g></svg>');
   var led = mach.querySelector('.pgc-led');
   cvs.appendChild(mach);
-  var front = el('div', 'pg-count__front', '<img src="' + IMG + 'cv-70-uv-mg-ir-mixed-value-counter.png" alt="" decoding="async" draggable="false">');
+  var front = el('div', 'pg-count__front', '<img src="' + IMG + 'c10-front-counter.jpg" alt="" decoding="async" draggable="false">');
   front.style.clipPath = 'polygon(' + FRONT.split(' ').map(function (pt) { var a = pt.split(','); return a[0] / 10 + '% ' + a[1] / 10 + '%'; }).join(',') + ')';
   cvs.appendChild(front);
   var notes = texts.map(function (t, i) {
@@ -75,9 +76,9 @@
   var G = null, S = 1, mobile = false;
   function geo(m) {
     var g = m
-      ? { W: 430, H: 790, k: 0.66, mcx: 215, my: -64, nw: 200, nh: 100, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
-          cols: [108, 322], rows: [488, 640], sa: 0.5, tagH: 30, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine
-      : { W: 1300, H: 716, k: 0.95, mcx: 650, my: -129, nw: 340, nh: 170, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
+      ? { W: 430, H: 860, k: 0.37, mcx: 215, my: 110, nw: 200, nh: 100, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
+          cols: [108, 322], rows: [530, 682], sa: 0.5, tagH: 30, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine
+      : { W: 1300, H: 716, k: 0.5, mcx: 650, my: 94, nw: 340, nh: 170, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
           cols: [192, 1108], rows: [232, 482], sa: 0.47, tagH: 40, tagGap: 12 };                         // desktop: the machine in the middle, notes at its four corners
     g.X = function (sx) { return g.mcx + (sx - 500) * g.k; };
     g.Y = function (sy) { return g.my + sy * g.k; };
@@ -89,7 +90,7 @@
     g.cavAt = function (x) { var a = g.X(CAV_TOP[0]), b = g.X(CAV_TOP[2]); return lerp(g.Y(CAV_TOP[1]), g.Y(CAV_TOP[3]), (x - a) / (b - a)); };
     // alternately left and right: 1 top-left, 2 top-right, 3 bottom-left, 4 bottom-right (centre of the note)
     g.land = [[0, 0], [1, 0], [0, 1], [1, 1]].map(function (cr) { return { x: g.cols[cr[0]], y: g.rows[cr[1]] }; });
-    g.ctaY = Math.max(g.rows[1] + g.nh / 2 + 4, g.Y(705)) + g.ctaGap + g.ctaH / 2;
+    g.ctaY = Math.max(g.rows[1] + g.nh / 2 + 4, g.Y(968)) + g.ctaGap + g.ctaH / 2;
     return g;
   }
   function layout() {
@@ -147,8 +148,8 @@
         var P = clamp((G.edgeY - (G.ry - hh)) / G.sa, 0, NH);            // the front edge, in note px from its top
         swing = 80 * (1 - ax);
         lean = -LEAN * smooth(clamp((u - 0.16) / 0.24, 0, 1)) * (1 - smooth(clamp((bx - 0.05) / 0.55, 0, 1)));
-        piv = P; bend = -lean / LEAN;
-        droop = Math.sin(Math.PI * clamp(u / 0.5, 0, 1));                 // 2026-12-07: the note visibly bends (right end drooping) as it comes down out of the wheels
+        piv = P; bend = Math.max(-lean / LEAN, 0.75 * Math.sin(Math.PI * clamp(u / 0.36, 0, 1)));   // 2026-12-08: level left to right; a symmetric bow (top to bottom) while it falls, like paper
+        droop = 0;                 // 2026-12-07: the note visibly bends (right end drooping) as it comes down out of the wheels
         // position: wheels -> pocket, then a quadratic curve that rises clear of the edge and comes down at the corner
         var px = lerp(G.ox, G.rx, ax), py = lerp(G.oy - NH * G.sa * 0.4, G.ry, ax);
         var cx = lerp(G.rx, L.x, 0.4), cy = Math.min(G.ry, L.y) - (mobile ? 70 : 120);

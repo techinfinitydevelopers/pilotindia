@@ -427,3 +427,12 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 - tools/home.mjs cannot be run for a splice (reads the whole blog tree, 2 min+); patch the section-6 block in index.html directly.
 - Preloader is now fast (2.7 s) and pauses the hero intro until html.pi-pl-go; serve.mjs tag ?v=10.
 - 2026-12-07: Area tiles: 62 soft photos AI-upscaled to assets/img/hd/*.jpg (Real-ESRGAN via torch CPU; run in small tiles, needs free RAM). pg-product.js v44 AREA_AI maps to them.
+- 2026-12-08: Office catalogue December 2026 added: QR page 'Other catalogues' + all office-page Download Catalogue buttons (per-model PDFs replaced, kept gated). tools/office-catalogue-dec.mjs. Uncommitted.
+- 2026-12-08: Home industries band unpinned (pi-home.js PIN=false -> wrapped layout; mobile font fit in css). Flip PIN to true to restore the sideways pin. Uncommitted.
+- 2026-12-08: TYPE 59 N grouped Technical Data cards trial switched off (GROUPED=false in pg-product.js); page matches all others. pg-product.js v45.
+- 2026-12-08: Home industries band = pinned slide again (option B), RATE 5 = half as long. The unpinned/PIN=false variant and one-by-one reveal were discarded. Uncommitted.
+- 2026-12-08: 'Sculpture finishing' piece = spray-fan tag (CSS only, pi-home.css v43).
+- 2026-12-08: 'Sculpture finishing' spray-fan redesign UNDONE (user disliked); original dashed stencil back.
+- 2026-12-08: area labels read <br> as a space (areasOf in pg-product.js v46); fixed glued 'ReligiousEstablishments' on currency-sorters.
+- 2026-12-08: Office trust scene now uses the FRONT-view C-10 photo (c10-front-counter.jpg + c10-front-mask.png mask in pg-count.css). pg-count.js v33 / css v17. Old CV-70 tilt constants in backups/pg-count-before-front-view-2026-12-08.js.
+- 2026-12-08: counted note now falls level (no right tilt/warp), symmetric bow; RIGHT_UP=0, pg-count.js v34.

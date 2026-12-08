@@ -97,3 +97,10 @@ body:has(.pg-count.is-on) { overflow-x: clip !important; overflow-y: visible !im
   .pg-count__pt b { min-width: 30px; height: 24px; font-size: 11px; }
 }
 .pg-count.is-static .pg-count__pt { opacity: 1; }
+
+/* 2026-12-08: the machine is the FRONT-view photo of the C-10 (2306 x 2160, white background). It sits in the 1000-unit square frame 3.165% from the top
+   (73 px of padding above and below the photo in 2306), and its silhouette comes from a mask, so the photo itself stays untouched. */
+.pg-count__mach img, .pg-count__front img {
+  inset: 3.165% 0 auto 0 !important; height: 93.67% !important;
+  -webkit-mask: url("../img/c10-front-mask.png") center / 100% 100% no-repeat; mask: url("../img/c10-front-mask.png") center / 100% 100% no-repeat;
+}

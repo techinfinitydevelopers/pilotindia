@@ -20,7 +20,7 @@
   var NOTES = ['pg-inr-500.jpg', 'pg-inr-100.jpg', 'pg-inr-50.jpg', 'pg-inr-20.jpg'];
   var ASP = [2.386, 2.156, 2.358, 1.996];                              // width / height of each note image: every note is shown whole, never cropped (2026-12-04, v24)
 
-  var N = texts.length, T0 = 0.04, CYC = 0.21, TAIL = 5.2;           // the stack is in the hopper from the start; note i is fed from T0 + i*CYC
+  var N = texts.length, T0 = 0.04, CYC = 0.21, TAIL = 6.6;           // the stack is in the hopper from the start; note i is fed from T0 + i*CYC
   // 2026-12-04 (c), how a real counter runs: the bundle stands in the top hopper; the feed roller pulls the front note down; it is
   // counted; the stacker wheels drop it into the front pocket. Then the note is taken out of the pocket and travels left or right
   // (alternately) to its corner, where it stops with its point on the band.
@@ -77,7 +77,7 @@
   function geo(m) {
     var g = m
       ? { W: 430, H: 860, k: 0.37, mcx: 215, my: 110, nw: 200, nh: 100, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
-          cols: [108, 322], rows: [530, 682], sa: 0.5, tagH: 30, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine
+          cols: [108, 322], rows: [530, 682], sa: 0.5, tagH: 38, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine
       : { W: 1300, H: 716, k: 0.5, mcx: 650, my: 94, nw: 340, nh: 170, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
           cols: [192, 1108], rows: [232, 482], sa: 0.47, tagH: 40, tagGap: 12 };                         // desktop: the machine in the middle, notes at its four corners
     g.X = function (sx) { return g.mcx + (sx - 500) * g.k; };
@@ -112,7 +112,13 @@
       });
       var g = tags[i], tag = g.querySelector('.tag'), fs = G.fs;
       g.style.width = G.nw + 'px'; g.style.height = G.tagH + 'px'; tag.style.fontSize = fs + 'px'; g.style.transformOrigin = '50% ' + (G.tagH + h / 2) + 'px';
-      while (tag.scrollWidth > tag.clientWidth + 1 && fs > (mobile ? 8 : 11)) { fs -= 0.5; tag.style.fontSize = fs + 'px'; }
+      if (mobile) {                                                       // phones: a long point may take two lines (2026-12-08)
+        tag.style.whiteSpace = 'normal'; tag.style.lineHeight = '1.05'; tag.style.fontSize = (fs = 12.5) + 'px';
+        while (tag.scrollHeight > tag.clientHeight + 1 && fs > 9) { fs -= 0.5; tag.style.fontSize = fs + 'px'; }
+      } else {
+        tag.style.whiteSpace = ''; tag.style.lineHeight = '';
+        while (tag.scrollWidth > tag.clientWidth + 1 && fs > 11) { fs -= 0.5; tag.style.fontSize = fs + 'px'; }
+      }
     });
     cta.style.left = G.mcx + 'px'; cta.style.top = (G.ctaY - G.ctaH / 2) + 'px';
     var tt = cvs.querySelector('.pg-count__title'); tt.style.top = G.titleY + 'px'; tt.style.fontSize = mobile ? '32px' : '52px';
@@ -152,7 +158,7 @@
         droop = 0;                 // 2026-12-07: the note visibly bends (right end drooping) as it comes down out of the wheels
         // position: wheels -> pocket, then a quadratic curve that rises clear of the edge and comes down at the corner
         var px = lerp(G.ox, G.rx, ax), py = lerp(G.oy - NH * G.sa * 0.4, G.ry, ax);
-        var cx = lerp(G.rx, L.x, 0.4), cy = Math.min(G.ry, L.y) - (mobile ? 70 : 120);
+        var cx = lerp(G.rx, L.x, 0.88), cy = Math.min(G.ry, L.y + (mobile ? 40 : 70));   // 2026-12-08: slides out sideways at the pocket's height first, then lifts to the corner (no arc over the display)
         var q0 = (1 - e) * (1 - e), q1 = 2 * (1 - e) * e, q2 = e * e;
         x = bx > 0 ? q0 * px + q1 * cx + q2 * L.x : px; y = bx > 0 ? q0 * py + q1 * cy + q2 * L.y : py;
         sc = lerp(G.sa, 1, e); skew = bx > 0 ? lerp(REST_SKEW, 0, e) : lerp(lerp(SLOPE, STK_SKEW, clamp(ax * 3, 0, 1)), REST_SKEW, smooth(clamp((ax - 0.4) / 0.5, 0, 1)));   // v27: slanted like the cavity rim only while it is still being cut by it, then almost parallel to the screen
@@ -213,9 +219,9 @@
     raf = 0;
     var dt = last ? Math.min(60, now - last) : 16.7; last = now;
     var tg = target(), before = prog;
-    var step = (tg - prog) * (1 - Math.exp(-dt / 150)), cap = 0.012 * Math.min(dt, 20) / 16.7;   // a small step a frame at most
+    var step = (tg - prog) * (1 - Math.exp(-dt / 210)), cap = 0.0065 * Math.min(dt, 20) / 16.7;   // a small step a frame at most
     prog += clamp(step, -cap, cap); if (Math.abs(tg - prog) < 0.0004) prog = tg;
-    var want = clamp(Math.abs(prog - before) / dt * 2600, 0, 1);
+    var want = clamp(Math.abs(prog - before) / dt * 3400, 0, 1);
     run += (want - run) * (1 - Math.exp(-dt / (want > run ? 60 : 240)));
     if (run < 0.003) run = 0;
     render(prog, run, now);

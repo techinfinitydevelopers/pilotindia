@@ -3072,3 +3072,4 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - pg-count.js v35: on phones a long point wraps to two lines (tagH 38, 9-12.5px) instead of being cut off; Office phone tags use it too. Backup: backups/pg-count-before-wrap-tags-2026-12-08.js. Page backups: backups/trust-before-scene-*-2026-12-08.
 - Checked 1440x900 and 390x844 on all five pages: scene runs, no new JS errors.
 - 2026-12-08 (smoothing, pg-count.js v36): scroll length 5.2 -> 6.6 screens, slower and softer follow (time constant 210 ms, per-frame cap 0.0065), counted note now slides out sideways at the pocket's height and then lifts to its corner instead of arcing over the display. Backup: backups/pg-count-before-smooth-2026-12-08.js. Same scene on office, spray-guns, airless, welding, power-tools.
+- 2026-12-08: spray-guns trust points: 1st and 4th swapped (Industry-Leading Durability and Maintenance now first, Engineered for Efficiency fourth).

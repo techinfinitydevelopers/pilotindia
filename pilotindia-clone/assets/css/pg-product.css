@@ -288,3 +288,27 @@ body.pg-view-model:has(.pgp) .et_pb_section.et_pb_section_1:not(.pg-prod) { disp
 
 /* application photos: the source files are soft 400px images; crisp edges + high-quality scaling, files untouched */
 .pgp--lean .pgp-heroareas .pgp-areas:not(.pgp-areas--round) img { filter: url(#pgpSharp); image-rendering: -webkit-optimize-contrast; object-position: center 40%; }
+
+/* ---- 2026-12-10: "Coming soon" popup (Buy Now / Available on amazon when a product has no Amazon link yet) ---- */
+html.pgp-soon-lock { overflow: hidden; }
+.pgp-soon { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 20px; background: rgba(27, 54, 93, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.22s ease; }
+.pgp-soon[hidden] { display: none; }
+.pgp-soon.is-on { opacity: 1; }
+.pgp-soon__card { position: relative; width: min(440px, 100%); padding: 32px 34px 26px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 40px 80px -30px rgba(10, 20, 40, 0.65); overflow: hidden; transform: translateY(18px) scale(0.97); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pgp-soon.is-on .pgp-soon__card { transform: none; }
+.pgp-soon__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, #1b365d 0 62%, #f4b400 62% 100%); }
+.pgp-soon__x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(27, 54, 93, 0.07); color: #1b365d; font-size: 24px; line-height: 1; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+.pgp-soon__x:hover { background: #f4b400; transform: rotate(90deg); }
+.pgp-soon__logo { display: grid; place-items: center; width: 100px; height: 58px; margin: 6px auto 10px; border-radius: 18px; background: #faf7f2; border: 1px solid rgba(27, 54, 93, 0.12); }
+.pgp-soon__logo svg { width: 72px; height: 24px; }
+.pgp-soon__tag { display: inline-block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c99200; }
+.pgp-soon__t { margin: 0 0 10px; font-family: var(--pi-font-heading, "DM Sans", system-ui, sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 9vw, 46px); line-height: 1; letter-spacing: -0.03em; color: #1b365d; }
+.pgp-soon__t span { color: #f4b400; }
+.pgp-soon__p { margin: 0 0 20px; font-size: 15px; line-height: 1.55; color: #62626b; }
+.pgp-soon__p b { color: #1b365d; font-weight: 700; }
+.pgp-soon__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pgp-soon__btns .pgp-btn { min-height: 48px; padding: 8px 22px; font-size: 15px; }
+.pgp-soon__btns .pgp-btn--solid { background: #f4b400; box-shadow: 0 14px 28px -16px rgba(244, 180, 0, 0.9); } .pgp-soon__btns .pgp-btn--solid:hover { background: #ffc61a; }
+.pgp-soon__btns .pgp-btn--line { border-color: #1b365d; color: #1b365d !important; } .pgp-soon__btns .pgp-btn--line:hover { background: #1b365d; color: #fff !important; }
+@media (max-width: 480px) { .pgp-soon__card { padding: 30px 22px 22px; } .pgp-soon__btns .pgp-btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .pgp-soon, .pgp-soon__card { transition: none; } }

@@ -1935,3 +1935,41 @@ body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !impo
 }
 .pi-close.is-hot .pi-close__edge { opacity: 1; }
 .pi-close .pi-close__inner { z-index: 3; }
+
+/* 2026-12-09: "From the blog": white background, navy #1b365d text, gold #f4b400 accents (number, arrow, rail, underline).
+   Hover / active only moves the accents: titles stay navy, nothing turns all one colour. */
+.pi-home .pi-ins { --n-navy: var(--pi-navy, #1b365d); --n-gold: var(--pi-gold, #f4b400); --n-soft: rgba(27, 54, 93, 0.62); }
+.pi-home .pi-ins .pi-home__eyebrow { color: #c99200; }
+.pi-home .pi-ins .pi-home__h2 { color: var(--n-navy) !important; }
+.pi-home .pi-ins .pi-ins__head { border-bottom-color: rgba(27, 54, 93, 0.14); }
+.pi-home .pi-ins a.pi-ins__all { color: var(--n-navy); font-weight: 700; background: linear-gradient(var(--n-gold), var(--n-gold)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size 0.3s ease; }
+.pi-home .pi-ins a.pi-ins__all:hover { color: var(--n-navy); background-size: 100% 2px; }
+.pi-home .pi-ins .pi-ins__all svg { fill: var(--n-gold); }
+.pi-home .pi-ins .pi-ins__feat, .pi-home .pi-ins .pi-ins__rail { border-color: rgba(27, 54, 93, 0.12); box-shadow: 0 1px 2px rgba(27, 54, 93, 0.05); }
+.pi-home .pi-ins .pi-ins__feat:hover { border-color: rgba(244, 180, 0, 0.7); box-shadow: 0 22px 44px -26px rgba(27, 54, 93, 0.45); }
+
+/* dates: quiet navy, small caps feel */
+.pi-home .pi-ins .pi-ins__date { color: var(--n-soft); font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+/* titles and text never change colour on hover */
+.pi-home .pi-ins a.pi-ins__feat-link, .pi-home .pi-ins a.pi-ins__row,
+.pi-home .pi-ins .pi-ins__ft, .pi-home .pi-ins .pi-ins__t,
+.pi-home .pi-ins .pi-ins__feat:hover .pi-ins__ft, .pi-home .pi-ins a.pi-ins__row:hover .pi-ins__t, .pi-home .pi-ins a.pi-ins__row.is-active .pi-ins__t { color: var(--n-navy); }
+.pi-home .pi-ins .pi-ins__ex { color: var(--n-soft); }
+.pi-home .pi-ins .pi-ins__chip { background: var(--n-gold); color: var(--n-navy); }
+
+/* featured card: gold line grows under the title, the link arrow slides */
+.pi-home .pi-ins .pi-ins__ft { display: inline; background: linear-gradient(var(--n-gold), var(--n-gold)) 0 100% / 0 3px no-repeat; transition: background-size 0.35s ease; padding-bottom: 2px; }
+.pi-home .pi-ins .pi-ins__feat:hover .pi-ins__ft { background-size: 100% 3px; }
+.pi-home .pi-ins .pi-ins__read { color: var(--n-navy); font-weight: 700; }
+.pi-home .pi-ins .pi-ins__read svg { fill: var(--n-gold); }
+
+/* rail rows: gold rail + soft cream on hover / active, number and arrow turn gold, text stays navy */
+.pi-home .pi-ins a.pi-ins__row { position: relative; transition: background 0.25s ease, padding-left 0.25s ease; }
+.pi-home .pi-ins a.pi-ins__row::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 4px; border-radius: 0 4px 4px 0; background: var(--n-gold); transform: scaleY(0); transition: transform 0.25s ease; }
+.pi-home .pi-ins a.pi-ins__row:hover, .pi-home .pi-ins a.pi-ins__row.is-active { background: rgba(244, 180, 0, 0.09); }
+.pi-home .pi-ins a.pi-ins__row:hover::before, .pi-home .pi-ins a.pi-ins__row.is-active::before { transform: scaleY(1); }
+.pi-home .pi-ins .pi-ins__n { color: rgba(27, 54, 93, 0.38); font-weight: 800; }
+.pi-home .pi-ins a.pi-ins__row:hover .pi-ins__n, .pi-home .pi-ins a.pi-ins__row.is-active .pi-ins__n { color: #c99200; }
+.pi-home .pi-ins .pi-ins__go { width: 30px; height: 30px; padding: 7px; border-radius: 50%; fill: var(--n-navy); background: rgba(27, 54, 93, 0.06); transition: background 0.25s ease, transform 0.25s ease; }
+.pi-home .pi-ins a.pi-ins__row:hover .pi-ins__go, .pi-home .pi-ins a.pi-ins__row.is-active .pi-ins__go { background: var(--n-gold); fill: var(--n-navy); transform: translateX(3px); }
+@media (max-width: 760px) { .pi-home .pi-ins .pi-ins__go { width: 26px; height: 26px; padding: 6px; } }

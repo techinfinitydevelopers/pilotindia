@@ -452,3 +452,7 @@
 .pi-f2__brand { gap: 14px; }
 .pi-f2__base { padding: 18px 0 22px; }
 @media (max-width: 420px) { .pi-f2__num { font-size: 19px !important; } .pi-f2 .pi-f2__call { grid-template-columns: 42px minmax(0, 1fr) 32px; gap: 10px; } .pi-f2__ico { width: 42px; height: 42px; } .pi-f2__go { width: 32px; height: 32px; } }
+
+/* 2026-12-09: the credit line and the Privacy / Terms links use the site's gold (--pi-gold, #f4b400) on every page */
+.pi-f2 .pi-f2__copy, .pi-f2 .pi-f2__legal a { color: var(--pi-gold, #f4b400); }
+.pi-f2 .pi-f2__legal a:hover { color: #ffffff; }

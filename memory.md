@@ -438,3 +438,5 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 - 2026-12-08: counted note now falls level (no right tilt/warp), symmetric bow; RIGHT_UP=0, pg-count.js v34.
 - 2026-12-08: trust scene on all collection pages = pg-trust.js/css (data-pg-trust=spray|airless|weld|power), replaces aside.pg-why__trust on spray-guns, airless, welding, power-tools. Office stays on pg-count.js. Multiply blend needs the canvas bg painted (#f7f5f1) because the transformed canvas isolates blending.
 - 2026-12-08: CORRECTION: trust scene on spray-guns/airless/welding/power-tools is the SAME note counter as /office (data-pg-count, pg-count.js v35); pg-trust variant deleted. User wants one consistent scene, not per-collection variants.
+
+- 2026-12-09: footer text gold on all pages (pi-footer2.css v4); home blog section = white bg kept, navy + gold TEXT only (pi-home.css v47). User rejects background changes when asked for font colours.

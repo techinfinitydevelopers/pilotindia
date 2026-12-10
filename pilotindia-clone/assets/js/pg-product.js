@@ -151,8 +151,10 @@
       img.style.left = (-c[0] * c[4] * s) + 'px'; img.style.top = (-c[1] * c[5] * s) + 'px';
     }
     function placeAll(root) { [].slice.call(root.querySelectorAll('.pgp-fit')).forEach(place); }
-    function buyPill(cls) { return buyHref ? '<a class="pgp-btn pgp-btn--buy ' + (cls || '') + '" href="' + esc(buyHref) + '" target="_blank" rel="noopener nofollow sponsored">Buy Now<span aria-hidden="true">&#8599;</span></a>' : ''; }
-    function onAmazon() { return buyHref && onA ? '<p class="pgp-on">Available on <a href="' + esc(buyHref) + '" target="_blank" rel="noopener nofollow sponsored">' + onA.innerHTML + '</a></p>' : ''; }
+    /* 2026-12-10: every product page shows Buy Now + "Available on amazon"; with no Amazon link they open the "Coming soon" popup instead */
+    var AMZ = '<svg class="pg-buy__logo" viewBox="0 0 64 21" role="img" aria-label="Amazon"><text x="0.5" y="13" textLength="62" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#111">amazon</text><path d="M7 15.6c11 5 25 5.2 38.5 0" fill="none" stroke="#f90" stroke-width="2.2" stroke-linecap="round"/><path d="M41.6 13.6l4.4 1.9-2.6 3.9" fill="none" stroke="#f90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function buyPill(cls) { if (!buyHref) return '<a class="pgp-btn pgp-btn--buy pgp-soon-open ' + (cls || '') + '" href="#coming-soon" role="button" aria-haspopup="dialog">Buy Now<span aria-hidden="true">&#8599;</span></a>'; return buyHref ? '<a class="pgp-btn pgp-btn--buy ' + (cls || '') + '" href="' + esc(buyHref) + '" target="_blank" rel="noopener nofollow sponsored">Buy Now<span aria-hidden="true">&#8599;</span></a>' : ''; }
+    function onAmazon() { if (!buyHref) return '<p class="pgp-on">Available on <a class="pgp-soon-open" href="#coming-soon" role="button" aria-haspopup="dialog">' + AMZ + '</a></p>'; return buyHref && onA ? '<p class="pgp-on">Available on <a href="' + esc(buyHref) + '" target="_blank" rel="noopener nofollow sponsored">' + onA.innerHTML + '</a></p>' : ''; }
     var path = location.pathname.replace(/\/+$/, ''), seg = path.split('/').pop(), base = single ? path : path.slice(0, path.length - seg.length - 1);
     /* 2026-12-04: layout first built on TYPE 59 N, now on all product pages: no figure tiles in the hero (they repeat the spec panel); the hero shows the Download / Enquire /
        Buy Now buttons (ONCE, hero only) and the Areas of application; the Features sit below in the main column */
@@ -253,8 +255,7 @@
     h += '<div class="pgp-cta">';
     if (catHref) h += '<a class="pgp-btn pgp-btn--dark" href="' + esc(catHref) + '"><span class="pgp-btn__ic">' + ic('dl') + '</span>Download Catalogue<em>PDF</em></a>';
     // all product pages: "Available on amazon" always sits directly under the Buy Now button (both in one wrapper, at every width)
-    h += '<a class="pgp-btn pgp-btn--line" href="' + esc(enqHref) + '">Enquire Now' + ic('go') + '</a>' + (buyHref ? '<div class="pgp-buywrap">' + buyPill() + onAmazon() + '</div>' : buyPill()) + '</div>';
-    if (!buyHref) h += onAmazon();
+    h += '<a class="pgp-btn pgp-btn--line" href="' + esc(enqHref) + '">Enquire Now' + ic('go') + '</a>' + '<div class="pgp-buywrap">' + buyPill() + onAmazon() + '</div></div>';
     if (LEAN && areas.length) {                                           // TYPE 59 N: buttons, then the application cards, in the hero
       /* circular artwork (currency counters, sorters, paper shredders): shown as plain circles, no rectangular tile around them */
       var ROUNDIMG = /\/(paper|credit-card|cds|staples|u-pins|corporate-commercial-offices|banking-financial-institutions|government-financial-institutions|religious-establishments|transport-logistics)(-12)?\.png/;
@@ -372,6 +373,25 @@
     var page = document.createElement('div'); page.className = 'pgp' + (LEAN ? ' pgp--lean' : ''); page.innerHTML = h;
     cur.parentNode.insertBefore(page, cur);
     body.classList.add('pgp-on');
+    /* "Coming soon" popup for Buy Now / Available on amazon when this product has no Amazon link yet */
+    (function () {
+      var opener = null, box = null;
+      function build() {
+        box = document.createElement('div'); box.className = 'pgp-soon'; box.hidden = true;
+        box.innerHTML = '<div class="pgp-soon__card" role="dialog" aria-modal="true" aria-labelledby="pgp-soon-t">' +
+          '<button class="pgp-soon__x" type="button" aria-label="Close">&times;</button>' +
+          '<div class="pgp-soon__logo">' + AMZ + '</div>' +
+          '<h3 id="pgp-soon-t" class="pgp-soon__t">Coming <span>soon</span></h3>' +
+          '<p class="pgp-soon__p"><b>' + esc(name) + '</b> will be on Amazon shortly. Until then, our team can quote and ship it to you directly.</p>' +
+          '<div class="pgp-soon__btns"><a class="pgp-btn pgp-btn--solid" href="' + esc(enqHref) + '">Enquire Now' + ic('go') + '</a><button class="pgp-btn pgp-btn--line pgp-soon__ok" type="button">Close</button></div></div>';
+        page.appendChild(box);
+        box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pgp-soon__x, .pgp-soon__ok')) close(); });
+      }
+      function open(from) { if (!box) build(); opener = from; box.hidden = false; void box.offsetWidth; box.classList.add('is-on'); document.documentElement.classList.add('pgp-soon-lock'); box.querySelector('.pgp-soon__ok').focus(); }
+      function close() { if (!box || box.hidden) return; box.classList.remove('is-on'); document.documentElement.classList.remove('pgp-soon-lock'); setTimeout(function () { box.hidden = true; }, 220); if (opener) opener.focus(); }
+      page.addEventListener('click', function (e) { var a = e.target.closest('.pgp-soon-open'); if (a) { e.preventDefault(); open(a); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
     /* the card's own video block moves into the new page, so its click-to-play poster keeps working */
     var vbox = page.querySelector('.pgp-vid__box');
     if (vbox) vids.forEach(function (v) { vbox.appendChild(v); });

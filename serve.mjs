@@ -14,6 +14,9 @@ import { initStore, dbMode } from './store.mjs';
 import { authEnabled, isAuthed, handleAuth, sameOrigin, isBlocked, blockedPage } from './auth.mjs';
 import { rateLimit, securityHeaders, forbiddenPath, hardenServer, SVG_HEADERS, admitBody } from './security.mjs';
 await initStore(REPO);
+// random signing keys for the admin and catalogue cookies (secrets.mjs)
+import { initSecrets } from './secrets.mjs';
+await initSecrets(REPO);
 // clean page URLs (/about-us, /blog/<post>): see slugs.mjs
 import { initSlugs, resolveRequest, rewriteHtml, slugVersion, sitemapXml, cleanUrlOf } from './slugs.mjs';
 initSlugs(ROOT, REPO);
@@ -26,6 +29,7 @@ await initLeads(REPO, ROOT);
 import { initVisits, trackVisit } from './visits.mjs';
 await initVisits(REPO).catch(e => console.warn('visits: init failed: ' + e.message));
 if (dbMode() && !authEnabled()) console.warn('admin disabled: set ADMIN_PASSWORD to use /admin in production');
+if ((dbMode() || process.env.RAILWAY_ENVIRONMENT) && !process.env.SITE_URL) console.warn('SITE_URL is not set: canonical links, og:url and the sitemap use the request Host header. Set SITE_URL=https://your-domain');
 
 // the admin dashboard (admin/server.mjs) - optional: the site still serves if it cannot load
 let admin = null;
@@ -96,6 +100,21 @@ function withAbsoluteUrls(html, origin, clean, rel) {
   return html;
 }
 
+// The site's own address for canonical tags, og:url and the sitemap: SITE_URL when set. Otherwise it is built from the Host header,
+// which a visitor chooses, so it is checked to be a plain host[:port] first (2026-12-10: a Host value holding a quote or a tag
+// used to be written straight into the page's <link rel="canonical"> and the sitemap).
+const SAFE_HOST = /^(?:[a-z0-9-]+(?:\.[a-z0-9-]+)*|\[[0-9a-f:]+\])(?::\d{1,5})?$/i;
+function siteOrigin(req) {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
+  const host = String(req.headers.host || '');
+  return (req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http') + '://' + (SAFE_HOST.test(host) ? host : 'localhost');
+}
+// With no ADMIN_PASSWORD (local work) the admin is open, so it answers only to this computer: a loopback connection that also
+// names localhost in its Host header (the second part stops a web page from reaching it through DNS rebinding).
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+const isLocalRequest = req => /^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(String(req.socket.remoteAddress || '')) && LOCAL_HOST.test(String(req.headers.host || ''));
+const IS_PROD = !!(process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID || process.env.RAILWAY_SERVICE_ID);
+
 function serveFile(req, res, fp, extra = {}) {
   const ext = path.extname(fp).toLowerCase();
   const st = fs.statSync(fp);
@@ -113,7 +132,7 @@ function serveFile(req, res, fp, extra = {}) {
   };
   if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers).end(); return; }
   let body = fs.readFileSync(fp);
-  const origin = process.env.SITE_URL ? process.env.SITE_URL.replace(/\/+$/, '') : (req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http') + '://' + req.headers.host;
+  const origin = siteOrigin(req);
   if (ext === '.html') {
     const rel = path.relative(ROOT, fp).split(path.sep).join('/');
     body = Buffer.from(withAbsoluteUrls(rewriteHtml(withSeriesEarlyView(withPostHeader(withHeadStyles(withLeadGate(body).toString('utf8'))), req.url), rel), origin, cleanUrlOf(rel), rel), 'utf8');
@@ -167,8 +186,13 @@ async function handle(req, res) {
   if (!isAdmin && req.method === 'POST') { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
   // admin: login when ADMIN_PASSWORD is set; never open in production without one
   const wantsAdmin = req.url.startsWith("/admin") || /[?&]__cms=1(&|$)/.test(req.url);
-  if (wantsAdmin && dbMode() && !authEnabled()) {
+  if (wantsAdmin && (dbMode() || IS_PROD) && !authEnabled()) {
     res.writeHead(503, { "Content-Type": "text/plain" }).end("admin disabled: ADMIN_PASSWORD is not set");
+    return;
+  }
+  // 2026-12-10: the open (password-less) admin is for this computer only; never for the network or another website
+  if (wantsAdmin && !authEnabled() && !isLocalRequest(req)) {
+    res.writeHead(403, { "Content-Type": "text/plain" }).end("the admin without a password only opens on localhost");
     return;
   }
   // IPs banned for failed sign-ins (blocklist.mjs) get nothing from the admin, session or not
@@ -189,7 +213,8 @@ async function handle(req, res) {
   if (!/[?&]__cms=1(&|$)/.test(req.url)) {
     const bare = req.url.split('?')[0].split('#')[0];
     const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    const origin = (req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http') + '://' + req.headers.host;
+    // 2026-12-09: SITE_URL when set (same as the canonical tags), not the Host header a visitor can choose
+    const origin = siteOrigin(req);
     if (bare === '/sitemap.xml') { res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' }).end(req.method === 'HEAD' ? '' : sitemapXml(origin)); return; }
     // the hidden page the printed QR code opens (catalogue-page.mjs): no link anywhere, not in the sitemap, noindex
     if (bare === '/get-catalogue' || bare === '/get-catalogue/') {
@@ -216,7 +241,7 @@ async function handle(req, res) {
   if (forbiddenPath(p)) { res.writeHead(404, { 'Content-Type': 'text/html' }).end(notFoundPage()); return; }
   if (p.endsWith('/')) p += 'index.html';
   let fp = path.join(ROOT, path.normalize(p).replace(/^([/\\])+/, ''));
-  if (!fp.startsWith(ROOT)) { res.writeHead(403).end('forbidden'); return; }
+  if (fp !== ROOT && !fp.startsWith(ROOT + path.sep)) { res.writeHead(403).end('forbidden'); return; }   // 2026-12-09: with the separator, so a sibling folder named pilotindia-clone-x can never match
 
   // /about-us            -> pages/about-us.html
   // /some-post           -> blog/some-post.html
@@ -262,7 +287,9 @@ async function handle(req, res) {
     return;
   }
   // a catalogue PDF opened without having filled the form: show the form instead
-  if (isCatalogue(p)) {
+  // 2026-12-09: gate by the file actually being served, not the spelling of the URL. //assets/media/x.pdf and /assets/./media/x.pdf
+  // used to slip past the form because only the raw request path was compared.
+  if (isCatalogue(p) || isCatalogue('/' + path.relative(ROOT, fp).split(path.sep).join('/'))) {
     if (!hasAccess(req)) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
       res.end(req.method === 'HEAD' ? '' : gatePage(p));

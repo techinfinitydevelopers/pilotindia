@@ -1,6 +1,6 @@
 // Points the site's catalogue links at the 2026 catalogues (2026-12-03).
 //   - footer "2025 catalogue" link (and the home page button): the catalogue of the page's own section
-//       airless section -> Airless Spray Systems (Oct 2026), office section -> Office Products (Nov 2026), everything else -> Pilot India (Oct 2026)
+//       airless section -> Airless Spray Systems (Oct 2026), office section -> Office Products (Dec 2026), everything else -> Pilot India (Oct 2026)
 //   - the airless series pages' own July 2026 series catalogues -> Airless Spray Systems (Oct 2026)
 // Edits the working copy AND, with --stage, stages only this change (built from the HEAD version of each file), so other
 // uncommitted edits in the same file are not swept into the commit.
@@ -14,7 +14,7 @@ const REPO = process.cwd(), ROOT = path.join(REPO, 'pilotindia-clone');
 export const FILE = {
   india: 'pilot-india-catalogue-october-2026.pdf',
   airless: 'pilot-airless-spray-systems-catalogue-october-2026.pdf',
-  office: 'pilot-office-products-catalogue-november-2026.pdf'
+  office: 'pilot-office-products-catalogue-december-2026.pdf'
 };
 export const LABEL = { india: '2026 catalogue', airless: 'Airless catalogue 2026', office: 'Office catalogue 2026' };
 

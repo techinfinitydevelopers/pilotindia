@@ -70,11 +70,15 @@
     /* Layout-shift guard (2026-12-07): the list is as tall as its tallest "one row open" state from the start, so rows
        opening / closing (auto-reveal, hover, tap) never push the sections below. Measured with transitions off. */
     function reserveCapH() {
-      var prev = capList.querySelector('.pi-cap.is-open'), max = 0;
+      var prev = capList.querySelector('.pi-cap.is-open'), max = 0, was = capList.classList.contains('is-touched');
       capList.style.minHeight = '';
       capList.classList.add('is-measuring');
+      /* 2026-12-08: measure as "touched", so row 1's untouched-state open look (CSS :not(.is-touched)) is not counted on top of the
+         row being measured. Before this, two rows were open in the measurement and the list reserved ~145 px of blank space. */
+      capList.classList.add('is-touched');
       for (var i = 0; i < caps.length; i++) { setActiveCard(caps[i]); max = Math.max(max, capList.offsetHeight); }
       setActiveCard(prev);
+      if (!was) capList.classList.remove('is-touched');
       capList.offsetHeight;
       capList.classList.remove('is-measuring');
       if (max) capList.style.minHeight = max + 'px';
@@ -359,7 +363,7 @@
   if (!pin || !track) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var RATE = 2.5;                                    // px the line moves per px scrolled: higher = shorter section, less dead scroll
+  var RATE = 5;                                      // px the line moves per px scrolled: higher = shorter section, less dead scroll (2.5 until 2026-12-08: the pinned stretch is now half as long)
   var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0, topOff = 0, secTop = 0, lastT = 0;
   var gls = Array.prototype.map.call(track.querySelectorAll('.fx-gl'), function (el) {
     return { el: el, x: 0, w: 0, on: false, txt: el.getAttribute('data-scr') !== null ? el.textContent : null, t: 0 };

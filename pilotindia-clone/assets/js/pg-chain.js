@@ -127,7 +127,28 @@
   stage.addEventListener('pointercancel', end);
   stage.addEventListener('transitionend', function (e) { if (e.target === stage) stage.classList.remove('is-settling'); });
 
+  /* Layout-shift guard (2026-12-09): on phones the stage is as tall as the active card, and the cards differ in text length,
+     so every auto-advance moved everything below the carousel by up to ~77 px. Measure each card as the active one (transitions
+     off) and keep the stage at the tallest. Desktop / tablet stages have a fixed height, so nothing to do there. */
+  var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+  function reserveH() {
+    stage.style.minHeight = '';
+    if (!mobileMq || !mobileMq.matches) return;
+    var keep = active, max = 0;
+    root.classList.add('is-measuring');
+    for (var i = 0; i < total; i++) { active = i; render(); max = Math.max(max, stage.offsetHeight); }
+    active = keep; render();
+    stage.offsetHeight;
+    root.classList.remove('is-measuring');
+    if (max) stage.style.minHeight = max + 'px';
+  }
+  var rzT;
+  window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(reserveH, 150); });
+  window.addEventListener('load', reserveH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveH);
+
   render();
+  reserveH();
   if (!reduce) raf = requestAnimationFrame(frame);
   // stop the loop while the tab is hidden; the timer picks up where it left off
   document.addEventListener('visibilitychange', function () {

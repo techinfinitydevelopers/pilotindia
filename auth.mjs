@@ -9,6 +9,7 @@
 import { createHmac, timingSafeEqual, randomBytes } from 'node:crypto';
 import { clientIp } from './security.mjs';
 import { banFor, banDevice, recordFail, signedIn, isTrusted } from './blocklist.mjs';
+import { secretFor } from './secrets.mjs';
 
 const COOKIE = 'pi_admin';
 const TTL = 7 * 24 * 3600 * 1000;
@@ -28,8 +29,16 @@ const MIN = 60 * 1000;
 setInterval(() => { const now = Date.now(); for (const [k, v] of tries) if (v.reset < now) tries.delete(k); }, 10 * MIN).unref();
 
 export const authEnabled = () => !!process.env.ADMIN_PASSWORD;
+if (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.length < 12) console.warn('ADMIN_PASSWORD is shorter than 12 characters: use a long random one');
 
-const key = () => process.env.SESSION_SECRET || 'pi-admin:' + process.env.ADMIN_PASSWORD;
+// 2026-12-10: signing out used to only clear the browser's cookie; a copied cookie stayed valid for 7 days. Signed-out
+// sessions are remembered (until they would have expired anyway) and refused.
+const revoked = new Map();   // signature -> expiry
+setInterval(() => { const now = Date.now(); for (const [k, v] of revoked) if (v < now) revoked.delete(k); }, 10 * 60 * 1000).unref();
+
+// 2026-12-10: a random secret (secrets.mjs) plus the password, so the signature cannot be used to guess the password,
+// and changing the password still signs everyone out
+const key = () => secretFor('session') + '|' + (process.env.ADMIN_PASSWORD || '');
 const sign = exp => createHmac('sha256', key()).update('pi-admin|' + exp).digest('hex');
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 
@@ -54,7 +63,7 @@ function cookies(req) {
 export function isAuthed(req) {
   if (!authEnabled()) return true;
   const [exp, mac] = String(cookies(req)[COOKIE] || '').split('.');
-  return !!exp && !!mac && Number(exp) > Date.now() && same(mac, sign(exp));
+  return !!exp && !!mac && Number(exp) > Date.now() && same(mac, sign(exp)) && !revoked.has(mac);
 }
 
 const secure = req => req.headers['x-forwarded-proto'] === 'https' || !!req.socket.encrypted;
@@ -93,6 +102,7 @@ button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:999px;back
 export async function handleAuth(req, res) {
   const p = req.url.split('?')[0];
   if (p === '/admin/logout') {
+    { const [exp, mac] = String(cookies(req)[COOKIE] || '').split('.'); if (exp && mac && same(mac, sign(exp))) revoked.set(mac, Number(exp) || Date.now() + TTL); }
     res.writeHead(302, { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, Location: '/admin/login' }).end();
     return true;
   }

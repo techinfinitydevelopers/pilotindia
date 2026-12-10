@@ -15,13 +15,14 @@ import path from 'node:path';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { dbPool } from './store.mjs';
 import { clientIp, readLimited } from './security.mjs';
+import { secretFor } from './secrets.mjs';
 
 let REPO = '', ROOT = '';
 const catalogues = new Set();          // site paths, lower case: /assets/media/x.pdf
 const COOKIE = 'pi_dl', FLAG = 'pi_dl_ok';
 const TTL = 30 * 24 * 3600 * 1000;
 const LOCAL = () => path.join(REPO, 'data', 'leads.jsonl');
-const secret = () => process.env.LEAD_SECRET || process.env.SESSION_SECRET || ('pi-leads:' + (process.env.ADMIN_PASSWORD || 'local'));
+const secret = () => secretFor('lead');   // random, see secrets.mjs (it used to be derived from the admin password)
 
 export async function initLeads(repoRoot, siteRoot) {
   REPO = repoRoot; ROOT = siteRoot;
@@ -61,7 +62,11 @@ function scanCatalogues() {
   for (const u of OLD_CATALOGUES) catalogues.add(u);
 }
 const OLD_CATALOGUES = [
-  '/assets/media/pilot-india-catalog-2025-e-catalog-new.pdf', '/assets/media/pilot-airless-catalog-july-2026-e-catalog.pdf',
+  /* 2026-12-08: the per-model office PDFs are replaced by the December office catalogue on the pages; they stay behind the form */
+  '/assets/media/pilot-08-mc.pdf', '/assets/media/pilot-12-cc.pdf', '/assets/media/pilot-15-cc.pdf', '/assets/media/pilot-16-cc.pdf', '/assets/media/pilot-16-sc.pdf', '/assets/media/pilot-22-cc.pdf',
+  '/assets/media/pilot-26-sc.pdf', '/assets/media/pilot-28-cc.pdf', '/assets/media/pilot-35-sc.pdf', '/assets/media/c-10.pdf', '/assets/media/cbf-30.pdf', '/assets/media/cbt-30.pdf',
+  '/assets/media/currency-sorter.pdf', '/assets/media/cv-70.pdf', '/assets/media/currency-sorter-12.pdf',
+  '/assets/media/office-products-ctlg.pdf', '/assets/media/pilot-india-catalog-2025-e-catalog-new.pdf', '/assets/media/pilot-airless-catalog-july-2026-e-catalog.pdf',
   '/assets/media/electricseries-product-catalog-july-2026.pdf', '/assets/media/electro-hydraulic-series-product-catalogue-july-2026.pdf',
   '/assets/media/pneumatic-series-product-catalogue-july-2026.pdf'
 ];
@@ -73,7 +78,8 @@ export const catalogueCount = () => catalogues.size;
 const QR_CATALOGUES = [
   { url: '/assets/media/pilot-india-catalogue-october-2026.pdf', name: 'Pilot India Catalogue · October 2026' },
   { url: '/assets/media/pilot-airless-spray-systems-catalogue-october-2026.pdf', name: 'Airless Spray Systems Catalogue · October 2026' },
-  { url: '/assets/media/pilot-office-products-catalogue-november-2026.pdf', name: 'Office Products Catalogue · November 2026' }
+  { url: '/assets/media/pilot-office-products-catalogue-november-2026.pdf', name: 'Office Products Catalogue · November 2026' },
+  { url: '/assets/media/pilot-office-products-catalogue-december-2026.pdf', name: 'Office Products Catalogue · December 2026 (Note Counting Machines & Paper Shredders)' }
 ];
 export function catalogueList() {
   const out = [];
@@ -195,7 +201,7 @@ export async function listLeads() {
 }
 export async function leadsCsv() {
   const rows = await listLeads();
-  const cell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : s; };
+  const cell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) || /^[=+\-@\t\r]/.test(s) ? '"' + s.replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"' : s; };
   const head = ['Date', 'Time (UTC)', 'Name', 'Email', 'Phone', 'Country', 'Company', 'Catalogue / enquiry', 'Message', 'Page'];
   return [head.join(',')].concat(rows.map(r => {
     const d = new Date(r.created_at);

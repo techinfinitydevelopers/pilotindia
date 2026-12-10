@@ -294,3 +294,5 @@
 .pc-phonebox input { flex: 1 1 auto; min-width: 0; border-radius: 0 10px 10px 0 !important; }
 .pc-phonebox .pi-dial__pop { right: auto; width: min(100%, 360px); }
 .pc-field.is-bad .pc-phonebox .pi-dial__btn { border-color: var(--pc-err); }
+/* Tap targets (2026-12-10): phones need >= 44px hit areas. */
+@media (max-width: 768px) { .pi-contact .pc-btn { min-height: 44px; } }

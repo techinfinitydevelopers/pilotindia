@@ -754,3 +754,5 @@ body.archive #main-content > .container { padding-top: 120px !important; }
   .framer-dyn-logo { position: relative; }
   .framer-dyn-logo::after { content: ""; position: absolute; inset: -11px -4px; }
 }
+/* Tap targets (2026-12-10): phones need >= 44px hit areas. */
+@media (max-width: 768px) { .framer-dyn-burger { width: 44px; height: 44px; } }

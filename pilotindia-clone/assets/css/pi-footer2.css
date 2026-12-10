@@ -456,3 +456,12 @@
 /* 2026-12-09: the credit line and the Privacy / Terms links use the site's gold (--pi-gold, #f4b400) on every page */
 .pi-f2 .pi-f2__copy, .pi-f2 .pi-f2__legal a { color: var(--pi-gold, #f4b400); }
 .pi-f2 .pi-f2__legal a:hover { color: #ffffff; }
+/* Tap targets (2026-12-10): phones need >= 44px hit areas. */
+@media (max-width: 768px) {
+  .pi-f2__list li, .pi-f2__legal li { margin: 0; }
+  .pi-f2 .pi-f2__list a, .pi-f2 .pi-f2__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pi-f2__legal { flex-wrap: wrap; gap: 0 20px; }
+  .pi-f2 a.pi-f2__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .pi-f2 .pi-f2__social { gap: 6px; }
+  .pi-f2 .pi-f2__social a { width: 44px; height: 44px; }
+}

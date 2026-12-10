@@ -284,3 +284,12 @@
    squares fit their picture too, instead of cropping and zooming past the edges */
 .pg-chain .pg-chain__media[data-fit="cover"] img { object-fit: contain; }
 .pg-chain .pg-chain__pill { object-fit: contain; transform: none; background: #fff; padding: 6px; box-sizing: border-box; }
+
+/* while the stage height is being measured (pg-chain.js reserveH) nothing animates */
+.pg-chain.is-measuring, .pg-chain.is-measuring * { transition: none !important; }
+/* Tap targets (2026-12-10): phones need >= 44px hit areas. */
+@media (max-width: 768px) {
+  /* dots keep their 8px look; a transparent border makes the tap area 44px tall */
+  .pg-chain__dots { gap: 0; margin-top: 12px; }
+  .pg-chain__dot { box-sizing: content-box; border: solid transparent; border-width: 18px 8px; background-clip: padding-box; }
+}

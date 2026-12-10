@@ -1973,3 +1973,5 @@ body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !impo
 .pi-home .pi-ins .pi-ins__go { width: 30px; height: 30px; padding: 7px; border-radius: 50%; fill: var(--n-navy); background: rgba(27, 54, 93, 0.06); transition: background 0.25s ease, transform 0.25s ease; }
 .pi-home .pi-ins a.pi-ins__row:hover .pi-ins__go, .pi-home .pi-ins a.pi-ins__row.is-active .pi-ins__go { background: var(--n-gold); fill: var(--n-navy); transform: translateX(3px); }
 @media (max-width: 760px) { .pi-home .pi-ins .pi-ins__go { width: 26px; height: 26px; padding: 6px; } }
+/* Tap targets (2026-12-10): phones need >= 44px hit areas. */
+@media (max-width: 768px) { .pi-home a.pi-ins__all { min-height: 44px; } }

@@ -48,7 +48,7 @@ export function securityHeaders(req, res) {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   // pages rely on inline scripts, so no script-src here; this still stops framing by other sites,
   // <base> hijacking and plugin content
-  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'");
   if (req.headers['x-forwarded-proto'] === 'https') res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   if (req.url.startsWith('/admin')) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 }
@@ -60,7 +60,7 @@ export const SVG_HEADERS = { 'Content-Security-Policy': "default-src 'none'; sty
 export function forbiddenPath(p) {
   return p.includes('\0') ||
     /(^|\/)\.[^/]/.test(p) ||
-    /\.(bak|old|orig|swp|tmp|log|sql|env|php\d?|phtml|asp|aspx|jsp|cgi|sh|bat|ps1|exe|dll|map|mjs\.map)$/i.test(p);
+    /\.(bak|old|orig|swp|tmp|log|sql|env|md|php\d?|phtml|asp|aspx|jsp|cgi|sh|bat|ps1|exe|dll|map|mjs\.map)$/i.test(p);
 }
 
 // ---- slow-client protection

@@ -3079,8 +3079,53 @@ pi-about.css v=23 (tools/about-us.mjs V=23): "12 countries / across 5 continents
 - Home "From the blog": kept the ORIGINAL white background (user correction: only the font colours change). Headings/titles navy #1b365d, eyebrow/dates/read links/arrows gold, hover gold; appended block in pi-home.css v47 (backup backups/pi-home-css-before-blog-navy-2026-12-09.css). h2 needs !important (a site rule forces its colour).
 - 2026-12-09 (blog revamp, pi-home.css v48): on hover every text turned gold (title, date, number, arrow). Now titles/dates/excerpts never change colour; hover/active only adds a gold rail, cream row, gold number, and the arrow becomes a gold disc. Dates are quiet navy small caps; featured title gets a growing gold underline; "All articles"/"Read article" navy with gold arrow/underline.
 
+## 2026-12-09 — Home: empty space under "What sits behind the product"
+- Cause: pi-home.js reserveCapH() measured each row open while row 1 was still held open by the untouched-state CSS (:not(.is-touched)), so two rows counted as open and the list reserved 683 px (real max 541) → ~145 px of blank below the last row, plus the 72 px section padding.
+- Fix: measure with is-touched on (restored afterwards). Reserved height now 538 px (desktop), 1454 px (phone); the list height is the same for every open row (538 x4), so nothing shifts on hover. Gap below the last row to the section end is 72 px (64 on phone), was ~216.
+- pi-home.js v26 (index.html + tools/home.mjs tags). CLS after: desktop 0.014, tablet 0.029, phone 0.019. Backup: backups/pi-home-js-before-capgap-2026-12-08.js. Not committed.
+
+## 2026-12-09 — Full website audit: security + frontend glitches
+Security (serve.mjs, leads.mjs; backup backups/serve-before-security-2026-12-09.mjs):
+- Catalogue lead-gate bypass: gate matched the raw URL path, so //assets/media/x.pdf, /assets//media/x.pdf, /assets/./media/x.pdf served the PDF without the form. Gate now also checks the resolved file path.
+- Path-prefix check on static files used startsWith(ROOT) (sibling dirs like pilotindia-clone-x would pass); now ROOT or ROOT+sep.
+- sitemap.xml / robots.txt built the origin from the Host header (host-header poisoning); now SITE_URL when set.
+- 15 old per-model office PDFs were not in the gate list (OLD_CATALOGUES); added. December 2026 Office catalogue added to QR_CATALOGUES.
+- 32 pages loaded Elementor scripts/PDFs from external pilotsprayguns.com (flagged domain); URLs re-pointed to same origin, 4 external PDF links -> local main catalogue.
+Frontend / scroll:
+- Phone carousel #pg-chain changed height every 3 s slide (621<->698 px), shoving everything below; pg-chain.js v9 / css v9 reserve the tallest slide on phones. Phone CLS on office/welding/spray/airless/power-tools 0.09 -> 0.003.
+- Phone /blogs: search+count bar wrapped differently after the web font loaded (50 -> 88 px), pushing the grid; stacked on <=640px (pi-blogs.css v6). CLS 0.031 -> 0.
+- Not fixed (low): legacy-series load CLS 0.02-0.036 (under 0.1), stats.wp.com Jetpack tracker on 195 pages, ~797 small phone tap targets, power-tools hero buttons still #model-hg-25, Elementor chunk 557/212 404.
+Not committed.
+
+## 2026-12-10 — Audit follow-ups: Jetpack tracker removed, phone tap targets
+- stats.wp.com (Jetpack stats) sat inside each page's delayed-script JSON ("jetpack-stats-js", escaped as https:\/\/stats.wp.com\/e-N.js) on 188 pages and really ran (seen on /about-us). Its src is now data:text/javascript, (empty). Backups: backups/jetpack-2026-12-10/. Verified: no stats.wp.com request, no JS errors.
+- Tap targets (phones, <=768px): footer list/legal/logo links min-height 44 (pi-footer2.css v5, all 278 pages), social 44x44, burger 36 -> 44 (pi-nav.css), carousel dots keep 8px look with transparent 18px/8px border (pg-chain.css v10), blog pills, contact button, home "all" link min-height 44. Small targets per page 20-25 -> 1-7. Left: footer short words are 38-41 px wide (44 high), carousel dots 24 px wide, TYPE 59 fan tiles 34x43, one inline text link.
+- Backups: backups/tap-2026-12-10/. pi-home.css v49 (index.html tag; tools/home.mjs has no tag). Phone CLS office/welding unchanged (0.0029). Not committed.
+- Seen, not fixed: /office and /welding still request pilotofficeproducts.com / pilotwelding.com (Elementor config URLs, sister domains).
+
 2026-12-10 (Amazon Coming soon, pg-product.js v47 / pg-product.css v45): every model page now shows the red Buy Now pill + "Available on amazon" logo; with no Amazon link both open a navy/gold "Coming soon" popup (Esc/backdrop/Close, Enquire Now link). Pages with an Amazon link unchanged. Backups: backups/pg-product-*-before-amazon-soon-2026-12-10.*. Uncommitted.
+
+## 2026-12-10 — WordPress / sister-domain references stripped from all pages
+- Why: /office loaded an Elementor bundle from https://pilotofficeproducts.com/wp-content/... (webpack public path = elementorFrontendConfig.urls.assets); /welding config pointed at pilotwelding.com. Same class of problem as the earlier pilotsprayguns.com fix.
+- Across 283 HTML files: elementorFrontendConfig urls -> same origin (ajaxurl empty, no wp-admin path), nonces emptied; all <meta name="generator"> (WordPress, Divi, Site Kit, Elementor) removed; speculationrules scripts removed; gtag "linker" cross-domain config removed; Jetpack _stq init scripts (jetpack-stats-js-before) removed; Gravatar author image removed from JSON-LD; Divi/EAEL config strings "../index.html/wp-content|wp-admin/..." -> ""; wp-includes sourceURL comments and inert #wp-admin-bar-* CSS rules removed (brace balance checked per file); one dead wp-content schema image -> /assets/img/favicon.png.
+- Left on purpose: pages/blogs.html data-s="pilotsprayguns.com" etc. (internal filter labels, no request); Elementor/Divi class names and wp-* CSS variables (styling hooks, not addresses).
+- Verified 15 pages: zero requests to any pilot*.com / wordpress / wp.com host, no JS errors, no 4xx. Only Google Tag Manager/Analytics, YouTube, Maps remain (content). Backups: backups/wp-strip-2026-12-10/. Not committed.
+
+## 2026-12-10 — Security review round 2 (server, admin, forms, content)
+Reviewed serve.mjs, security.mjs, auth.mjs, leads.mjs, visits.mjs, cls-fixes.mjs, admin/server.mjs, admin/admin.js rendering, own client JS (DOM-XSS sinks), npm audit (0 vulnerabilities), tools/security-scan.mjs (clean). Backups: backups/security-2026-12-10/.
+Fixed:
+- Signing keys: admin session and catalogue cookies were signed with a key derived from ADMIN_PASSWORD when SESSION_SECRET/LEAD_SECRET were unset; the catalogue cookie is given to every form filler, so the password could be guessed offline. New secrets.mjs: random 32-byte keys (env, else persisted in Postgres app_secrets / data/secrets.json). Session key still includes the password (password change logs everyone out). Side effect: existing admin sessions and 30-day catalogue cookies are invalid once, after deploy.
+- Logout revoked nothing server-side (a copied cookie lived 7 days): auth.mjs now keeps a revoked-signature list.
+- Open (password-less) admin: now answers only to loopback + localhost Host (blocks LAN and DNS-rebinding); production (Railway env / NODE_ENV / DB) without ADMIN_PASSWORD -> 503.
+- Host header was written into canonical/og:url/sitemap: siteOrigin() accepts only a plain host[:port]; startup warning when SITE_URL is unset in production (set it: only way to fully close sitemap/canonical poisoning).
+- Public files: *.md blocked (pilotindia-clone/BUILD_LOG.md and theme/README.md were downloadable); old office-products-ctlg.pdf put behind the form; CSV export also guards leading tab/CR; CSP gained form-action 'self'; ADMIN_PASSWORD < 12 chars warns.
+- 179 pages: dead WordPress comment form (#comment-wrap, posts to wp-comments-post.php) removed.
+Verified (curl + headless Chrome): gate holds for //, /./, double slash, %2e, upper-case; traversal 404; evil Host -> admin 403; old-derivation forged admin and lead cookies rejected; real login/logout/revoke OK; cross-origin admin POST 403; blog/home/contact no JS errors.
+
 2026-12-10 (Privacy Policy revamp, pi-legal.css v2 / pi-legal.js v2): /privacy-policy restyled to the site theme: dark rounded hero (orange glow + grid, italic DM Sans title, chips 24 sections / 16 min read / updated 24 Aug 2026 from the page own meta), paper ground, white section cards with ink number badges, sticky contents card with active-section highlight (phones: scrolling chip strip), dark contact card, reading-progress bar. Old yellow Divi title band hidden; old inline style removed; text untouched. Body overflow fix needed for sticky. Backup: backups/privacy-policy-before-revamp-2026-12-10.html. Terms page still old style. Uncommitted.
+
 2026-12-10 (Privacy hero redesign, pi-legal.css v3): hero is now split: breadcrumb, big title (POLICY orange), quick-jump pills (Information we collect / Your rights / Contact / Grievance redressal -> #pp-4/14/20/21), and an "At a glance" glass card with a line-art shield (24 sections / 16 min read / 24 Aug 2026 last updated; from the page meta). Entrance fade-up, shield tick draws in; phones stack with a 3-up stat row. Backups: backups/pi-legal-css-before-hero-2026-12-10.css, backups/privacy-policy-before-hero-2026-12-10.html. Uncommitted.
+
 2026-12-10 (Coming soon popup tweak, pg-product.js v48 / pg-product.css v46): removed the yellow "AMAZON" label; tighter spacing logo -> heading and a shorter card. Uncommitted.
+
 2026-12-10 (legal pages, pi-legal.css v5 / pi-legal.js v2): Privacy hero REVERTED to the first version (title + 3 chips; the split "At a glance" hero was dropped at the user request). Terms & Conditions page restyled the same way: dark hero (32 sections / 16 min read / Updated 24 Aug 2026), sticky contents card for 32 sections with active highlight, white section cards, dark contact card, progress bar; old inline style + yellow Divi title band removed, text untouched. CSS scoped via body:has(.pp-wrap) so one file serves both pages. Intro links orange. Backups: backups/privacy-policy-before-hero-2026-12-10.html, pi-legal-css-before-hero-2026-12-10.css. Uncommitted.

@@ -474,7 +474,7 @@ if (!html.includes('data-pi-js')) {
 
 if (!html.includes('assets/js/pi-home.js')) {
   const at = html.lastIndexOf('</body>');
-  html = html.slice(0, at) + '<script src="assets/js/pi-home.js?v=6" defer></script>\n' + html.slice(at);
+  html = html.slice(0, at) + '<script src="assets/js/pi-home.js?v=26" defer></script>\n' + html.slice(at);
 }
 
 fs.writeFileSync(FILE, html, 'utf8');

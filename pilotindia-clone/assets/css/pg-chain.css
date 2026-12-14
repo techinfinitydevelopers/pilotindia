@@ -291,5 +291,15 @@
 @media (max-width: 768px) {
   /* dots keep their 8px look; a transparent border makes the tap area 44px tall */
   .pg-chain__dots { gap: 0; margin-top: 12px; }
-  .pg-chain__dot { box-sizing: content-box; border: solid transparent; border-width: 18px 8px; background-clip: padding-box; }
+  .pg-chain__dot, .pg-chain__dot:hover, .pg-chain__dot.is-active { box-sizing: content-box; border: solid transparent; border-width: 18px 8px; background-clip: padding-box !important; border-radius: 12px / 22px; }   /* inner radius = outer - border = 4px: a round 8px dot, a pill when active */   /* 2026-12-14: !important, the state rules' background shorthand reset the clip and painted the whole 44px tap area */
+}
+
+/* 2026-12-14: data-fit="fill" (Welding carousel): the photo fills its whole frame, no letterbox bars. The user's welding photos are 2:3,
+   the frame is almost the same shape, so next to nothing is cropped. The small preview squares fill too. */
+.pg-chain .pg-chain__media[data-fit="fill"] { background: #111; }
+.pg-chain .pg-chain__media[data-fit="fill"] img { padding: 0 !important; object-fit: cover; object-position: center; }
+.pg-chain:has(.pg-chain__media[data-fit="fill"]) .pg-chain__pill { object-fit: cover !important; padding: 0 !important; }
+@media (max-width: 768px) {
+  /* on phones the frame is full width: give it a portrait shape so a portrait photo is not cut to a thin strip */
+  .pg-chain .pg-chain__media[data-fit="fill"] { height: auto; aspect-ratio: 4 / 5; }
 }

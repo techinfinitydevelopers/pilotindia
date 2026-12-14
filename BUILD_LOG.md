@@ -3121,6 +3121,7 @@ Fixed:
 - Public files: *.md blocked (pilotindia-clone/BUILD_LOG.md and theme/README.md were downloadable); old office-products-ctlg.pdf put behind the form; CSV export also guards leading tab/CR; CSP gained form-action 'self'; ADMIN_PASSWORD < 12 chars warns.
 - 179 pages: dead WordPress comment form (#comment-wrap, posts to wp-comments-post.php) removed.
 Verified (curl + headless Chrome): gate holds for //, /./, double slash, %2e, upper-case; traversal 404; evil Host -> admin 403; old-derivation forged admin and lead cookies rejected; real login/logout/revoke OK; cross-origin admin POST 403; blog/home/contact no JS errors.
+Not fixed (documented to user): no script-src CSP (inline scripts everywhere), form spam has no CAPTCHA (8/min/IP, 120/min site), X-Forwarded-For trust depends on Railway, logout is GET, 20 wrong passwords in 10 min pauses new-device logins, public product manuals/datasheets (73 PDFs) intentionally ungated. Not committed.
 
 2026-12-10 (Privacy Policy revamp, pi-legal.css v2 / pi-legal.js v2): /privacy-policy restyled to the site theme: dark rounded hero (orange glow + grid, italic DM Sans title, chips 24 sections / 16 min read / updated 24 Aug 2026 from the page own meta), paper ground, white section cards with ink number badges, sticky contents card with active-section highlight (phones: scrolling chip strip), dark contact card, reading-progress bar. Old yellow Divi title band hidden; old inline style removed; text untouched. Body overflow fix needed for sticky. Backup: backups/privacy-policy-before-revamp-2026-12-10.html. Terms page still old style. Uncommitted.
 
@@ -3129,3 +3130,45 @@ Verified (curl + headless Chrome): gate holds for //, /./, double slash, %2e, up
 2026-12-10 (Coming soon popup tweak, pg-product.js v48 / pg-product.css v46): removed the yellow "AMAZON" label; tighter spacing logo -> heading and a shorter card. Uncommitted.
 
 2026-12-10 (legal pages, pi-legal.css v5 / pi-legal.js v2): Privacy hero REVERTED to the first version (title + 3 chips; the split "At a glance" hero was dropped at the user request). Terms & Conditions page restyled the same way: dark hero (32 sections / 16 min read / Updated 24 Aug 2026), sticky contents card for 32 sections with active highlight, white section cards, dark contact card, progress bar; old inline style + yellow Divi title band removed, text untouched. CSS scoped via body:has(.pp-wrap) so one file serves both pages. Intro links orange. Backups: backups/privacy-policy-before-hero-2026-12-10.html, pi-legal-css-before-hero-2026-12-10.css. Uncommitted.
+
+### 2026-12-11 Collection hero banner fit
+- pg-hero-coll.css (.pg-banner): size changed from max(100%, vis*2.374) cover to height = visible hero height (--pg-hero-vis-h), right-anchored; added left-edge #0a0a0a fade layer sized to the photo; bottom fade 140px -> 36px. Tag v27 -> v28 on 5 pages (4 index.html + pages/power-tools.html).
+- Verified at 1366x650, 1440x900, 1920x1080 on all 5 pages: whole product visible, no seam. Phones (<768px) untouched. Not committed.
+
+## 2026-12-11 — Product Spec design mock-ups (no site change)
+- Request: show the technical data of every product page like the reference "Product Spec" tile card. Mock-ups only.
+- Made by loading the live /evolution-series/hvlp-06 page in headless Chrome, replacing the Features + Technical Data block in the browser and screenshotting (nothing on the site or on disk changed). Output: mockups/product-spec/ (option-1/2/3 desktop + phone, phones-compare.png; script kept as _make-mockups.mjs.txt).
+- Option 1: full-width outlined "Product Spec" card (title notched into the border) 5 x 2 tiles under the hero, Features below as a 5-across row. Option 2: Features list left, Spec card right (2 x 5 tiles). Option 3: full-bleed navy band, gold icons, code + datasheet button, Features below.
+- Waiting on the user's choice before touching pg-product.js / pg-product.css. Not committed.
+
+### 2026-12-11 Trust scene on power-tools model pages
+- Cause: pg-count section (data-pg-count) was not in the pg-view-model hide list; page was 9346px tall with it. Added `body.pg-view-model section.pg-count` to pg-product.css (v47, tag bumped on pages/power-tools.html). Model pages now ~3560px and end at footer.
+- Audit: data-pg-count / pg-why exist only in airless, office, spray-guns, welding index.html and pages/power-tools.html; no other page has it. Not committed.
+
+## 2026-12-11 — Technical Data card + Features on every product page (option 1)
+- User picked option 1 of the mock-ups, asked for better (not "copied") icons for Features and spec tiles, and the title "Technical Data" (not "Product Spec"). Backups: backups/techdata-2026-12-11/ (pg-product.js v48, pg-product.css v46).
+- pg-product.js v52 / pg-product.css v48 (tags on the 16 pages that load them): the right-hand "Spec sheet" aside is gone. Technical Data is now a full-width card (fieldset + legend, so the title is a real notch in the border) of icon tiles right under the hero: columns chosen per count (5/4/3 across, fewest empty tiles), 2 on phones. Title = label minus unit, value = value + unit ("200 mm (8 in)").
+- Own two-tone icon set (48 grid, .m outline / .a orange accent / .f soft fill), 37 icons, embedded in pg-product.js (DUO). specKey()/featKey() map label / feature text to an icon by keyword (e.g. tag, weight, box, bolt, plug, gauge, nozzle, fan, distance, drop, compressor, slot, sheets, lock, shield, speaker, thermo, ...); fallback sliders (spec) / check (feature). Features = cream cards with a white icon chip + number, 5/4/3 across.
+- Pages with a multi-column data TABLE instead of rows (10 products: gas torches, regulators, pressure feed tanks, electro-hydraulic, pneumatic airless) keep their table under the "Technical Data" heading; there is no tile card for them.
+- Verified on all 64 model pages at 1440 and 390 px: 0 JS errors, 0 horizontal overflow; no spec falls back to the default icon. Not committed.
+
+## 2026-12-11 — Areas of application: photos instead of flat gold-circle icons
+- The 10 flat icons (paper shredders: Paper, Credit Card, CDs, Staples, U-Pins; currency counters/sorters: Corporate & Commercial Offices, Banking & Financial, Government Financial, Religious Establishments, Transport & Logistics, plus their -12 copies) replaced by generated photos (Higgsfield, GPT Image 2.6, user's account, 30 images ~37.5 credits over 3 rounds).
+- Rounds: v1 text-only (glossy), v2 with 4 site application photos as style references (still too "AI"), v3 realistic (DSLR / natural light / muted colours / film grain) = LIVE. All rounds kept in mockups/area-photos/ (v1-text, v2-ref, v3-real, compare*.png).
+- Files: pilotindia-clone/assets/img/areas/<name>.png (1024 px PNG, kept as delivered, not recompressed). pg-product.js v55: AREA_GEN list in hdArea() maps the old icon names (and -12) to areas/<name>.png?v=3; round-icon layout switched off so they use the same rectangle tiles as every other page; long names get extra row space (pgp-areas--long). pg-product.css v50: no sharpen filter on these photos.
+- Verified /paper-shredders/pilot-26, /currency-counters/c-10-uv-mg, /currency-sorters/pilot-2101 at 1440 and 390: photos load (1024 px), no JS errors. Not committed.
+
+## 2026-12-14 — Welding + Office carousels: new photos (welding: star watermark removed)
+- Office page carousel (office/index.html, pg-chain): slide 1 = office-carousel-shredder.webp, slide 2 = office-carousel-counter.webp (byte-identical copies of the user's files). Backup backups/office-carousel-2026-12-14/.
+- Welding page carousel (welding/index.html, pg-chain): 3 user photos replace pilot-gt-18.png / gct-07-gas-cutting.png / pilot-single-stage-regulator.png as welding-carousel-torch / -cutting / -regulator.webp (832 x 1248, saved LOSSLESS, 450-865 KB each). Backup backups/welding-carousel-2026-12-14/.
+- The Gemini 4-point star watermark (bottom right, ~48 px at x 712 y 1128) was removed before use: slides 1 and 3 = exemplar fill (best-matching nearby texture found by ring SSD, Poisson-blended with cv2.seamlessClone), slide 2 (star sits on a plate edge) = Telea inpaint plus grain. Verified at 100 % crop; carousel shows all 3 slides at 1440 and 390, no new JS errors (the old "Loading chunk 557" Elementor error is pre-existing). Not committed.
+
+## 2026-12-14 — Welding carousel: photos fill their frame (no black bars) + dot fix
+- Black bars came from pg-chain.css "pictures shown whole" (object-fit: contain on a #111 frame). New mode data-fit="fill" (pg-chain.css v13): padding 0, object-fit: cover, the small preview squares fill too; phones get a 4:5 frame so a portrait photo is not cut to a strip. Only the 3 media frames of welding/index.html use it (data-fit="cover" -> "fill"); spray-guns, power-tools, airless, office are unchanged. The user's welding photos are 2:3 and the frame is 312 x 472, so almost nothing is cropped.
+- Backups: backups/welding-fill-2026-12-14/ (pg-chain.css v10, welding/index.html).
+- Regression found and fixed in the same pass: my 2026-12-10 phone tap-target CSS made the active carousel dot paint as a 54 x 44 blob (state rules' background shorthand reset background-clip) and inactive dots square. Now background-clip: padding-box !important and border-radius 12px / 22px (inner radius 4px): round dots, pill when active. Affects all 5 pages that use pg-chain (office, welding, spray-guns, airless, power-tools); tags bumped to v13. Not committed.
+
+## 2026-12-14 — Spray guns carousel: 3 new photos, watermark removed, filled frame
+- spray-guns/index.html (pg-chain): slide 1 Legacy "Built for Professionals" = spray-carousel-type59.webp (TYPE-59 gun), slide 2 Airbrush = spray-carousel-airbrush.webp (AB-12 pro), slide 3 Evolution "Advanced Control" = spray-carousel-airgun.webp (Pilot Power air blow gun, replaces untitled-design-v2.png). Old images stay in assets/img/ (not deleted). Backup backups/spray-carousel-2026-12-14/.
+- 832 x 1248 lossless webp (412-622 KB). Gemini star watermark (bottom right, x 712 y 1128) removed first: Telea inpaint + borrowed grain on 1 and 2, plain Telea on 3 (the texture/exemplar fill put a ghost on the near-black corner of photo 1 and a crease on photo 2, so it was not used). Corner crops brightened 2.2x show no patch.
+- data-fit="cover" -> "fill" on the 3 media frames (pg-chain.css v13 fill mode, see the welding entry): no black bars, photo fills the 312 x 472 frame (4:5 on phones) with almost no crop; thumbnails fill too. Verified 1440 and 390, no JS errors. Not committed.

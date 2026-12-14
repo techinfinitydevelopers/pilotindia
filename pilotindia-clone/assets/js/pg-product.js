@@ -76,9 +76,14 @@
       'industrial-painting-300x300.png': 'industrial-painting-04.png', 'service-stations-v3.png': 'service-stations.png' };
     /* AI-upscaled copies (Real-ESRGAN x4, assets/img/hd/<name>.jpg) of the soft 90-400 px application photos; originals untouched */
     var AREA_AI = '2,3,4,artistry,automobile,automobiles,beverages,brazing,carpet-industry,chemicals,cutting,design-fashion-studios,disinfection-sanitization,electrical-equipment,fabrication,flooring-and-roof-coatings,food-decoration,furniture-1,furniture,garages-v2,garages,glass-industry,grouting-chemicals,handicrafts,heating,hg-25-1,hg-25-2,hg-25-3,hg-25-4,industrial-painting,industrial,infrastructure,insecticides,laboratory,laundry-dry-cleaners,makeup-body-art-tanning,marine-v2,marine,paint-protective-coatings,peb-industrial-structural-fabrication,pharmaceuticals-300x300,photo-studio,photographers,pipe-other-protective-coating,preservatives,process-control,purging,putty-airless-plasters,railway,railways,road-marking-and-curb-coatings,sculpture-1,sculpture-2,ship-building,ship-painting,sports,textile,walls,water-proofing-materials,welding,wood-ceramic-leather,wrought-iron-furniture'.split(',');
+    var AREA_GEN = ['paper', 'credit-card', 'cds', 'staples', 'u-pins', 'corporate-commercial-offices', 'banking-financial-institutions', 'government-financial-institutions', 'religious-establishments', 'transport-logistics'];
     function hdArea(u) {
       var n = u.split('/').pop(), dir = u.slice(0, u.length - n.length), stem = n.replace(/.[^.]+$/, '');
       if (AREA_HD[n]) return dir + AREA_HD[n];
+      /* 2026-12-11: the flat gold-circle icons (paper shredders, currency counters / sorters) are replaced by photo-style pictures in assets/img/areas/,
+         generated to match the other application photos; the "-12" copies use the same picture */
+      var gen = stem.replace(/-12$/, '');
+      if (AREA_GEN.indexOf(gen) > -1) return dir + 'areas/' + gen + '.png?v=3';   // v3 = realistic set (2026-12-11)
       return AREA_AI.indexOf(stem) > -1 ? dir + 'hd/' + stem + '.jpg' : u;
     }
     function areasOf(sec) {
@@ -231,6 +236,97 @@
       return 'dot';
     }
 
+    /* ---- 2026-12-11: Technical Data tiles + Features cards share one two-tone icon set (48 x 48): .m outline, .a orange accent, .f soft fill ---- */
+    var DUO = {
+  tag: '<path class="f" d="M8 8h14l18 18-14 14L8 22z"/><path class="m" d="M8 8h14l18 18-14 14L8 22z"/><circle class="a" cx="15" cy="15" r="3"/>',
+  weight: '<path class="f" d="M10 41h28l-4.5-22h-19z"/><path class="m" d="M10 41h28l-4.5-22h-19z"/><path class="m" d="M19 19a5 5 0 0 1 10 0"/><path class="a" d="M18 31a6 6 0 0 1 12 0"/><path class="a" d="M24 31l2.5-3.5"/>',
+  box: '<path class="f" d="M24 6l16 8-16 8-16-8z"/><path class="m" d="M24 6l16 8v19l-16 9-16-9V14z"/><path class="m" d="M8 14l16 8 16-8"/><path class="a" d="M24 22v20"/>',
+  bolt: '<path class="f" d="M27 5L10 27h12l-2 16 18-23H26z"/><path class="m" d="M27 5L10 27h12l-2 16 18-23H26z"/><path class="a" d="M38 9l3-3M41 17h4M7 13H3"/>',
+  plug: '<path class="f" d="M11 17h26v7a13 13 0 0 1-26 0z"/><path class="m" d="M11 17h26v7a13 13 0 0 1-26 0z"/><path class="m" d="M18 6v11M30 6v11"/><path class="a" d="M24 37v7"/>',
+  wave: '<path class="m" d="M6 8v32h36"/><path class="a" d="M10 28c3-13 7-13 10 0s7 13 10 0 5-9 8-5"/>',
+  shield: '<path class="f" d="M24 5l16 5.5V23c0 10-7 17-16 21C15 40 8 33 8 23V10.5z"/><path class="m" d="M24 5l16 5.5V23c0 10-7 17-16 21C15 40 8 33 8 23V10.5z"/><path class="a" d="M16.5 24l5.5 5.5 10-11"/>',
+  lock: '<path class="f" d="M11 21h26v19H11z"/><rect class="m" x="11" y="21" width="26" height="19" rx="4"/><path class="m" d="M17 21v-5a7 7 0 0 1 14 0v5"/><path class="a" d="M24 28v6"/>',
+  speaker: '<path class="f" d="M7 18h8l11-9v30l-11-9H7z"/><path class="m" d="M7 18h8l11-9v30l-11-9H7z"/><path class="a" d="M32 18a9 9 0 0 1 0 12M37 12a17 17 0 0 1 0 24"/>',
+  speed: '<path class="f" d="M6 35a18 18 0 1 1 36 0z"/><path class="m" d="M6 35a18 18 0 1 1 36 0"/><path class="m" d="M12 22l3 2M24 12v4M36 22l-3 2"/><path class="a" d="M24 35l9-12"/><circle class="a" cx="24" cy="35" r="2.5"/>',
+  gauge: '<circle class="f" cx="24" cy="22" r="16"/><circle class="m" cx="24" cy="22" r="16"/><path class="m" d="M12 22h3M33 22h3M24 10v3M15.5 13.5l2 2M32.5 13.5l-2 2"/><path class="a" d="M24 22l8-8"/><circle class="a" cx="24" cy="22" r="2.2"/><path class="m" d="M24 38v6M19 44h10"/>',
+  thermo: '<path class="f" d="M20 29V10a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path class="m" d="M20 29V10a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path class="a" d="M24 16v17"/><circle class="a" cx="24" cy="35" r="2.6"/>',
+  cup: '<path class="f" d="M8 8h32l-4.5 19h-23z"/><path class="m" d="M8 8h32l-4.5 19h-23z"/><path class="m" d="M24 27v6"/><path class="a" d="M11 17h26"/><path class="a" d="M24 36c-2 2.6-3 4-3 5.4a3 3 0 0 0 6 0c0-1.4-1-2.8-3-5.4z"/>',
+  jar: '<path class="f" d="M12 26h24v10a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path class="m" d="M12 12a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path class="a" d="M12 26c4-3 8 3 12 0s8 3 12 0"/><path class="m" d="M17 8v4h14V8"/>',
+  wind: '<path class="m" d="M6 16h22a5 5 0 1 0-5-5"/><path class="m" d="M6 33h25a5 5 0 1 1-5 5"/><path class="a" d="M6 24.5h31a4.5 4.5 0 1 0-4.5-4.5"/><circle class="f" cx="39" cy="31" r="2.5"/>',
+  nozzle: '<path class="f" d="M6 17h9l8 5v4l-8 5H6z"/><path class="m" d="M6 17h9l8 5v4l-8 5H6z"/><path class="m" d="M11 17v14"/><path class="a" d="M28 24h14M28 19l12-7M28 29l12 7"/>',
+  fan: '<path class="f" d="M10 24L40 9v30z"/><path class="m" d="M5 24h5"/><path class="a" d="M10 24L40 9M10 24l30 15M10 24h30"/><path class="m" d="M44 6v36M41 9l3-3 3 3M41 39l3 3 3-3"/>',
+  distance: '<path class="f" d="M5 15h9v18H5z"/><path class="m" d="M5 15h9v18H5z"/><path class="m" d="M41 9v30"/><path class="a" d="M19 24h17M23 20l-4 4 4 4M32 20l4 4-4 4"/>',
+  drop: '<path class="f" d="M24 5c7.5 9 11.5 14.5 11.5 21a11.5 11.5 0 0 1-23 0C12.5 19.500 16.500 14 24 5z"/><path class="m" d="M24 5c7.5 9 11.5 14.5 11.5 21a11.5 11.5 0 0 1-23 0C12.5 19.500 16.500 14 24 5z"/><path class="a" d="M17.500 28a6.500 6.500 0 0 0 6.500 6.500"/>',
+  compressor: '<path class="f" d="M7 25h34a0 0 0 0 1 0 0v7a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z"/><rect class="m" x="6" y="23" width="36" height="15" rx="7.500"/><path class="m" d="M14 38v5M34 38v5M15 23v-6h11v6"/><circle class="a" cx="35" cy="15" r="4.500"/><path class="a" d="M35 15l2-2"/>',
+  slot: '<path class="f" d="M5 28h38v10H5z"/><rect class="m" x="5" y="28" width="38" height="10" rx="3"/><path class="a" d="M16 6h16v22H16z"/><path class="m" d="M10 33h28"/>',
+  sheets: '<path class="f" d="M14 10h22v30H14z"/><path class="m" d="M14 10h22v30H14z"/><path class="a" d="M9 15v27h22"/><path class="m" d="M20 19h10M20 25h10M20 31h6"/>',
+  eye: '<path class="f" d="M4 24c6-10 12-15 20-15s14 5 20 15c-6 10-12 15-20 15S10 34 4 24z"/><path class="m" d="M4 24c6-10 12-15 20-15s14 5 20 15c-6 10-12 15-20 15S10 34 4 24z"/><circle class="a" cx="24" cy="24" r="6"/><circle class="m" cx="24" cy="24" r="1.500"/>',
+  clock: '<circle class="f" cx="24" cy="24" r="17"/><circle class="m" cx="24" cy="24" r="17"/><path class="a" d="M24 13v11l7 4"/><path class="m" d="M24 7v2M41 24h-2M24 41v-2M7 24h2"/>',
+  screen: '<path class="f" d="M6 9h36v24H6z"/><rect class="m" x="6" y="9" width="36" height="24" rx="3.500"/><path class="m" d="M17 41h14M24 33v8"/><path class="a" d="M12 27l6-7 5 4 8-9"/>',
+  note: '<path class="f" d="M5 13h38v22H5z"/><rect class="m" x="5" y="13" width="38" height="22" rx="3"/><circle class="a" cx="24" cy="24" r="5.500"/><path class="m" d="M10 19h4M34 29h4"/>',
+  hash: '<path class="m" d="M20 8l-4 32M33 8l-4 32"/><path class="a" d="M7 19h35M6 30h35"/>',
+  chip: '<path class="f" d="M14 14h20v20H14z"/><rect class="m" x="14" y="14" width="20" height="20" rx="3"/><path class="m" d="M20 7v7M28 7v7M20 34v7M28 34v7M7 20h7M7 28h7M34 20h7M34 28h7"/><rect class="a" x="20" y="20" width="8" height="8" rx="1.500"/>',
+  sliders: '<path class="m" d="M7 13h34M7 24h34M7 35h34"/><circle class="f" cx="16" cy="13" r="4.500"/><circle class="a" cx="16" cy="13" r="4.500"/><circle class="f" cx="31" cy="24" r="4.500"/><circle class="a" cx="31" cy="24" r="4.500"/><circle class="f" cx="20" cy="35" r="4.500"/><circle class="a" cx="20" cy="35" r="4.500"/>',
+  /* features only */
+  feather: '<path class="f" d="M38 7C25 7 12 15 12 30l-5 11 6-2c15 0 23-12 25-32z"/><path class="m" d="M38 7C25 7 12 15 12 30l-5 11 6-2c15 0 23-12 25-32z"/><path class="a" d="M7 41L30 17M20 27h10"/>',
+  hand: '<path class="f" d="M17 24V12a3 3 0 0 1 6 0v11l1-13a3 3 0 0 1 6 0v14l1-9a3 3 0 0 1 6 0v14c0 10-5 17-14 17-6 0-10-3-13-8l-4-8a3 3 0 0 1 5-3l4 5z"/><path class="m" d="M17 24V12a3 3 0 0 1 6 0v11M24 10a3 3 0 0 1 6 0v14M31 15a3 3 0 0 1 6 0v14c0 10-5 17-14 17-6 0-10-3-13-8l-4-8a3 3 0 0 1 5-3l4 5"/>',
+  dial: '<circle class="f" cx="24" cy="24" r="16"/><circle class="m" cx="24" cy="24" r="16"/><path class="m" d="M10 30l3-1.500M10 18l3 1.500M16 9l1.500 3M32 9l-1.500 3M38 18l-3 1.500"/><path class="a" d="M24 24l7-8"/><circle class="a" cx="24" cy="24" r="2.800"/>',
+  target: '<circle class="f" cx="22" cy="26" r="16"/><circle class="m" cx="22" cy="26" r="16"/><circle class="m" cx="22" cy="26" r="8.500"/><circle class="a" cx="22" cy="26" r="2.500"/><path class="a" d="M23 25l15-15M32 8h8v8"/>',
+  hex: '<path class="f" d="M24 5l16 9v20l-16 9-16-9V14z"/><path class="m" d="M24 5l16 9v20l-16 9-16-9V14z"/><circle class="a" cx="24" cy="24" r="6.500"/>',
+  filter: '<path class="f" d="M6 9h36L28 26v13l-8 4V26z"/><path class="m" d="M6 9h36L28 26v13l-8 4V26z"/><path class="a" d="M15 16h18"/>',
+  expand: '<path class="f" d="M13 13h22v22H13z"/><rect class="m" x="13" y="13" width="22" height="22" rx="2"/><path class="a" d="M6 17V6h11M42 17V6H31M6 31v11h11M42 31v11H31"/>',
+  link: '<path class="f" d="M20 28a8 8 0 0 1 0-12l5-5a8 8 0 0 1 12 12l-3 3z"/><path class="m" d="M20 28a8 8 0 0 1 0-12l5-5a8 8 0 0 1 12 12l-3 3"/><path class="a" d="M28 20a8 8 0 0 1 0 12l-5 5a8 8 0 0 1-12-12l3-3"/>',
+  gear: '<circle class="m" cx="24" cy="24" r="15.500" stroke-width="5" stroke-dasharray="4.870 4.870"/><circle class="f" cx="24" cy="24" r="13"/><circle class="m" cx="24" cy="24" r="13"/><circle class="a" cx="24" cy="24" r="5"/>',
+  bell: '<path class="f" d="M24 6a10 10 0 0 0-10 10v8l-4 6h28l-4-6v-8A10 10 0 0 0 24 6z"/><path class="m" d="M24 6a10 10 0 0 0-10 10v8l-4 6h28l-4-6v-8A10 10 0 0 0 24 6z"/><path class="a" d="M19 37a5 5 0 0 0 10 0"/>',
+  scan: '<path class="f" d="M12 14h24v20H12z"/><path class="m" d="M6 16V6h10M32 6h10v10M42 32v10H32M16 42H6V32"/><path class="a" d="M10 24h28"/>',
+  sparkle: '<path class="f" d="M21 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="m" d="M21 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="a" d="M38 6v8M34 10h8M37 32v6M34 35h6"/>',
+  cart: '<path class="f" d="M13 14h30l-4 16H17z"/><path class="m" d="M5 7h6l5 25h24"/><path class="m" d="M13 14h30l-4 16"/><circle class="a" cx="19" cy="39" r="3"/><circle class="a" cx="35" cy="39" r="3"/>',
+  seal: '<path class="f" d="M24 5c7.500 9 11.500 14.500 11.500 21a11.500 11.500 0 0 1-23 0C12.500 19.500 16.500 14 24 5z"/><path class="m" d="M24 5c7.500 9 11.500 14.500 11.500 21a11.500 11.500 0 0 1-23 0C12.500 19.500 16.500 14 24 5z"/><path class="a" d="M18 26l5 5 8-9"/>',
+  brush: '<path class="f" d="M34 5l9 9-19 19-9-9z"/><path class="m" d="M34 5l9 9-19 19-9-9z"/><path class="a" d="M15 24c-6 0-8 4-8 8a8 8 0 0 0 10 9c5 0 8-4 7-9"/>',
+  star: '<path class="f" d="M24 5l5.500 12 13 1.500-9.700 9 2.700 12.800L24 33l-11.500 7.300 2.700-12.800-9.700-9 13-1.500z"/><path class="m" d="M24 5l5.500 12 13 1.500-9.700 9 2.700 12.800L24 33l-11.500 7.300 2.700-12.800-9.700-9 13-1.500z"/><circle class="a" cx="24" cy="24" r="2.500"/>',
+  check: '<circle class="f" cx="24" cy="24" r="17"/><circle class="m" cx="24" cy="24" r="17"/><path class="a" d="M15.500 24.500l6 6 11-12"/>'
+};
+    function duo(k) { return '<svg class="pgp-duo" viewBox="0 0 48 48" aria-hidden="true">' + (DUO[k] || DUO.sliders) + '</svg>'; }
+    var SPEC_KEYS = [
+      [/^(code|model)/, 'tag'], [/sheet|document/, 'sheets'], [/dimension|height|depth/, 'box'], [/weight|\bkg\b|gms/, 'weight'],
+      [/compressor/, 'compressor'], [/air consumption|air flow|air output/, 'wind'], [/pressure|\bbar\b/, 'gauge'],
+      [/nozzle|orifice|^for (oils|thin|primers|general|medium)|\btips?\b/, 'nozzle'], [/pattern/, 'fan'], [/distance/, 'distance'],
+      [/rating/, 'clock'], [/speed|rpm/, 'speed'], [/cup/, 'cup'], [/capacity|hopper|pocket|volume|tank|litre/, 'jar'],
+      [/output|flow|delivery|discharge|material/, 'drop'], [/sound|noise|\bdb\b/, 'speaker'], [/temperature|heat/, 'thermo'],
+      [/connection|supply|source/, 'plug'], [/voltage|\bvolts?\b|power|watt|motor|\bkw\b|electrical/, 'bolt'], [/frequency|\bhz\b/, 'wave'],
+      [/security/, 'lock'], [/warranty/, 'shield'], [/photocell|sensor/, 'eye'], [/display|\bled\b|lcd|screen/, 'screen'],
+      [/mechanism|interface|switch/, 'chip'], [/currency|notes?\b|\bbill/, 'note'], [/count/, 'hash'], [/feed|shred|opening|width/, 'slot']
+    ];
+    function specKey(l) { l = String(l).toLowerCase(); for (var i = 0; i < SPEC_KEYS.length; i++) if (SPEC_KEYS[i][0].test(l)) return SPEC_KEYS[i][1]; return 'sliders'; }
+    var FEAT_KEYS = [
+      [/gauge/, 'gauge'], [/sound|speaker/, 'speaker'], [/alarm|notification|voice|alert/, 'bell'], [/grip|handle|comfort|balanc|trigger/, 'hand'],
+      [/light|sleek/, 'feather'], [/shading|blending|artistic|stencil|colou?r|\bink|dye|paint/, 'brush'], [/compatib|adapt/, 'link'], [/\bcup\b|tank/, 'cup'],
+      [/control|adjust|spread|needle|setting|potentiometer/, 'dial'], [/\bair\b|\bcap\b|nozzle|blower|cfm|airflow/, 'wind'], [/speed|rpm|production|\bfast\b/, 'speed'],
+      [/pump|motor|hydraulic|piston/, 'gear'], [/\bcart\b|transport|trolley|wheel/, 'cart'], [/plug|power supply|230v|\bport\b|connect/, 'plug'],
+      [/protection|overheat|safety/, 'shield'], [/temperature|°c/, 'thermo'], [/voltage|\d+w\b|current|watt/, 'bolt'], [/leak|seal/, 'seal'], [/filter|mesh/, 'filter'], [/screen|display|lcd|tft|\bled\b/, 'screen'], [/detect|sensor|\buv\b|infrared|fake/, 'scan'],
+      [/steel|brass|forged|metal|durable|construction|tungsten|valve|pin\b|bonn?et|body|diaphragm|spring|sturdy|robust|machined|component/, 'hex'],
+      [/surface|coverage|large|area/, 'expand'], [/efficien|transfer|wastage|accura|precis|atomiz/, 'target'], [/clean|easy|maintenance|quick|software|updat|rust/, 'sparkle'],
+      [/iconic|design|perform|quality/, 'star'], [/count|value|mix|denomination/, 'hash']
+    ];
+    function featKey(t) { t = String(t).toLowerCase(); for (var i = 0; i < FEAT_KEYS.length; i++) if (FEAT_KEYS[i][0].test(t)) return FEAT_KEYS[i][1]; return 'check'; }
+    /* columns: the count that leaves the fewest empty tiles in the last row (5, 4 or 3 across; 2 and 1 for tiny lists) */
+    function tdCols(n, max) {
+      if (n < 3) return Math.max(1, n);
+      var best = 3, gap = 99;
+      [5, 4, 3].forEach(function (c) { if (c > (max || 5) || n < c) return; var g = (c - n % c) % c; if (g < gap) { gap = g; best = c; } });
+      return best;
+    }
+    /* "Fluid nozzle orifice dia. (mm)" -> title "Fluid nozzle orifice dia.", value "1.0 mm" */
+    function specParts(label, val) {
+      var s = String(label).replace(/(?:\s*[-–*])+\s*$/, '').replace(/\s+/g, ' ').trim(), unit = '', m;
+      if ((m = s.match(/^(.*?)\s*mm\s*\(inch\)?$/i))) { s = m[1]; unit = 'mm (inch)'; }
+      else if ((m = s.match(/^(.*?)\s*\(([^()]{1,24})\)$/))) { s = m[1].trim(); unit = m[2].trim(); }
+      var v = String(val == null ? '' : val).trim();
+      if (unit === 'mm (inch)' && (m = v.match(/^(\d+(?:\.\d+)?)\s*\(\s*(\d+(?:\.\d+)?)\s*\)$/))) { v = m[1] + ' mm (' + m[2] + ' in)'; unit = ''; }   // "200(8)" -> "200 mm (8 in)"
+      if (unit && v && v.toLowerCase().indexOf(unit.toLowerCase()) < 0) v += ' ' + unit;
+      return { name: s, value: v };
+    }
+
     /* ---- the page ---- */
     var prev = cards[idx - 1], next = cards[idx + 1];
     var rel = []; for (var k = 1; k < cards.length && rel.length < 3; k++) rel.push(cards[(idx + k) % cards.length]);
@@ -259,10 +355,10 @@
     if (LEAN && areas.length) {                                           // TYPE 59 N: buttons, then the application cards, in the hero
       /* circular artwork (currency counters, sorters, paper shredders): shown as plain circles, no rectangular tile around them */
       var ROUNDIMG = /\/(paper|credit-card|cds|staples|u-pins|corporate-commercial-offices|banking-financial-institutions|government-financial-institutions|religious-establishments|transport-logistics)(-12)?\.png/;
-      var roundAreas = areas.every(function (a) { return a.img && ROUNDIMG.test(a.img); });
+      var roundAreas = false && areas.every(function (a) { return a.img && ROUNDIMG.test(a.img); });   // 2026-12-11: those icons are photos now (AREA_GEN), shown in the same rectangle tiles as every other page
       /* 2026-12-07: display-only sharpening for the soft 400px application photos (files untouched) */
       h += '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pgpSharp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></svg>';
-      h += '<div class="pgp-heroareas"><span class="pgp-label">Areas of application</span><ul class="pgp-areas' + (roundAreas ? ' pgp-areas--round' : '') + '">';
+      h += '<div class="pgp-heroareas"><span class="pgp-label">Areas of application</span><ul class="pgp-areas' + (roundAreas ? ' pgp-areas--round' : '') + (areas.some(function (a) { return String(a.t).length > 18; }) ? ' pgp-areas--long' : '') + '">';
       areas.forEach(function (a) { h += '<li>' + (a.img ? '<img src="' + esc(a.img) + '" alt="" width="64" height="64" decoding="async">' : '') + '<span>' + esc(a.t) + '</span></li>'; });
       h += '</ul></div>';
     }
@@ -287,8 +383,17 @@
     h += '</div></section>';
 
     // no spec sheet -> no side panel (the buttons are in the hero); no features/video -> no main column (the spec sheet runs full width)
-    var mainHas = !!(feats.length || vids.length), solo = !specs.length || !mainHas || GROUPED;
+    var mainHas = !!(feats.length || vids.length), solo = true;           // 2026-12-11: the spec card is no longer a side column, so the body is always one column
     var mxs = GROUPED ? [] : tablesOf(cur);
+    /* 2026-12-11: Technical Data as a full-width card of icon tiles, right under the hero (the old right-hand "Spec sheet" panel is gone) */
+    if (specs.length && !GROUPED) {
+      h += '<section class="pgp-td" aria-label="Technical data"><fieldset class="pgp-td__card"><legend class="pgp-td__title">Technical Data</legend><ul class="pgp-td__grid pgp-td__grid--c' + tdCols(specs.length) + '">';
+      specs.forEach(function (r) {
+        var sp = specParts(r[0], r[1]);
+        h += '<li class="pgp-td__tile"><span class="pgp-td__ic">' + duo(specKey(r[0])) + '</span><b>' + esc(sp.name) + '</b><span class="pgp-td__v">' + esc(sp.value) + '</span></li>';
+      });
+      h += '</ul></fieldset></section>';
+    }
     if (GROUPED && specs.length) {
       var GR = [['Size & capacity', 'scale', /capacity|weight|dimension|size|volume|height|length|tank|cup/i], ['Performance', 'target', /output|speed|flow|pattern|orifice|nozzle|distance|sheet|cut|mechanism|display|type/i], ['Power & air', 'zap', /pressure|air|compressor|power|volt|consum|source|hp|watt|motor/i]];
       var buckets = GR.map(function () { return []; }), more = [], idRows = [];
@@ -312,8 +417,9 @@
     }
     h += '<div class="pgp-body' + (solo ? ' pgp-body--solo' : '') + '">' + (mainHas ? '<main class="pgp-main">' : '');
     if (feats.length) {
-      h += '<h2 class="pgp-h2">Features</h2><ul class="pgp-feats' + (feats.length === 4 ? ' pgp-feats--4' : '') + '">';
-      feats.forEach(function (t) { h += '<li><span class="pgp-feats__ic">' + ic(featIcon(t)) + '</span><span>' + esc(t) + '</span></li>'; });
+      var fc = feats.length <= 5 ? tdCols(feats.length) : tdCols(feats.length, 4);
+      h += '<h2 class="pgp-h2">Features</h2><ul class="pgp-fe pgp-fe--c' + fc + '">';
+      feats.forEach(function (t, i) { h += '<li><span class="pgp-fe__ic">' + duo(featKey(t)) + '</span><span class="pgp-fe__tx">' + esc(t) + '</span><span class="pgp-fe__n">' + (i < 9 ? '0' : '') + (i + 1) + '</span></li>'; });
       h += '</ul>';
     }
     if (areas.length && !LEAN) {
@@ -334,15 +440,13 @@
     });
     if (vids.length) h += '<section class="pgp-vid"><h2 class="pgp-h2">Product Video</h2><div class="pgp-vid__box"></div></section>';
     if (mainHas) h += '</main>';
-    if (specs.length && !GROUPED) h += '<aside class="pgp-spec" aria-label="Technical data"><div class="pgp-spec__hd"><span class="pgp-spec__ic">' + ic('clip') + '</span><div><small>' + (specs.length ? 'Spec sheet' : 'Interested?') + '</small><b>' + (specs.length ? 'Technical Data' : 'Get this product') + '</b></div></div>' + (specs.length ? '<dl>' : '');
-    if (!GROUPED) specs.forEach(function (r) { h += '<div><dt>' + ic(specIcon(r[0]), 'pgp-i pgp-i--sm') + '<span>' + esc(r[0]) + '</span></dt><dd>' + esc(r[1]) + '</dd></div>'; });
-    if (!GROUPED) h += (specs.length ? '</dl>' : '');
+    /* 2026-12-11: old side "Spec sheet" aside removed; see the .pgp-td section above */
     if (!LEAN) {
       h += '<div class="pgp-spec__ft">';
       if (catHref) h += '<a class="pgp-btn pgp-btn--dark" href="' + esc(catHref) + '"><span class="pgp-btn__ic">' + ic('dl') + '</span>Download Catalogue<em>PDF</em></a>';
       h += '<a class="pgp-btn pgp-btn--solid" href="' + esc(enqHref) + '">Enquire Now' + ic('go') + '</a>' + buyPill('pgp-btn--wide') + onAmazon() + '</div>';
     }
-    h += (specs.length && !GROUPED ? '</aside>' : '') + '</div>';
+    h += '</div>';
 
 
     if (rel.length) {

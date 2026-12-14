@@ -190,13 +190,19 @@
    area beside/under the tray stays clean. 2.374 = 1600/674. */
 #select-series-re.e-con.pg-banner {
   --vis: var(--pg-hero-vis-h, 600px);
+  --ban-w: calc(var(--vis) * 2.374);   /* banner width at the visible height */
   background-color: #0a0a0a !important;
   background-image:
     linear-gradient(90deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.25) 30%, rgba(10,10,10,0) 52%),
-    linear-gradient(180deg, rgba(10,10,10,0) calc(var(--vis) - 140px), #0a0a0a var(--vis)),
+    linear-gradient(180deg, rgba(10,10,10,0) calc(var(--vis) - 36px), #0a0a0a var(--vis)),
+    linear-gradient(90deg, #0a0a0a 0, rgba(10,10,10,0) 30%),
     var(--pi-hero) !important;
-  background-size: 100% var(--vis), 100% 100%, max(100%, calc(var(--vis) * 2.374)) auto !important;
-  background-position: 0 0, 0 0, right top !important;
+  /* 2026-12-11: the photo is FITTED to the visible hero height (whole product shown), not covered. It used to be
+     max(100%, vis*2.374) wide, which on a short or wide window made it taller than the space and cut the product's
+     foot off. Now height = visible height, anchored right; the empty dark left of the banner blends into the stage
+     through the third (left-edge) gradient, which is exactly the photo's width. */
+  background-size: 100% var(--vis), 100% 100%, var(--ban-w) var(--vis), auto var(--vis) !important;
+  background-position: 0 0, 0 0, right top, right top !important;
   background-repeat: no-repeat !important;
 }
 #select-series-re.e-con.pg-banner::before { display: none; }

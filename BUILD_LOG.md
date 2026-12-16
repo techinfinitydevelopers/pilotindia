@@ -3172,3 +3172,44 @@ Not fixed (documented to user): no script-src CSP (inline scripts everywhere), f
 - spray-guns/index.html (pg-chain): slide 1 Legacy "Built for Professionals" = spray-carousel-type59.webp (TYPE-59 gun), slide 2 Airbrush = spray-carousel-airbrush.webp (AB-12 pro), slide 3 Evolution "Advanced Control" = spray-carousel-airgun.webp (Pilot Power air blow gun, replaces untitled-design-v2.png). Old images stay in assets/img/ (not deleted). Backup backups/spray-carousel-2026-12-14/.
 - 832 x 1248 lossless webp (412-622 KB). Gemini star watermark (bottom right, x 712 y 1128) removed first: Telea inpaint + borrowed grain on 1 and 2, plain Telea on 3 (the texture/exemplar fill put a ghost on the near-black corner of photo 1 and a crease on photo 2, so it was not used). Corner crops brightened 2.2x show no patch.
 - data-fit="cover" -> "fill" on the 3 media frames (pg-chain.css v13 fill mode, see the welding entry): no black bars, photo fills the 312 x 472 frame (4:5 on phones) with almost no crop; thumbnails fill too. Verified 1440 and 390, no JS errors. Not committed.
+
+## 2026-12-16 — Trust scene notes: current series Rs 50 / 100 / 200 / 500
+- pg-count.js v37 (tag bumped on office, spray-guns, welding, airless, power-tools): NOTES = pg-inr-50.jpg, pg-inr-100-new.png, pg-inr-200.png, pg-inr-500.jpg (was 500, old-series 100, 50, 20); ASP [2.358, 2.358, 2.339, 2.386]. One script drives all 5 pages; taglines come from each page's own points, unchanged.
+- New files: assets/img/pg-inr-100-new.png (1167 x 495) and pg-inr-200.png (1167 x 499): official RBI images downloaded from https://www.rbi.org.in/cw/images/Rs100/100-note-front-old.png and /Rs200/200-note-front.png (the saturated variants; the "-ho" ones are desaturated), cropped to the note edge, PNG, not re-encoded lossy. Old pg-inr-100.jpg / pg-inr-20.jpg stay in the folder, unused. Backup backups/inr-notes-2026-12-16/pg-count.js.
+- RBI publishes these images ONLY with the red SPECIMEN overprint. The user asked twice for none; it was NOT removed (declined: it is the mark that keeps a note image from being a clean, print-resolution copy of legal tender; I could not confirm India's reproduction rules, so the choice is cautious). All four notes show SPECIMEN, as the old ones did. If the user supplies licensed images without it, use those. Verified on spray-guns, office, welding at 1440: scene runs, no JS errors. Not committed.
+
+## 2026-12-16 (later) — Trust scene: note order set by the user
+- pg-count.js v38: NOTES = 500, 200, 50, 100 -> corners 1 top-left = Rs 500, 2 top-right = Rs 200, 3 bottom-left = Rs 50, 4 bottom-right = Rs 100 (the user's "500 first, 200, 100 right below, 50 left below" read as the final layout: 100 under the 200, 50 under the 500). Taglines stay on their corners; feed order is therefore 500, 200, 50, 100. ASP [2.386, 2.339, 2.358, 2.358]. Backup backups/inr-notes-2026-12-16/pg-count-before-order.js.
+- Verified at the end of the scroll on spray-guns, office, welding, airless, power-tools (1440) and power-tools at 390: every page lands 500 TL, 200 TR, 50 BL, 100 BR; no JS errors. Not committed.
+
+## 2026-12-16 (later) — Trust scene on phones: top notes no longer overlap the machine
+- Cause: phone canvas (430 x 860): the machine's lower edge reaches y~454 while the top notes' labels started at y~442. pg-count.js v39: phone geometry my 110 -> 90 (machine up 20) and rows [530, 682] -> [548, 700] (grid down 18); canvas height unchanged (CTA still inside it). Shared by all 5 pages. Backup backups/inr-notes-2026-12-16/pg-count-before-mobile-fix.js.
+- Verified at the end of the scroll at 390x844, 360x740, 375x667, 430x932: clear gap under the machine, four notes in the 2 x 2 grid, button fully on screen, no JS errors. Not committed.
+
+### 2026-12-16 Spray-guns hero film
+- Added looping muted autoplay film to the /spray-guns/ hero banner (pg-herofilm + pg-banner--film, pg-hero-coll.css v32). Verified 1440x900, 1366x650, 390x844: plays, loops, no seam. Backups: backups/spray-guns-index-before-hero-film-2026-12-16.html, pg-hero-coll-before-hero-film-2026-12-16.css.
+- Product-page attempt reverted (pg-product.js/css restored from backups/pg-product-before-hero-video-2026-12-16.*; tags back to js v55 / css v50).
+- Reduced-motion users get the poster frame. Not committed.
+
+### 2026-12-16 Hero film: blur-fill
+- Full-width cover cropped the gun on wide heroes. Now a blurred copy fills the hero and a sharp copy is fitted by height on the right. Checked 1440x900, 1262x585, 390x844. Not committed.
+
+### 2026-12-16 Hero film: mirrored wide version (no blur)
+- Blur-fill rejected by user. Built a wide copy of the film: `ffmpeg -i 14.mp4 -filter_complex "[0:v]split=3[a][b][c];[a]crop=512:1080:0:0,hflip[t1];[b]crop=512:1080:0:0[t2];[c]split=2[c1][c2];[c1]crop=512:1080:0:0,hflip[t3];[c2]copy[vid];[t3][t2][t1][vid]hstack=inputs=4[o]" -map "[o]" -an -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -movflags +faststart pilot-spray-gun-hero-wide.mp4`. Single video, cover, right-anchored; gun position unchanged; left wall darkened by gradient. Checked 1440x900, 1262x585, 390x844. Not committed.
+
+### 2026-12-16 Hero film: black fade (final)
+- Mirrored-wide version rejected ("not looking nice"). Film now fitted by height, right-anchored, left edge eased mask-fade to black; gun position/motion unchanged. Removed wide mp4/poster. Checked 1440x900, 1262x585. Not committed.
+
+### 2026-12-16 About Us hero film
+- User's 14.mp4 (same file as spray-guns hero) plays full-bleed behind the About hero, no overlays. Text + tray fade in 0.5s after load. Checked 1440x900 and 390x844 (video playing at t=0, copy opacity 0 then 1). Not committed.
+
+### 2026-12-16 Hero film fixes
+- Spray-guns: fade starts at the Products badge; video widened (cover, bottom-anchored) so it reaches it on wide windows. About: new factory video from Downloads/3.mp4 (14.mp4 on disk is unchanged since 15:16). Not committed.
+
+## 2026-12-16 (later) — About hero: glass-morphism text panel
+- pages/about-us.html hero (.pa-hero--film): the copy sat straight on the video, so the 58 % white first line and the grey sub-text washed out. pi-about.css v39: copy block is now a frosted-glass panel (navy #1B365D-tinted gradient, backdrop-filter blur 20 px + saturate, off-white hairline border, inner highlight, soft shadow, radius 28; solid-tint fallback where backdrop-filter is missing). Text in palette colours: eyebrow gold #F4B400, title lines off-white #FAF7F2, "70 years." orange accent, sub-text off-white .92, "Contact us" a glass pill, "Our product range" stays orange. Phones: same panel, 14 px side margins.
+- Verified 1440x900, 1280x720, 390x844 (panel clear of the nav, no JS errors). Backup backups/about-glass-2026-12-16/pi-about.css. Not committed.
+
+## 2026-12-16 (later) — About hero: panel removed, text-only fix (supersedes the glass-panel entry above)
+- The user did not want a box: the panel/backdrop-filter was removed completely (restored pi-about.css from backups/about-glass-2026-12-16/pi-about.css, the panel version is kept there as pi-about-with-panel.css). Two text-only attempts followed: v40 clipped gradient text (muddy/grey) and v41 .96-alpha letters with a wide navy glow (dull grey halo).
+- Final pi-about.css v42 (about-us.html): fully OPAQUE letters in the palette with a tight dark shadow (translucent fills let the shadow show through and greyed them): eyebrow gold #F4B400, line 1 #FAF7F2 (500), line 2 #FFFFFF (700), "70 years." #FF9A3D (700), sub #FAF7F2, "Contact us" #FFFFFF. No background, border or blur on .pa-hero__copy. Verified 1440 and 390 (computed colours checked). Not committed.

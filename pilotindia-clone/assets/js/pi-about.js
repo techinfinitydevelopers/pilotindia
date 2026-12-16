@@ -34,20 +34,29 @@
   root.classList.add('pa-js');
   for (var c = 0; c < counters.length; c++) counters[c].textContent = '0';
 
+  function reveal(el) {
+    el.classList.add('is-in');
+    var inner = el.querySelectorAll ? el.querySelectorAll('[data-count]') : [];
+    for (var k = 0; k < inner.length; k++) countUp(inner[k]);
+    if (el.hasAttribute('data-count')) countUp(el);
+  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
-      var el = en.target;
-      el.classList.add('is-in');
-      var inner = el.querySelectorAll ? el.querySelectorAll('[data-count]') : [];
-      for (var k = 0; k < inner.length; k++) countUp(inner[k]);
-      if (el.hasAttribute('data-count')) countUp(el);
-      io.unobserve(el);
+      reveal(en.target);
+      io.unobserve(en.target);
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
 
+  // hero film: the text and the tray come in 0.5s after the page starts, while the film is already playing
+  var film = root.querySelector('.pa-hero--film');
+  var heroLate = film ? film.querySelectorAll('.pa-hero__copy, .pa-tray') : [];
   var targets = root.querySelectorAll('[data-reveal], .pa-tray, .pa-tiers, .pa-facts, .pa-hero__copy');
-  for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
+  for (var j = 0; j < targets.length; j++) {
+    if (film && film.contains(targets[j])) continue;
+    io.observe(targets[j]);
+  }
+  if (heroLate.length) setTimeout(function () { for (var h = 0; h < heroLate.length; h++) reveal(heroLate[h]); }, 500);
   // counters that are not inside a revealed block (e.g. the export line) get their own observer entry
   var lone = root.querySelectorAll('[data-count]');
   for (var m = 0; m < lone.length; m++) if (!lone[m].closest('[data-reveal], .pa-tray, .pa-tiers, .pa-facts')) io.observe(lone[m]);

@@ -244,3 +244,22 @@
   .pi-coll[style*="--n:"] .pi-coll__name { font-size: 15px; }
   .pi-coll[style*="--n:"] .pi-coll__list li:nth-child(1) .pi-coll__name, .pi-coll[style*="--n:"] .pi-coll__list li:nth-child(6) .pi-coll__name { font-size: 17px; }
 }
+
+/* a stray } above (pre-existing) makes the parser drop the next rule, so this empty one is sacrificed */
+.pg-guard-unused {}
+/* ---- spray-guns hero film (2026-12-16) ----
+   A looping product film (muted autoplay) replaces the banner photo on the spray-guns landing hero. The 16:9 film is fitted to the
+   visible hero height (--vis: top edge to the collection tray) and anchored right, so the whole gun is always in view and its motion
+   is untouched. Its left edge dissolves into the black stage through a long, eased fade (mask), so there is no hard seam and the
+   headline sits on clean black. The banner photo is dropped while a film is present. */
+#select-series-re.e-con.pg-banner.pg-banner--film { background-image: none !important; }
+.pg-herofilm { --wv: max(calc(var(--vis, 600px) * 1.7778), 56%); position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: var(--vis, 600px); overflow: hidden; pointer-events: none; background: #0a0a0a; }
+.pg-herofilm video.pg-herofilm__fg { position: absolute; display: block; top: 0; right: 0; left: auto; height: var(--vis, 600px); width: var(--wv); max-width: none; object-fit: cover; object-position: 50% 100%; }
+/* the black fade starts where the nav Products badge sits (46% of the width) and then eases out softly over about a third of the film: solid black left of the film, clear from there on. It is an OVERLAY (not a mask on the <video>, which some GPU video paths ignore): solid black left of the film, easing to clear over its first 30% */
+.pg-herofilm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) calc(100% - 36px), #0a0a0a 100%), linear-gradient(90deg, #0a0a0a 0, #0a0a0a 46%, rgba(10,10,10,1) calc(46% + var(--wv) * 0.0000), rgba(10,10,10,0.95) calc(46% + var(--wv) * 0.0272), rgba(10,10,10,0.84) calc(46% + var(--wv) * 0.0612), rgba(10,10,10,0.68) calc(46% + var(--wv) * 0.1020), rgba(10,10,10,0.48) calc(46% + var(--wv) * 0.1496), rgba(10,10,10,0.3) calc(46% + var(--wv) * 0.1972), rgba(10,10,10,0.15) calc(46% + var(--wv) * 0.2448), rgba(10,10,10,0.05) calc(46% + var(--wv) * 0.2924), rgba(10,10,10,0) calc(46% + var(--wv) * 0.3400)); }
+@media (max-width: 767px) {
+  .pg-herofilm { height: 76vw; }
+  .pg-herofilm video.pg-herofilm__fg { right: -22%; width: 135%; height: 100%;  }   /* larger than the screen, shifted so the gun stays in view */
+  .pg-herofilm::after { background: linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.05) 30%, rgba(10,10,10,.5) 70%, #0a0a0a 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .pg-herofilm video { display: none; } .pg-herofilm { background: #0a0a0a url("../img/pilot-spray-gun-hero-poster.jpg") right center / auto 100% no-repeat; } }

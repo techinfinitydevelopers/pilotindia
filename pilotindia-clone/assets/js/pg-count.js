@@ -17,8 +17,8 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var me = document.currentScript || document.querySelector('script[src*="pg-count.js"]');
   var IMG = ((me && me.src) || '').replace(/js\/pg-count\.js.*$/, '') + 'img/';
-  var NOTES = ['pg-inr-500.jpg', 'pg-inr-100.jpg', 'pg-inr-50.jpg', 'pg-inr-20.jpg'];
-  var ASP = [2.386, 2.156, 2.358, 1.996];                              // width / height of each note image: every note is shown whole, never cropped (2026-12-04, v24)
+  var NOTES = ['pg-inr-500.jpg', 'pg-inr-200.png', 'pg-inr-50.jpg', 'pg-inr-100-new.png'];   // 2026-12-16: current Mahatma Gandhi (New) series (RBI images). Corners: 1 top-left = 500, 2 top-right = 200, 3 bottom-left = 50, 4 bottom-right = 100 (order set by the user)
+  var ASP = [2.386, 2.339, 2.358, 2.358];                              // width / height of each note image: every note is shown whole, never cropped (2026-12-04, v24)
 
   var N = texts.length, T0 = 0.04, CYC = 0.21, TAIL = 6.6;           // the stack is in the hopper from the start; note i is fed from T0 + i*CYC
   // 2026-12-04 (c), how a real counter runs: the bundle stands in the top hopper; the feed roller pulls the front note down; it is
@@ -76,8 +76,8 @@
   var G = null, S = 1, mobile = false;
   function geo(m) {
     var g = m
-      ? { W: 430, H: 860, k: 0.37, mcx: 215, my: 110, nw: 200, nh: 100, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
-          cols: [108, 322], rows: [530, 682], sa: 0.5, tagH: 38, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine
+      ? { W: 430, H: 860, k: 0.37, mcx: 215, my: 90, nw: 200, nh: 100, titleY: 6, ctaH: 62, ctaGap: 44, inset: 74, fs: 14,
+          cols: [108, 322], rows: [548, 700], sa: 0.5, tagH: 38, tagGap: 8 }                           // phones: the four notes in a 2 x 2 grid under the machine (2026-12-16: machine up 20, grid down 18: the top notes' labels overlapped the machine's lower edge)
       : { W: 1300, H: 716, k: 0.5, mcx: 650, my: 94, nw: 340, nh: 170, titleY: 0, ctaH: 80, ctaGap: 52, inset: 84, fs: 20,
           cols: [192, 1108], rows: [232, 482], sa: 0.47, tagH: 40, tagGap: 12 };                         // desktop: the machine in the middle, notes at its four corners
     g.X = function (sx) { return g.mcx + (sx - 500) * g.k; };

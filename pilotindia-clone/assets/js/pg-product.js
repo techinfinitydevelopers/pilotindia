@@ -76,6 +76,73 @@
       'industrial-painting-300x300.png': 'industrial-painting-04.png', 'service-stations-v3.png': 'service-stations.png' };
     /* AI-upscaled copies (Real-ESRGAN x4, assets/img/hd/<name>.jpg) of the soft 90-400 px application photos; originals untouched */
     var AREA_AI = '2,3,4,artistry,automobile,automobiles,beverages,brazing,carpet-industry,chemicals,cutting,design-fashion-studios,disinfection-sanitization,electrical-equipment,fabrication,flooring-and-roof-coatings,food-decoration,furniture-1,furniture,garages-v2,garages,glass-industry,grouting-chemicals,handicrafts,heating,hg-25-1,hg-25-2,hg-25-3,hg-25-4,industrial-painting,industrial,infrastructure,insecticides,laboratory,laundry-dry-cleaners,makeup-body-art-tanning,marine-v2,marine,paint-protective-coatings,peb-industrial-structural-fabrication,pharmaceuticals-300x300,photo-studio,photographers,pipe-other-protective-coating,preservatives,process-control,purging,putty-airless-plasters,railway,railways,road-marking-and-curb-coatings,sculpture-1,sculpture-2,ship-building,ship-painting,sports,textile,walls,water-proofing-materials,welding,wood-ceramic-leather,wrought-iron-furniture'.split(',');
+    /* 2026-12-17: Office products: a short "View description" dropdown under the model name. Two lines per model, written from the October 2026
+       Office Products catalogue in our own words (22 CC / 26 / 35 are not in the catalogue: written from each page's own technical data and phrased against the sibling model). */
+    var MODEL_DESC = {
+      'pilot-08-mc': 'Micro-cut shredder that turns 8 sheets into fine particles for high-security disposal, with overload and overheat protection.',
+      'pilot-12-cc': 'Cross-cut shredder for 12 sheets at a time, with automatic start and stop. A neat fit for homes and small offices.',
+      'pilot-15-cc': 'Cross-cut shredder for 15 sheets at a time, with overload protection and bin-full and overheat alerts. Built for everyday office use.',
+      'pilot-16-cc': 'Cross-cut shredder for 16 sheets with a power-saving sleep mode, overload protection and bin-full and overheat warnings.',
+      'pilot-16': 'Strip-cut version of the 16 CC: 16 sheets, a power-saving sleep mode and built-in safety alerts for everyday office shredding.',
+      'pilot-22-cc': 'Cross-cut shredder for 22 sheets with a dust-proof, anti-static build and a 32.7 L bin. Stops automatically when the bin door is open.',
+      'pilot-26': 'Strip-cut counterpart of the 22 CC for 26 sheets, with the same dust-proof build, 32.7 L bin and bin-door safety stop.',
+      'pilot-28-cc': 'Heavy-duty cross-cut shredder for 28 sheets with a large 80 L bin. Dust-proof and anti-static, with a bin-door safety stop.',
+      'pilot-8211-35': 'Heavy-duty strip-cut shredder for 35 sheets at once, with a wide 310 mm feed and 80 L bin. Dust-proof, with a bin-door safety stop.',
+      'c-10-uv-mg': 'Compact note counter with auto start/stop and batching. IR, UV and magnetic sensors flag fake, double and half notes.',
+      'cv-70': 'Mixed-value note counter with a front colour screen and side LED display. IR, UV and magnetic sensors flag fake, double and half notes.',
+      'cbt-30': 'Table-top bundle counter with an LED display and feather-touch keypad. Voltage cut-off and dust removal keep counts steady.',
+      'cbf-30': 'Floor-standing twin of the CBT-30 with the same LED display, feather-touch keypad, voltage cut-off and dust removal.',
+      'pilot-2101': 'Multi-sensor currency sorter for up to 50,000 notes an hour, checking image, UV, infrared and magnetic features.'
+      ,'hvlp-03': 'Lightweight HVLP gravity gun with a 0.57 L cup and built-in air and spreader control. High transfer efficiency, minimal wastage.'
+      ,'hvlp-06': 'Compact HVLP gravity gun with a 0.34 L cup and a spreader control for round and fan patterns. Efficient, with minimal wastage.'
+      ,'hvlp-08': 'HVLP suction-feed gun with a 1 L cup for large-surface coverage. Pressure feed tank compatible, with little material wasted.'
+      ,'hvlp-08-without-cup': 'The HVLP 08 without a cup, for pressure feed tanks. Covers large surfaces with high transfer efficiency and minimal wastage.'
+      ,'hp-59-n': 'High-performance gravity gun with a 0.57 L cup and built-in air control, made for fast, high-speed production work.'
+      ,'hp-64-n': 'Lightweight high-performance gravity gun with a 0.34 L cup. Ideal for small to medium surfaces, with round and fan patterns.'
+      ,'hp-68-n': 'Fine-detail gravity gun with a 0.14 L cup and air control for precise work, shading and blending in art, pottery and fabrics.'
+      ,'hp-p-70': 'High-performance suction-feed gun with a 1 L cup for large surfaces and high-speed production. Pressure feed tank compatible.'
+      ,'hp-p-70-w-o-cup': 'Cup-free version of the HP P-70 for pressure feed tanks, covering large surfaces at high production speed.'
+      ,'type-59-n': 'Classic gravity gun with a 0.57 L cup, air control and a balanced handle. Spreader control gives round and fan patterns.'
+      ,'type-59-s': 'Iconic Type 59 gravity gun with a 0.57 L cup, air control and a balanced handle for a firm grip. Round and fan patterns.'
+      ,'type-64-n': 'Lightweight gravity gun with a 0.34 L cup and needle adjustment for better paint flow. Less operator fatigue, round and fan patterns.'
+      ,'type-64-s': 'Type 64 gravity gun with a 0.34 L cup and needle adjustment for better paint flow. Light in the hand, with round and fan patterns.'
+      ,'type-68-n': 'Precision gravity gun with a 0.14 L cup and air control for exquisite shading and blending. Popular for pottery, art and fabrics.'
+      ,'type-p-70-with-cup': 'Large-area suction-feed gun with a 1 L cup, fluid flow control knobs and spreader control for round and fan patterns.'
+      ,'type-p-70-without-cup': 'Cup-free Type P-70 for use with pressure feed tanks, built for large surfaces and high-speed production.'
+      ,'type-p-80': 'Large-area gravity gun with a 0.75 L cup and 400 cc/min material output, for high-speed production.'
+      ,'ab-10': 'Dual-action airbrush with a 5 ml cup and a precision stainless steel needle and nozzle, for fine free-hand and stencil work.'
+      ,'ab-12': 'Dual-action airbrush with a 10 ml cup and a precision stainless steel needle and nozzle, for fine free-hand and stencil work.'
+      ,'ab-15': 'Dual-action airbrush with a 15 ml cup and a precision stainless steel needle and nozzle, for fine free-hand and stencil work.'
+      ,'ab-10-pro': 'Pro dual-action airbrush with a 5 ml cup and built-in air control for finer adjustment, plus a stainless steel needle and nozzle.'
+      ,'ab-12-pro': 'Pro dual-action airbrush with a 10 ml cup and built-in air control for finer adjustment, plus a stainless steel needle and nozzle.'
+      ,'ab-15-pro': 'Pro dual-action airbrush with a 15 ml cup and built-in air control for finer adjustment, plus a stainless steel needle and nozzle.'
+      ,'ab-16-pro': 'Professional gravity airbrush in 30 ml and 60 ml cup sizes, with air control and a balanced, comfortable grip for detailed artwork.'
+      ,'ag-03': 'Air blow gun with a comfortable pistol grip and smooth trigger, with 4, 12 or 18 inch extended nozzles for hard-to-reach areas.'
+      ,'fg-17': 'Foam gun with an 800 ml cup for cleaning cars, glass and upholstery with low water use. Easy to operate and clean.'
+      ,'fg-03': 'Triple-action foundry gun that blows air, sprays and agitates, with a fine adjustable spray worked by finger and thumb.'
+      ,'pcg-01': 'Compact pressure cleaning gun with a control knob for low and high pressure, for kitchens, farms, cement plants and vehicles.'
+      ,'og-03': 'Oil gun with internal atomisation, adjustable spray density and interchangeable straight and bent nozzles for service work.'
+      ,'sbg-03-g': 'Gravity-feed sand blasting gun with a hardened nozzle, for quickly stripping old paint, rust and corrosion, and for etching.'
+      ,'sbg-03-s': 'Suction-type sand blasting gun for large-scale work: removes paint, rust and corrosion and etches metal, stone, wood and glass.'
+      ,'ubg-03': 'Under-body coating gun for anti-rust bases and soundproofing compounds, in durable all-metal construction.'
+      ,'e-88': 'Plug-in electric spray gun with an 800 ml cup and no compressor needed. Reliable pump and valve design for good atomisation.'
+      ,'tex-90': 'Plug-in stain removing gun with an 800 ml cup and a quick-change nozzle head, no compressor needed. For textiles and laundry.'
+      ,'hg-25': 'Dual-speed 1800 W heat gun (220 to 650 degrees C) with overheat protection, for shrink packaging and paint stripping.'
+      ,'bl-25': '600 W blower and vacuum with 120 CFM airflow and 16,000 rpm, for workshop, household and industrial cleaning.'
+      ,'bl-26vs': 'Variable-speed blower and vacuum with 120 CFM airflow, 16,000 rpm and a copper armature, for workshop and household cleaning.'
+      ,'gct-07': 'Lightweight gas cutting torch with nylon-sealed valves and non-return hose connectors, for fabrication and demolition work.'
+      ,'gt-18-detachable': 'Detachable-nozzle oxy-acetylene torch for welding and brazing 0.5 to 3 mm plate, with back-fire protection and 1 and 1.2 mm tips.'
+      ,'gas-torches-standard-detachable-and-swage': 'Sturdy brass-bodied welding torch in detachable or swage nozzle types, with nylon-sealed valves and non-return hose connectors.'
+      ,'single-stage-regulator': 'Single-stage gas regulator for oxygen, acetylene, CO2 and argon, with a fine mesh filter, accurate gauge and leak-proof assembly.'
+      ,'single-stage-regulator-2': 'Single-stage gas regulator for oxygen, acetylene, CO2 and argon, with a fine mesh filter, accurate gauge and leak-proof assembly.'
+      ,'pressure-feed-tanks': 'Pressure feed tanks in 10 L and 20 L sizes that keep paint flowing to the gun, cutting refills, spills and gun weight.'
+      ,'ag-16': 'Ultra-light air blow gun at just 88 g, with a comfortable pistol grip and smooth trigger. Under half the weight of the AG-03.'
+      ,'gas-torches-premium-detachable-and-swage': 'Premium version of the standard gas torches: the same sturdy brass body and nylon-sealed valves, plus an in-built mixer.'
+      ,'electric-airless': 'Electric airless sprayer with a 1500 W brushless motor, 3.9 L/min flow and 230 bar pressure, and dry-run, voltage and current protection.'
+      ,'pneumatic-airless': 'Air-driven airless sprayer with stall-free, icing-free operation and less pulsation. Handles high-solids and solvent-free coatings.'
+      ,'electro-hydraulic': 'Electro-hydraulic airless sprayer for contractors on single-phase 230 V. Sprays cement putty with a stainless steel pump.'
+      ,'electro-hydraulic-copy': 'Electro-hydraulic airless sprayer for contractors on single-phase 230 V. Sprays cement putty with a stainless steel pump.'
+    };
     var AREA_GEN = ['paper', 'credit-card', 'cds', 'staples', 'u-pins', 'corporate-commercial-offices', 'banking-financial-institutions', 'government-financial-institutions', 'religious-establishments', 'transport-logistics'];
     function hdArea(u) {
       var n = u.split('/').pop(), dir = u.slice(0, u.length - n.length), stem = n.replace(/.[^.]+$/, '');
@@ -338,6 +405,11 @@
     if (code) h += '<span class="pgp-chip">' + esc(code) + '</span>';
     h += '<h1 class="pgp-title' + (name.length > 26 ? ' pgp-title--long' : '') + '">' + esc(name) + '</h1>';
     if (sub) h += '<p class="pgp-sub">' + esc(sub) + '</p>';
+    var mslug = String(cur.id || '').replace(/^model-/, ''), mdesc = MODEL_DESC[mslug];
+    if (mdesc) h += '<div class="pgp-desc"><button type="button" class="pgp-desc__btn" id="pgp-desc-btn" aria-expanded="false" aria-controls="pgp-desc-panel">' +
+      '<span class="pgp-desc__tx">View description</span>' +
+      '<svg class="pgp-desc__ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<div class="pgp-desc__panel" id="pgp-desc-panel" role="region" aria-labelledby="pgp-desc-btn" aria-hidden="true"><p>' + esc(mdesc) + '</p></div></div>';
     if (!LEAN && figs.length) {
       h += '<ul class="pgp-figs">';
       figs.forEach(function (r) { var p = parseLabel(r[0]); h += '<li><b>' + esc(r[1]) + (p.unit ? '<small>' + esc(p.unit) + '</small>' : '') + '</b><span>' + esc(p.name) + '</span></li>'; });
@@ -477,6 +549,15 @@
     var page = document.createElement('div'); page.className = 'pgp' + (LEAN ? ' pgp--lean' : ''); page.innerHTML = h;
     cur.parentNode.insertBefore(page, cur);
     body.classList.add('pgp-on');
+    /* "View description" dropdown (Office models): click toggles; Esc, a click elsewhere or a tap on another control closes it */
+    (function () {
+      var wrap = page.querySelector('.pgp-desc'); if (!wrap) return;
+      var btn = wrap.querySelector('.pgp-desc__btn'), panel = wrap.querySelector('.pgp-desc__panel');
+      function set(open) { wrap.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); panel.setAttribute('aria-hidden', open ? 'false' : 'true'); }
+      btn.addEventListener('click', function () { set(!wrap.classList.contains('is-open')); });
+      document.addEventListener('click', function (e) { if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('is-open')) { set(false); btn.focus(); } });
+    })();
     /* "Coming soon" popup for Buy Now / Available on amazon when this product has no Amazon link yet */
     (function () {
       var opener = null, box = null;

@@ -57,6 +57,8 @@
   var capList = document.querySelector('.pi-cap__list');
   var caps = document.querySelectorAll('.pi-cap__list .pi-cap');
   if (caps.length) {
+    /* phones / touch (2026-12-18): closed accordion, no auto-open, no reserved height, tap toggles */
+    var capTouch = window.matchMedia && window.matchMedia('(max-width: 760px), (hover: none)').matches;
     function setActiveCard(targetCard) {
       for (var i = 0; i < caps.length; i++) {
         if (caps[i] === targetCard) {
@@ -70,6 +72,7 @@
     /* Layout-shift guard (2026-12-07): the list is as tall as its tallest "one row open" state from the start, so rows
        opening / closing (auto-reveal, hover, tap) never push the sections below. Measured with transitions off. */
     function reserveCapH() {
+      if (capTouch) { capList.style.minHeight = ''; return; }
       var prev = capList.querySelector('.pi-cap.is-open'), max = 0, was = capList.classList.contains('is-touched');
       capList.style.minHeight = '';
       capList.classList.add('is-measuring');
@@ -93,7 +96,7 @@
     var reduceCaps = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var revealed = false;
     function revealFirst() {
-      if (revealed) return;
+      if (revealed || capTouch) return;
       revealed = true;
       // leave it alone if the visitor already hovered or focused an item
       if (!capList.querySelector('.pi-cap.is-open')) setActiveCard(caps[0]);
@@ -112,31 +115,62 @@
     }
 
     // the open row closes when the pointer leaves the list, or on a click / focus anywhere outside it
-    capList.addEventListener('mouseleave', function () { capList.classList.add('is-touched'); setActiveCard(null); });
+    capList.addEventListener('mouseleave', function () { if (capTouch) return; capList.classList.add('is-touched'); setActiveCard(null); });
     document.addEventListener('click', function (e) {
+      if (capTouch) return;
       if (!e.target.closest || !e.target.closest('.pi-cap__list')) setActiveCard(null);
     });
     capList.addEventListener('focusout', function (e) {
+      if (capTouch) return;
       if (!e.relatedTarget || !capList.contains(e.relatedTarget)) setActiveCard(null);
     });
 
     caps.forEach(function (card) {
       card.addEventListener('mouseenter', function () {
+        if (capTouch) return;
         capList.classList.add('is-touched');
         setActiveCard(card);
       });
 
       card.addEventListener('click', function () {
         capList.classList.add('is-touched');
+        if (capTouch && card.classList.contains('is-open')) { setActiveCard(null); return; }
         setActiveCard(card);
       });
 
       card.addEventListener('focus', function () {
+        if (capTouch) return;
         capList.classList.add('is-touched');
         setActiveCard(card);
       });
     });
   }
+})();
+
+/* Product range, phones / touch / narrow (2026-12-18): vertical accordion. A tap on a closed card opens it (the open one closes);
+   only the arrow on the open card follows the link. The open height is measured, so the card grows to exactly its content. */
+(function () {
+  var cards = document.querySelectorAll('.pi-exp .pi-exp__card');
+  if (!cards.length || !window.matchMedia) return;
+  var mq = window.matchMedia('(hover: none), (max-width: 900px)');
+  function close(c) { c.classList.remove('is-open'); c.style.height = ''; c.removeAttribute('aria-expanded'); }
+  function open(c) { c.classList.add('is-open'); c.setAttribute('aria-expanded', 'true'); }
+  /* 2026-12-18: the card never navigates on a tap. A tap opens it (the open one closes) or closes it again; only the
+     "View range" arrow on an open card follows the link. Capture phase, so nothing else can beat it to the click. */
+  document.addEventListener('click', function (e) {
+    if (!mq.matches || !e.target.closest) return;
+    var c = e.target.closest('.pi-exp .pi-exp__card');
+    if (!c) return;
+    if (c.classList.contains('is-open') && e.target.closest('.pi-exp__go')) return;   // the arrow: go to the page
+    e.preventDefault();
+    if (c.classList.contains('is-open')) { close(c); return; }
+    Array.prototype.forEach.call(cards, function (o) { if (o !== c) close(o); });
+    open(c);
+  }, true);
+  function refit() { if (!mq.matches) Array.prototype.forEach.call(cards, close); }
+  window.addEventListener('resize', function () { clearTimeout(refit.t); refit.t = setTimeout(refit, 150); });
+  if (mq.addEventListener) mq.addEventListener('change', refit);
+  window.addEventListener('load', refit);
 })();
 
 /* Hero figure deck: deal the top card off every few seconds.
@@ -364,7 +398,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var RATE = 5;                                      // px the line moves per px scrolled: higher = shorter section, less dead scroll (2.5 until 2026-12-08: the pinned stretch is now half as long)
-  var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0, topOff = 0, secTop = 0, lastT = 0;
+  var travel = 0, span = 1, cur = 0, goal = 0, raf = 0, vw = 0, topOff = 0, secTop = 0, lastT = 0, padTop = 0;
   var gls = Array.prototype.map.call(track.querySelectorAll('.fx-gl'), function (el) {
     return { el: el, x: 0, w: 0, on: false, txt: el.getAttribute('data-scr') !== null ? el.textContent : null, t: 0 };
   });
@@ -447,7 +481,7 @@
 
   function measure() {
     sec.classList.add('is-on');
-    sec.style.height = '';
+    sec.style.height = ''; sec.style.paddingTop = '';
     track.style.transform = 'none';
     var gut = 24;
     if (wrap) { var cs = getComputedStyle(wrap), wr = wrap.getBoundingClientRect(); gut = Math.max(16, wr.left + (parseFloat(cs.paddingLeft) || 0)); }
@@ -459,10 +493,14 @@
     gls.forEach(function (g) { var r = g.el.getBoundingClientRect(); g.x = r.left - tr.left; g.w = r.width; });
     fxs.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.x = r.left - tr.left; o.w = r.width; o.k = -1; });
     span = travel / RATE;
-    /* the band is centred in the viewport while it is pinned, so the screen is not empty above or below it */
-    topOff = Math.max(0, (window.innerHeight - pin.offsetHeight) / 2);
+    /* the band sits just below the centre of the viewport while it is pinned, so the screen is not empty above or below it */
+    topOff = Math.max(0, (window.innerHeight - pin.offsetHeight) / 2 + Math.min(48, window.innerHeight * 0.055));   // 2026-12-18: a little below centre, clear of the nav pill
     pin.style.top = topOff + 'px';
-    sec.style.height = (pin.offsetHeight + span) + 'px';
+    /* blue air above the band when the section arrives (2026-12-18): the band no longer starts flush with the top edge of the blue;
+       it begins this far down and settles at its pinned height (topOff) as the page scrolls */
+    padTop = Math.max(topOff, 64);
+    sec.style.paddingTop = padTop + 'px';
+    sec.style.height = (pin.offsetHeight + span + padTop) + 'px';
     secTop = sec.getBoundingClientRect().top + window.pageYOffset;   // cached so the scroll handler reads no layout
     update();
     paint();
@@ -493,7 +531,7 @@
 
   function update() {
     if (!sec.classList.contains('is-on')) return;
-    goal = Math.min(1, Math.max(0, (window.pageYOffset + topOff - secTop) / span));
+    goal = Math.min(1, Math.max(0, (window.pageYOffset + topOff - secTop - padTop) / span));
     if (!raf) { lastT = 0; raf = requestAnimationFrame(step); }
   }
 

@@ -65,8 +65,21 @@ function withFeaturedBox(html) {
   if (!im || (close > 0 && im.index > close) || /\sstyle=/.test(im[0])) return html;
   const w = (im[0].match(/\swidth="(\d+)"/) || [])[1], h = (im[0].match(/\sheight="(\d+)"/) || [])[1];
   if (!w || !h) return html;
-  const tag = im[0].replace(/^<img\b/, '<img style="width:100%;max-width:' + w + 'px;height:auto;aspect-ratio:' + w + ' / ' + h + ';object-fit:cover"');
-  return html.slice(0, im.index) + tag + html.slice(im.index + im[0].length);
+  const tag = im[0].replace(/^<img\b/, '<img style="width:100% !important;max-width:' + w + 'px !important;height:auto !important;aspect-ratio:' + w + ' / ' + h + ' !important;object-fit:cover"');
+  // (!important on width / max-width / height / aspect-ratio: pi-post.css forces width:auto and aspect-ratio:auto with !important, and an image with no data yet then has NO width, so
+  // its box was 0 px tall until the first bytes arrived and the article jumped down by the picture's height on slow connections.)
+  // 2026-12-16: this picture is the page's largest paint (LCP), but the mirror writes it as a placeholder that a lazy-load script swaps in
+  // after the page has loaded (2.7-3.5 s on tablet / desktop). Write the real src / srcset (the 480 px file the phone needs already exists)
+  // and mark it high priority, so the browser fetches it with the HTML.
+  let tag2 = tag;
+  const ds = (tag2.match(/\sbv-data-src="([^"]+)"/) || [])[1], dss = (tag2.match(/\sbv-data-srcset="([^"]+)"/) || [])[1];
+  if (ds) {
+    tag2 = tag2.replace(/\sbv-data-srcset="[^"]*"/, '').replace(/\sbv-data-src="[^"]*"/, '').replace(/\ssrc="[^"]*"/, ' src="' + ds + '"')
+      .replace(/\sclass="([^"]*)"/, (m, c) => { const k = c.split(/\s+/).filter(x => x && !/^bv-/.test(x)).join(' '); return k ? ' class="' + k + '"' : ''; });
+    if (dss) tag2 = tag2.replace(/^<img\b/, '<img srcset="' + dss + '"');
+    tag2 = tag2.replace(/^<img\b/, '<img fetchpriority="high" decoding="async"');
+  }
+  return html.slice(0, im.index) + tag2 + html.slice(im.index + im[0].length);
 }
 
 function seriesEarly(view) {

@@ -606,3 +606,9 @@ body.single-post .et_post_meta_wrapper:first-child > img {
   .bp-crumb a, .bp-more__all { position: relative; }
   .bp-crumb a::after, .bp-more__all::after { content: ""; position: absolute; inset: -10px -6px; }
 }
+
+/* 2026-12-16 phone tap targets: the breadcrumb link and "All articles" were 24 px tall */
+@media (max-width: 768px) {
+  .bp-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .bp-more__all { display: inline-flex; align-items: center; min-height: 44px; }
+}

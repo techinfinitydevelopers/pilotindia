@@ -79,7 +79,7 @@ function build(p) {
 <div class="pi-sg-hero">
   <div class="pi-sg-hero__copy">
     <p class="pi-sg-hero__eyebrow">${p.eyebrow}</p>
-    <h2 class="pi-sg-hero__title"><span>${t1}</span> <span>${t2}</span> <em>${t3}</em></h2>
+    <h1 class="pi-sg-hero__title"><span>${t1}</span> <span>${t2}</span> <em>${t3}</em></h1>
     <p class="pi-sg-hero__sub">${p.sub}</p>
     <div class="pi-sg-hero__cta">
       <a class="pi-sg-hero__btn" href="#pi-coll">Explore collections${arrow}</a>

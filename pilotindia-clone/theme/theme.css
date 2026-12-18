@@ -189,7 +189,7 @@ li :is(h1, h2, h3, h4, h5, h6), td :is(h1, h2, h3, h4, h5, h6) {
 .pi-ind__word{color:rgba(250,247,242,.85)!important}
 .pi-ind .pi-home__lead{color:rgba(250,247,242,.75)!important}
 .pi-close{background:var(--pi-charcoal)!important}
-.pi-f2{background:var(--pi-navy)!important}
+/* footer stays black (primary): .pi-f2 navy override removed 2026-12-18 */
 .pi-home__lead{color:var(--pi-charcoal)}
 /* --- site-wide: warm off-white replaces #f7f5f1 on every page template --- */
 *{--pa-soft:#FAF7F2!important;--pc-soft:#FAF7F2!important;--bp-soft:#FAF7F2!important;--pp-paper:#FAF7F2!important}

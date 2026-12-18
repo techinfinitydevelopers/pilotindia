@@ -1975,3 +1975,196 @@ body:has(.pi-ind.is-on) { overflow-x: clip !important; overflow-y: visible !impo
 @media (max-width: 760px) { .pi-home .pi-ins .pi-ins__go { width: 26px; height: 26px; padding: 6px; } }
 /* Tap targets (2026-12-10): phones need >= 44px hit areas. */
 @media (max-width: 768px) { .pi-home a.pi-ins__all { min-height: 44px; } }
+
+/* ---- phone / tablet polish (2026-12-18) ---- */
+/* hero: a little more air under the floating nav pill */
+@media (max-width: 960px) { .pi-hero { padding-top: 86px; } }
+/* about: the lead photo no longer reserves 44px on the right on phones, so all three photos are the same width */
+@media (max-width: 680px) { .pi-about__media .pi-about__shot:not(.pi-about__shot--below) { padding-right: 0; } }
+/* about: the two supporting photos share one row height, so their caption strips line up */
+.pi-about__media .pi-about__shot--below { height: 100%; }
+.pi-about__media .pi-about__shot--below img { flex: 1 1 auto; min-height: 0; object-fit: cover; }
+/* capability list, phones / touch: the open row's picture box was fixed at the desktop open height and let the picture spill over the next row */
+@media (max-width: 760px), (hover: none) {
+  .pi-cap .pi-cap__shot-wrap, .pi-cap.is-open .pi-cap__shot-wrap, .pi-cap:hover .pi-cap__shot-wrap, .pi-cap:focus-visible .pi-cap__shot-wrap,
+  .pi-cap__list:not(.is-touched) .pi-cap:first-child .pi-cap__shot-wrap,
+  .pi-cap__list:has(.pi-cap:hover) .pi-cap.is-open:not(:hover) .pi-cap__shot-wrap { height: auto; }
+}
+
+/* ---- about, centred revamp (2026-12-18): short centred intro, three photos in a row, one button ---- */
+.pi-about--c .pi-home__wrap { display: flex; flex-direction: column; align-items: center; }
+.pi-about__head { max-width: 720px; text-align: center; }
+.pi-about__head .pi-home__h2 { margin-bottom: 16px; }
+.pi-about__head .pi-home__lead { margin: 0 auto; max-width: 52ch; }
+.pi-about__trio {
+  width: 100%;
+  margin-top: clamp(32px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+.pi-about__pic {
+  position: relative;
+  margin: 0;
+  border-radius: var(--h-control);
+  overflow: hidden;
+  background: #e9e4da;
+  box-shadow: 0 18px 40px -22px rgba(10, 10, 10, 0.45);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+}
+.pi-about__pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pi-about__pic figcaption {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--h-accent);
+  color: var(--h-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .pi-about__pic:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -22px rgba(10, 10, 10, 0.5); }
+  .pi-about__pic:hover img { transform: scale(1.04); }
+}
+.pi-about__cta { margin: clamp(28px, 3.4vw, 40px) 0 0; text-align: center; }
+@media (max-width: 760px) {
+  .pi-about__trio { grid-template-columns: 1fr; max-width: 520px; }
+  .pi-about__pic img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 680px) { .pi-home a.pi-btn { width: 100%; } .pi-about__cta { width: 100%; max-width: 520px; } }
+.pi-about__head .pi-home__lead, .pi-about__head .pi-home__h2 { text-wrap: balance; }
+/* tighter gap between the product range and About (2026-12-18) */
+#products.pi-sec { padding-bottom: 40px; }
+.pi-about--c.pi-sec { padding-top: 64px; padding-bottom: 80px; }
+@media (max-width: 680px) { #products.pi-sec { padding-bottom: 24px; } .pi-about--c.pi-sec { padding-top: 48px; padding-bottom: 56px; } }
+
+/* about: videos in place of photos (2026-12-18) */
+.pi-about__pic video { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#1a1a1a; transition:transform .9s cubic-bezier(.22,1,.36,1); }
+@media (hover:hover){ .pi-about__pic:hover video{ transform:scale(1.04); } }
+@media (max-width:760px){ .pi-about__pic video{ aspect-ratio:3/2; } }
+/* about: two-line intro, wider photo row (2026-12-18) */
+.pi-about--c .pi-home__wrap { max-width: none; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+.pi-about__head { max-width: 900px; }
+.pi-about__head .pi-home__lead { max-width: 760px; }
+@media (max-width: 760px) { .pi-about__head .pi-home__lead { max-width: none; } }
+
+/* ---- capability list on phones / touch: closed accordion (2026-12-18) ----
+   All four rows start closed; a tap on a row or its arrow opens it (and closes the one that was open), a second tap closes it.
+   Only .is-open opens a row here: :hover sticks after a tap on touch screens, so it is neutralised. */
+@media (max-width: 760px), (hover: none) {
+  .pi-cap-sec .pi-cap__list .pi-cap { padding: 20px 0; }
+  .pi-cap-sec .pi-cap__list .pi-cap__main { gap: 0; }
+  .pi-cap-sec .pi-cap__list .pi-cap__d,
+  .pi-cap-sec .pi-cap__list .pi-cap:hover .pi-cap__d,
+  .pi-cap-sec .pi-cap__list:not(.is-touched) .pi-cap:first-child .pi-cap__d { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s ease, opacity 0.25s ease; }
+  .pi-cap-sec .pi-cap__list .pi-cap.is-open .pi-cap__d { grid-template-rows: 1fr; opacity: 1; margin-top: 12px; transition: grid-template-rows 0.4s ease, opacity 0.35s ease 0.05s; }
+  .pi-cap-sec .pi-cap__list .pi-cap .pi-cap__shot-wrap,
+  .pi-cap-sec .pi-cap__list .pi-cap:hover .pi-cap__shot-wrap,
+  .pi-cap-sec .pi-cap__list:not(.is-touched) .pi-cap:first-child .pi-cap__shot-wrap { display: none; height: auto; }
+  .pi-cap-sec .pi-cap__list .pi-cap.is-open .pi-cap__shot-wrap { display: block; margin-top: 16px; animation: pi-cap-in 0.45s ease both; }
+  .pi-cap-sec .pi-cap__list .pi-cap.is-open .pi-cap__shot { box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.3); }
+  /* arrow: dark when closed, orange and turned when open */
+  .pi-cap-sec .pi-cap__list .pi-cap:not(.is-open):hover .pi-cap__go,
+  .pi-cap-sec .pi-cap__list .pi-cap:not(.is-open):focus-visible .pi-cap__go { background-color: var(--h-ink, #0e0e0e); color: rgb(230, 230, 230); transform: none; box-shadow: none; }
+  .pi-cap-sec .pi-cap__list .pi-cap:not(.is-open):hover .pi-cap__go svg,
+  .pi-cap-sec .pi-cap__list .pi-cap:not(.is-open):focus-visible .pi-cap__go svg { transform: none; }
+  .pi-cap-sec .pi-cap__list { min-height: 0 !important; }
+}
+@keyframes pi-cap-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---- product range on phones / touch / narrow: vertical accordion (2026-12-18) ----
+   Same idea as the desktop row: every range is a closed strip showing a slice of its photo and its name; a tap opens the
+   whole card (photo, text, "View range"), a second tap on the open card follows the link. JS sets the open height. */
+@media (hover: none), (max-width: 900px) {
+  [data-pi-js] .pi-exp { gap: 10px; }
+  [data-pi-js] .pi-exp .pi-exp__card,
+  [data-pi-js] .pi-exp .pi-exp__card:hover,
+  [data-pi-js] .pi-exp .pi-exp__card:focus-within {
+    --exp-closed: 112px;
+    container-type: inline-size;
+    height: var(--exp-closed);
+    transition: height 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open { transition: height 0.5s cubic-bezier(0.25, 1, 0.3, 1); }
+  /* closed: the photo is centred in the strip, so the strip shows its middle band */
+  [data-pi-js] .pi-exp .pi-exp__card .pi-exp__img { margin-top: calc((var(--exp-closed) - 50.74cqw) / 2); transition: margin-top 0.5s cubic-bezier(0.25, 1, 0.3, 1); }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__img { margin-top: 0; }
+  /* closed: dark scrim and the name along the bottom with a plus */
+  [data-pi-js] .pi-exp .pi-exp__card::after {
+    display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1;
+    background: linear-gradient(0deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.55) 55%, rgba(8, 8, 8, 0.35) 100%);
+    transition: opacity 0.4s ease;
+  }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open::after { opacity: 0; }
+  [data-pi-js] .pi-exp .pi-exp__rail {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-height: none;
+    padding: 0 16px 16px 20px; writing-mode: horizontal-tb; transform: none;
+    font-size: 19px; font-style: italic; white-space: normal; opacity: 1; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  [data-pi-js] .pi-exp .pi-exp__rail::after {
+    content: "+"; flex: none; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; font-style: normal; font-size: 20px; font-weight: 400; line-height: 1;
+    background: var(--h-accent, #f58634); color: #0a0a0a;
+  }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__rail { opacity: 0; }
+  /* the full card (photo, copy, link) fades in as it opens */
+  [data-pi-js] .pi-exp .pi-exp__body { opacity: 0; transition: opacity 0.3s ease; }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__body { opacity: 1; transition-delay: 0.15s; }
+  [data-pi-js] .pi-exp .pi-exp__tag { z-index: 3; }
+}
+
+/* product range, phones: the "View range" link becomes a clear arrow button (the only way into the page) */
+@media (hover: none), (max-width: 900px) {
+  [data-pi-js] .pi-exp .pi-exp__go {
+    gap: 10px; padding: 11px 14px 11px 18px; margin-top: 2px; border-radius: 999px;
+    background: var(--h-accent, #f58634); color: #0a0a0a; font-size: 12.5px;
+  }
+  [data-pi-js] .pi-exp .pi-exp__go svg { width: 16px; height: 16px; transition: transform 0.25s ease; }
+  [data-pi-js] .pi-exp .pi-exp__go:active svg { transform: translateX(4px); }
+}
+
+/* product range on phones: the open card looks exactly like the desktop open card (2026-12-18) -
+   full-bleed photo, light scrim lifting to ink at the bottom, title / copy / "View range" laid over it. */
+@media (hover: none), (max-width: 900px) {
+  [data-pi-js] .pi-exp .pi-exp__card { --exp-open: clamp(380px, 112vw, 460px); }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open,
+  [data-pi-js] .pi-exp .pi-exp__card.is-open:hover,
+  [data-pi-js] .pi-exp .pi-exp__card.is-open:focus-within { height: var(--exp-open); }
+  [data-pi-js] .pi-exp .pi-exp__card { background: #1a1a1a; display: block; }
+  [data-pi-js] .pi-exp .pi-exp__card .pi-exp__img,
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__img {
+    position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%;
+    aspect-ratio: auto; object-fit: cover; margin-top: 0; transform: scale(1.06);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__img { transform: scale(1); }
+  [data-pi-js] .pi-exp .pi-exp__card::after { z-index: -1; opacity: 1; transition: background 0.5s cubic-bezier(0.25, 1, 0.3, 1); }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open::after {
+    opacity: 1; background: linear-gradient(0deg, rgba(8, 8, 8, 0.93) 6%, rgba(8, 8, 8, 0.42) 55%, rgba(8, 8, 8, 0.08) 100%);
+  }
+  [data-pi-js] .pi-exp .pi-exp__body {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 26px 24px 24px;
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+  [data-pi-js] .pi-exp .pi-exp__card.is-open .pi-exp__body { opacity: 1; transform: none; transition-delay: 0.12s; }
+  [data-pi-js] .pi-exp .pi-exp__t { font-size: 22px; white-space: normal; }
+  [data-pi-js] .pi-exp .pi-exp__go {
+    padding: 12px 0; margin: -4px 0 -12px; border-radius: 0; background: none;
+    color: var(--h-accent, #f58634); font-size: 12.5px; gap: 7px;
+  }
+  [data-pi-js] .pi-exp .pi-exp__go svg { width: 13px; height: 13px; }
+}

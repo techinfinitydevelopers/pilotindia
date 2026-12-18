@@ -3213,3 +3213,73 @@ Not fixed (documented to user): no script-src CSP (inline scripts everywhere), f
 ## 2026-12-16 (later) — About hero: panel removed, text-only fix (supersedes the glass-panel entry above)
 - The user did not want a box: the panel/backdrop-filter was removed completely (restored pi-about.css from backups/about-glass-2026-12-16/pi-about.css, the panel version is kept there as pi-about-with-panel.css). Two text-only attempts followed: v40 clipped gradient text (muddy/grey) and v41 .96-alpha letters with a wide navy glow (dull grey halo).
 - Final pi-about.css v42 (about-us.html): fully OPAQUE letters in the palette with a tight dark shadow (translucent fills let the shadow show through and greyed them): eyebrow gold #F4B400, line 1 #FAF7F2 (500), line 2 #FFFFFF (700), "70 years." #FF9A3D (700), sub #FAF7F2, "Contact us" #FFFFFF. No background, border or blur on .pa-hero__copy. Verified 1440 and 390 (computed colours checked). Not committed.
+
+## 2026-12-16 — Responsiveness / loading / rendering audit and fixes (phone 390, tablet 820, desktop 1440)
+Audit: tools/ui-audit.mjs over all 211 sitemap pages x 3 widths (overflow, broken/distorted images, dead controls, text clipping, fonts, tap targets) + a temporary load/CLS audit (25 pages x 3 widths: timings, LCP, CLS, requests, weight, errors) + card-by-card checks. Clean: 0 sideways overflow, 0 broken or distorted images, 0 dead controls, 0 wrong fonts.
+Fixed:
+- Layout shift on the collection pages (spray-guns CLS 0.122 tablet / 0.079 desktop -> 0.027 / 0.014): pg-hero-fit.js (deferred) publishes --pg-hero-vis-h ~1 s into the load; until then the hero film/banner used a 600 px fallback and then jumped to its real size. pg-hero-coll.css v46: film and banner photo stay hidden until the value exists, then fade in; 2.4 s animation fallback opens the gate if the script never runs (tested with the script blocked). Applies to spray-guns, welding, office, airless, power-tools.
+- Blog post LCP 2.7-3.5 s -> ~0.4 s: the featured image was a lazy-load placeholder swapped in after load. cls-fixes.mjs (withFeaturedBox) now writes the real src + srcset (existing 480 px file for phones) + fetchpriority=high at serve time for all 179 posts; serve.mjs ETag marker -l7-.
+- Missing page heading: spray-guns, welding, office, airless, power-tools had no h1 (hero title was an h2). Now h1 with identical computed styles (checked 5 pages x 2 widths); generators tools/product-hero.mjs and tools/rebuild-power-tools.mjs updated so a rebuild keeps it.
+- Privacy: 94 blog posts showed a personal Gmail address as the author name (143 files, 730 occurrences incl. title attributes and structured data) -> "Pilot India"; the author page URLs already redirect to /blogs and the author link has no href; /author/workrahulsinhagmail-com/ paths in structured data -> /author/pilot-india/. Backups: backups/responsive-audit-2026-12-16/author-email/.
+- Phone: product-grid spec line ("> 1000 notes/min counting speed") ran out of its tile and was cut at the screen edge (currency counters, service guns) -> wraps inside the tile (pg-series.css); blog breadcrumb link and "All articles" now 44 px tap targets (pi-post.css).
+Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 page types (no visible effect, files do not exist in the mirror); optional product-photo probe 404 (by design); fx-vh "text clipped" (visually-hidden helper); 792 small phone tap targets are mostly inline links in text and the logo (hit area already extended); image weight (electric-series 35 MB, pneumatic 18 MB, blogs 30 MB, shredders 16 MB): the gallery thumbnails use the full 3-7 MB originals - needs the user's decision because of the "never reduce images" rule. Not committed.
+
+## 2026-12-16/17 — Responsive audit: follow-up (CLS sweep + regression found and fixed)
+- Full CLS sweep (all sitemap pages + every model page + 10 sampled blog posts, 100 URLs x phone/tablet/desktop): every page under 0.04 except one blog post at tablet (0.224). Cause: MY OWN earlier blog-image change - the old lazy placeholder had a built-in shape that reserved the space; the real image has none until its first bytes arrive, and pi-post.css forces width:auto / aspect-ratio:auto !important on the cover, so the box was 0 px tall and the article jumped down by the picture's height (~1 run in 3 on a slow device: 4x CPU, 1.6 Mbps). cls-fixes.mjs now writes width:100% / max-width:<w>px / height:auto / aspect-ratio:<w>/<h> all !important inline (inline !important beats the stylesheet's). Slow-device test: 0 bad runs in 11 (was 4 in 16).
+- Final regression audit (tools/ui-audit.mjs) on every page changed in this round (10 pages x 3 widths): 0 overflow, 0 broken, 0 distorted, 0 dead, 0 clipped, 0 font problems, 0 errors; small phone tap targets on those pages 20 (site-wide earlier 792, mostly inline links).
+- Still open, needs the user: image weight. The gallery thumbnails (66-103 px wide) download the full 3-7 MB originals (electric-series 35 MB, pneumatic 18 MB, paper shredders 16 MB, blogs index 30 MB when scrolled through). Fixing the bytes means separate small thumbnail copies (originals untouched) = against the standing "never reduce images" rule, so it was not done. Also noted: service-guns page loads a 60 MB video (preload metadata); Elementor chunk 404 console noise; optional-photo probe 404.
+- Temporary audit scripts removed. Not committed.
+
+## 2026-12-17 - Office products: "View description" dropdown
+- All 14 office model pages (9 paper shredders, 4 note counters, currency sorter) get a "View description" pill under the model name; click opens a 2-line description written in our own words from the October 2026 Office catalogue. Closes on Esc, outside click, or second click; aria-expanded / aria-controls set.
+- Design (after feedback "too much glow, want clean and minimal"): flat outlined pill + orange chevron, white panel with thin border and 3 px orange edge, no gradient/glow/heavy shadow. Desktop: panel floats under the button (title does not jump). Tablet/phone: opens in the flow.
+- Files: assets/js/pg-product.js (OFFICE_DESC map + markup + toggle; v59), assets/css/pg-product.css (v53). Backups: backups/office-desc-2026-12-17/.
+- Checked on 14 pages x 1440/1020/820/390: 2 lines on desktop and tablet, max 3 on phone, no horizontal overflow, closed panel takes 0 height on tablet/phone.
+- Note: catalogue now lists 25 CC / 31 SC / 38 SC where the site has 22 CC / 26 / 35, so those three descriptions carry no sheet count. Not committed.
+
+## 2026-12-17 - Office descriptions verified against the October 2026 catalogue
+- Descriptions: every claim traced to catalogue text; 6 wordings tightened (08 MC +overload; 16 CC protection vs warnings; 28 CC / 35 dropped "busy"/"sturdy"; C-10 and CV-70 now say IR/UV/magnetic as the catalogue does). pg-product.js v60. Still 2 lines on desktop/tablet.
+- Spec tables on the site vs catalogue (NOT changed, awaiting decision): 08 MC all differs (site looks like a 16 CC table: 2x12, 25.6 L, 13 kg, 500x390x275, 0.10 kW; catalogue 2x13, 20 L, 7.9 kg, 496x352x262, 0.19 kW, 1.6 m/min); 12 CC warranty (site On Site, catalogue Carry in); 16 CC and 16 (16 SC) speed 2.7 vs 2.23, dims 500x390x275 vs 560x390x280, noise, working 10 vs 15; 22 CC vs catalogue 25 CC (sheets, speed 2.2 vs 2.55, 32.7 vs 34 L, working 20 vs 30); 26 vs 31 SC (sheets, speed, capacity, working); 28 CC (speed 2.2 vs 3.2, noise, working 30 vs 60); 35 vs 38 SC (sheets, speed 2.2 vs 3.2, noise, rating). Match fully: 15 CC, CBT-30, CBF-30, PILOT-2101, C-10; CV-70 site adds AC110V/60Hz not in catalogue.
+
+## 2026-12-18 - Descriptions for office models without a catalogue entry
+- 22 CC, 26 and 35 are not in the October 2026 catalogue (it has 25 CC / 31 SC / 38 SC). Their descriptions are now written from each page's own technical data (sheets, cut size, security level, bin, feed) and phrased against the sibling model (26 = strip-cut counterpart of 22 CC). pg-product.js v61. Two lines on desktop/tablet.
+
+## 2026-12-18 - Footer colours reverted
+- Removed the gold rule for `.pi-f2__copy` and `.pi-f2__legal a` (added 2026-12-09) from pi-footer2.css; pi-footer2.css?v=6 on all 278 pages. Checked in browser: credit line rgb(139,139,144), legal links rgb(107,107,112). Not committed.
+
+## 2026-12-18 - Office descriptions unified
+- All 14 office descriptions rewritten in one pattern (what it is + capacity, then the main benefit), plain language, 2 lines on desktop/tablet. Sibling pairs phrased against each other (16 vs 16 CC, 26 vs 22 CC, CBF-30 vs CBT-30). pg-product.js v62.
+
+- 2026-12-18 follow-up: footer background back to black (#0a0a0a) by removing `.pi-f2{background:var(--pi-navy)!important}` from theme/theme.css; restored the phone tap-target rules that my first revert had cut from pi-footer2.css. Verified on /about-us. Not committed.
+
+## 2026-12-18 - "View description" on every product page (from pilot-india-catalogue-october-2026.pdf)
+- Source: assets/media/pilot-india-catalogue-october-2026.pdf (61 pages). 43 new descriptions written in the office pattern (what it is + capacity/cup/key feature, then the benefit) for Evolution (9), Legacy (8), Air brush (7), Service guns (8), Electric/Power tools (5), welding/cutting (3), regulators (2), pressure feed tank (1). Stored in MODEL_DESC (was OFFICE_DESC) in assets/js/pg-product.js, keyed by model slug; v64. Backup: backups/all-desc-2026-12-18/.
+- NOT in the catalogue (no description added): AG-16; Gas Torches Premium (in-built mixer); Electric Airless (PE051), Pneumatic Airless (PP series), Electro Hydraulic (PEH series) = catalogue lists model names only, no text; "Electro Hydraulic (copy)" = duplicate page.
+- In the catalogue but no page on the site: Type-68 S, ASG-25 automatic spray gun, GM500 airless spray gun, TG 350-AT / TG 500-AT tips and tip guards, FBA-25 flashback arrestor.
+
+### 2026-12-18 Industries band lower
+- Pinned "Where Pilot equipment is used" band now sits 48px below viewport centre (pin top 262 -> 310 at 1440x900). Checked at 1440x900 only. Not committed.
+
+### 2026-12-18 Home: phone + tablet polish
+- Audited home at 360/390/768/1024 (touch + desktop emulation). Fixed: hero top air under nav, about photo widths/row alignment, capability list picture overlap on touch/tablet, footer contact card width on tablet. Verified numerically (about shots 342px each at 390; bottom row aligned at 768; cap rows 392px each, no overlap). Not committed.
+
+### 2026-12-18 Industries band: blue air on arrival
+- sec.style.paddingTop = max(topOff,64); progress = (scrollY + topOff - secTop - padTop)/span. At 1440x900 the band now starts 310px below the blue's top edge and stays at 310 once pinned; release point unchanged. Not committed.
+
+### 2026-12-18 Home About section revamp
+- Shortened copy, centred layout, photos in a 3-up row (1 col on phones). Verified 1440/768/390, no horizontal overflow. Not committed.
+
+### 2026-12-18 Home About: videos
+- 3 videos replace the photo trio; verified playing at 1440 (3 videos, 399x249 each). Not committed.
+
+## 2026-12-18 - Descriptions for the 6 products not in the catalogue (local only, not pushed)
+- AG-16, Gas Torches Premium, Electric Airless, Pneumatic Airless, Electro Hydraulic (+ its duplicate page): written from each page's own technical data and related model (AG-03, standard torches). MODEL_DESC in pg-product.js, v66. All 64 product pages now have a description. Awaiting user review before any push.
+
+### 2026-12-18 Capability list: closed accordion on touch
+- Verified by tap tests at 390 and 768: initial all closed, tap opens, arrow tap opens another (previous closes), second tap closes. Not committed.
+
+### 2026-12-18 Product range: vertical accordion on mobile
+- Tap tests 390/768: all closed, tap opens (329/298px at 390), other closes, no navigation on first tap, no horizontal overflow. Not committed.
+
+### 2026-12-18 Product range: open card = desktop look on mobile
+- 390/768 tap tests: open 437/460px, others 112px, no navigation on card tap. Not committed.

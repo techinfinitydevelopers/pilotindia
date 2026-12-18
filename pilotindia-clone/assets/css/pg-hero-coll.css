@@ -263,3 +263,15 @@
   .pg-herofilm::after { background: linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.05) 30%, rgba(10,10,10,.5) 70%, #0a0a0a 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .pg-herofilm video { display: none; } .pg-herofilm { background: #0a0a0a url("../img/pilot-spray-gun-hero-poster.jpg") right center / auto 100% no-repeat; } }
+
+/* 2026-12-16 load gate: --pg-hero-vis-h (the hero's visible height) is published by pg-hero-fit.js, which is deferred and runs about a second
+   into the load. Until then the film / banner photo was drawn at a 600 px fallback and then jumped to its real size and position (layout
+   shift 0.09 on spray-guns, and a visible resize of the photo on welding / office / airless). Now they stay hidden until the value exists,
+   then fade in; the animations open the gate by themselves after 2.4 s if the script never runs. */
+@keyframes pgHeroGateOpen { to { opacity: 1; } }
+@keyframes pgHeroCurtainOff { to { opacity: 0; } }
+.pg-herofilm { opacity: 0; animation: pgHeroGateOpen .01s linear 2.4s forwards; }
+#select-series-re[style*="--pg-hero-vis-h"] .pg-herofilm { opacity: 1; animation: none; transition: opacity .5s ease; }
+#select-series-re.e-con.pg-banner:not(.pg-banner--film)::before { display: block; content: ""; position: absolute; inset: 0; z-index: -1; background: #0a0a0a; pointer-events: none; opacity: 1; animation: pgHeroCurtainOff .01s linear 2.4s forwards; }
+#select-series-re.e-con.pg-banner:not(.pg-banner--film)[style*="--pg-hero-vis-h"]::before { opacity: 0; animation: none; transition: opacity .5s ease; }
+@media (prefers-reduced-motion: reduce) { #select-series-re[style*="--pg-hero-vis-h"] .pg-herofilm, #select-series-re.e-con.pg-banner:not(.pg-banner--film)[style*="--pg-hero-vis-h"]::before { transition: none; } }

@@ -1638,3 +1638,10 @@ body.pg-series { overflow-x: clip !important; }
    model card is built. pg-series.js adds pg-view-ready when it has set the real view. */
 body.pg-view-early:not(.pg-view-ready) #main-content,
 body.pg-view-early:not(.pg-view-ready) .elementor-element.e-parent:has(.pg-prod) { min-height: 100vh; }   /* legacy-series: the series sits in an Elementor container */
+
+/* 2026-12-16 phones: in the 2-column grid the spec line ("> 1000 notes/min counting speed") was as wide as its text, so it ran out of its tile
+   and was cut off at the screen edge. It now stays inside the tile and wraps. */
+@media (max-width: 767px) {
+  .pg-tile__line { max-width: 100%; }
+  .pg-tile__key { max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+}

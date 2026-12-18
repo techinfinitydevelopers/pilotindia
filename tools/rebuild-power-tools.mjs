@@ -79,7 +79,7 @@ const heroHtml = `				<div class="elementor-element elementor-element-bf681cd e-
 <div class="pi-sg-hero">
   <div class="pi-sg-hero__copy">
     <p class="pi-sg-hero__eyebrow">Pilot Power Tools</p>
-    <h2 class="pi-sg-hero__title"><span>Power built for</span> <span>demanding work?</span> <em>Meet your match.</em></h2>
+    <h1 class="pi-sg-hero__title"><span>Power built for</span> <span>demanding work?</span> <em>Meet your match.</em></h1>
     <p class="pi-sg-hero__sub">Heat guns, blowers and more — engineered for automotive, industrial, and household maintenance tasks.</p>
     <div class="pi-sg-hero__cta">
       <a class="pi-sg-hero__btn" href="#model-hg-25">Explore products<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>

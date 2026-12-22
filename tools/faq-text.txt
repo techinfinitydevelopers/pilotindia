@@ -1,0 +1,166 @@
+# FAQ text for tools/set-page-faq.py (client text, pasted 2026-12-22). Format:
+#   @@ <key> <path under pilotindia-clone/>   starts a page
+#   Q <question>                              one question
+#   A <paragraph>                             answer paragraph (several A lines = several paragraphs)
+# Edit this file and re-run: python -X utf8 tools/set-page-faq.py <key|all>
+
+@@ welding_hub welding/index.html
+Q What gas welding equipment do I need for oxy acetylene welding?
+A You need an oxygen cylinder and a dissolved acetylene cylinder, a gas regulator on each, oxygen and acetylene hoses, and a gas cutting or gas welding torch with the right suitable nozzle. Fit flashback arrestors and wear welding goggles. Pilot makes all gas torches, flash back arrestors and gas regulators.
+Q Can one gas welding set weld, braze and cut?
+A Yes, by changing the torch. The same oxygen and acetylene cylinders and regulators can feed a Pilot GT-18 gas torch for welding, GTD & GTS gas torch for brazing, or the GCT-07 torch for gas cutting. Each torch needs the nozzle sized for your metal thickness.
+Q Are Pilot welding and cutting torches certified?
+A Yes. Pilot's GT 18, GTD and GTS gas welding torches and the GCT-07 gas cutting torch are made to IS 7653, under BIS licence CM/L 7700100610. This licence number appears in Pilot's product catalogue.
+Q What are Pilot cutting torches and welding torches made of?
+A Gas cutting and welding torches have sturdy brass bodies with sealed gas valves that help prevent leaks and extend service life. The GTD & GTS hose connectors include a non-return valve.
+Q Where is Pilot welding equipment used?
+A In marine, railways, general industry, service stations, garages, wrought iron furniture making, metal fabrication, construction or demolition work. For a quote on torches, regulators or a full set, send an enquiry on the website or call +91 22 6604 7000.
+
+@@ airless_hub airless/index.html
+Q Is an airless spray painting machine or an HVLP gun better for walls?
+A For large walls and ceilings, an airless machine is a better choice. It pumps paint at high pressure for fast, even coverage of big areas. HVLP guns suit fine finishing on smaller items such as furniture and car panels, where low overspray matters more than speed.
+Q How does an airless paint spray gun work?
+A A pump pushes paint to the gun at very high pressure, and the paint breaks into a fine spray as it leaves a small tip, without compressed air at the gun. Pilot airless machines reach 230 bar on the PE051 and up to 553 bar on the PP 79.
+Q How do I choose an airless spray tip size?
+A Read the tip number to identify the spray angle and orifice size. The first digit of a 3-digit number or the first two digits of a 4-digit number indicate the spray angle in tens of degrees (e.g., 517 = 50°, 1235 = 120°). The last two digits indicate the orifice size in thousandths of an inch (e.g., 517 = 0.017", 1235 = 0.035").
+A Thicker materials generally require a larger orifice, while thinner materials require a smaller one.
+A PILOT's reversible Turn-Clean Tips are available in:
+A TG 350-AT: Sizes 107 to 1223.
+A TG 500-AT: Sizes 107 to 1235.
+Q Which airless spray gun machine should I choose: electric, electro hydraulic or pneumatic?
+A Choose the PE051 electric airless spray gun for interior and exterior painting on a 230 V supply. Choose the electro hydraulic series for putty, waterproofing, grouting and flooring. Choose a pneumatic airless sprayer for industrial, marine and protective coatings, including epoxy and PU.
+Q How much area can an airless machine cover in a day?
+A It depends on the machine's flow, the tip size, the material, the surface and how much masking the job needs. Pilot machines deliver from 3.9 L/min (PE051) to 11.4 L/min (PP 38 and PP 68). Call +91 22 6604 7000 for an estimate for your project.
+
+@@ home index.html
+Q Is Pilot a spray gun manufacturer in India?
+A Yes. Pilot designs and manufactures its spray guns in India, with in-house machining & development centers at its Andheri, Khalapur & Pune plants. The range covers Spray Guns: Automatic, HVLP, EVO (Hybrid), Legacy (Conventional), Airbrush Pro, Service Guns and Electric Sprayers, Pressure Feed Tanks and Airless Spray Machines.
+Q Is Pilot also a welding equipment manufacturer?
+A Yes. Alongside surface coating equipment, Pilot manufactures GT-18 Gas Welding and GTD & GTS brazing torches, the GCT-07 gas cutting torch and GR Series of single stage gas regulators. Pilot also makes Power Tools such as Heat Guns, and Electric Blowers.
+Q How do I find industrial equipment dealers in India for Pilot products?
+A Ask Pilot for the dealer nearest to you. Pilot sells through 700 + authorised dealers and 5,000 sub-dealers across India. Call +91 22 6604 7000, WhatsApp +91 99303 47000 or email info@pilotindia.com with your city and the product you need.
+Q Does Pilot offer after-sales support and spare parts?
+A Yes. Pilot runs a customer service desk at csd@pilotindia.com for after-sales help on its products. Spray Gun/Service Gun/Gas Cutting & Welding spares such as Aircaps, Needles, Nozzles, Seals & Washers, Valves, Knobs, O-Rings etc, Airless Spray System spares such as turn-clean tips, tip guard, filter elements, high pressure hoses and seals, and genuine spare parts are available for the Power Tools range.
+Q Which industries use Pilot surface coating equipment?
+A As a surface coating equipment manufacturer in India, Pilot serves more than 20 application areas, including automobiles, heavy industries, railways, marine & ship building, steel & fabrication, construction & infrastructure equipment, wood & furniture, foundries, pharmaceuticals, testing laboratories, textiles and artisans. It is used in small workshops as well as large industrial plants.
+
+@@ spray_hub spray-guns/index.html
+Q Which nozzle size should my paint spray guns have?
+A Use a smaller nozzle for top coats and a larger one for thicker material. In Pilot's range, the HVLP 03 and HVLP 06 have 1.3 mm - 1.0 mm nozzles for fine finishing, Legacy Type 59 and P-70 guns have 1.4 mm - 1.7 mm for general work, and the Type 68 & AB-16 Pro have 0.8 mm - 0.5 mm for detailing work.
+Q Which paint sprayer gun- HVLP, EVO, Legacy (Conventional) or Electric: should one buy?
+A Choose an HVLP or EVO Series for less overspray and lower paint use. Choose a Legacy Series (Conventional) for higher air pressure and super-fine atomisation. Choose an electric gun (E-88) when you have no compressor and only need small coating or disinfecting jobs.
+Q What does a paint spray gun machine setup need?
+A An air spray gun needs an air compressor of the right size, an air hose, and a cup or pressure feed tank. Pilot lists a minimum compressor for every gun, from 1 HP for the Type 64 to 2 HP for the HVLP 03. An electric spray gun needs only a socket.
+Q How do I clean spray guns for painting after use?
+A Immediately after completing the painting job, empty any leftover paint from the cup and pour suitable cleaning agent or solvent into it. Spray the cleaning agent through the gun until the paint passages, nozzle and needle are thoroughly flushed and clean. Use a cleaning brush to clean the aircap & needle and rinse with the appropriate solvent to remove any remaining paint residue. Allow all components to dry completely before reassembling.
+A Disassembly of the nozzle is not necessary for routine cleaning. Remove this component only if there is a major blockage requiring thorough cleaning. Paint left to dry inside the spray gun can clog or jam internal passages, affecting its performance and spray pattern.
+Q How long does a spray gun nozzle last?
+A Pilot rates a spray gun nozzle at about 150 to 200 hours of refinishing work, or roughly 15 to 20 average jobs. Actual life depends on how often you spray, the materials you use and how well you clean the gun after each job.
+
+@@ pneumatic pages/pneumatic-series.html
+Q What does the pump ratio on a pneumatic airless sprayer mean?
+A It is how many times the pump multiplies the air pressure. Fluid pressure is roughly the ratio times the air input, so the PP 79, with a 79:1 ratio and up to 7 bar air input, delivers paint to the airless paint spray gun at up to 553 bar.
+Q What air compressor does a pneumatic airless paint sprayer need?
+A One that supplies enough air volume at up to 7 bar. Pilot lists air use per litre sprayed: 1.75 cfm on the PP 38, 1.95 on the PP 48, 2.75 on the PP 63, 2.95 on the PP 68 and 3.25 on the PP 79. Multiply by your planned output.
+Q Why choose an air-powered airless spray machine for epoxy and PU?
+A It handles tough epoxy and PU with up to 100% solids, solvent-free coatings and cement based putty. Pilot's Super Breath Air Motor runs stall-free with less pulsation and no icing, and one pump can run multiple guns on large jobs.
+Q Which PP model should I choose?
+A For the most flow, choose the PP 38 or PP 68 at 11.4 L/min. For the highest pressure, choose the PP 79 at 553 bar. The PP 48 (336 bar, 9.6 L/min) and PP 63 (441 bar, 7.2 L/min) sit in between.
+Q Where is a high pressure airless spray gun system like this used?
+A In industrial painting, ship and marine painting, railways, pipe and protective coating, and pre-engineered building and structural fabrication. Pilot's gun is lightweight, with a stainless steel pressure chamber and wetted parts.
+
+@@ hydraulic pages/electro-hydraulic-series.html
+Q Can an airless spray painting machine spray wall putty?
+A Yes. Pilot calls its electro hydraulic series the best choice for spraying cement based wall putty. It also sprays airless plasters, grouting chemicals, waterproofing, floor and roof coatings, road marking and kerb coatings, and paint and protective coatings.
+Q Single phase or three phase: which electro hydraulic model do I need?
+A Match the model to your site supply. On 230 V single phase, choose the PEH2261 (6.1 L/min, 276 bar) or PEH2243 (4.3 L/min, 364 bar). On 415 V three phase, choose the PEH3071 (7.1 L/min, 288 bar) or PEH3043 (4.3 L/min, 448 bar).
+Q How does an electro hydraulic airless sprayer work?
+A An electric motor drives Pilot's springless hydraulic motor, which powers a stainless steel pump. The pump pushes material to the gun at up to 448 bar on the PEH3043. The springless design runs without stalling, even with thick materials such as putty.
+Q Is it a good commercial spray paint machine for contractors?
+A Yes. It is built for professional contractors, with a durable stainless steel pump section and a robust cart for moving between sites. Listed spare parts include spray guns, turn-clean nozzle, filter element, high pressure hose and seals.
+Q What affects the price of this pressure paint machine?
+A Mainly the model you choose, which depends on your power supply, flow and pressure needs, plus any extra guns, hoses or spares. Check your site supply, then send an enquiry or call +91 22 6604 7000 for current prices.
+
+@@ electric_series pages/electric-series.html
+Q Does the PE051 electric airless spray machine run on single phase power?
+A Yes. The PE051 runs on a 230 V, 16 A single phase supply, so it can work from a standard site connection. Built-in voltage and current protection guard the machine against supply problems, and dry run protection stops damage when the pump runs empty.
+Q What can this electric airless painting machine spray?
+A The PE051 is built for interior, exterior and industrial painting and for structural fabrication work. It suits professional painting contractors who need fast, even coverage on walls, ceilings and steel. For putty, waterproofing or grouting, choose Pilot's Electro Hydraulic Series.
+Q How much flow and pressure does the PE051 electric airless spray gun deliver?
+A Up to 3.9 L/min at a maximum working pressure of 230 bar. Power comes from an indigenous 1500 W (2 HP) brushless DC motor, controlled by a smart drive controller with a digital display and a separate pressure potentiometer. It comes in stand or trolley versions.
+Q How is this electric airless spray painting machine built to last?
+A It has tungsten carbide valve seats, hard coated piston and cylinders, and a reusable stainless steel filter. A quick-open suction valve makes cleaning faster, and built-in dry run, voltage and current protection guard the machine.
+Q What affects the electric spray paint machine price?
+A Mainly the version you pick (stand or trolley) and any extra guns, hoses or tips you need. For current prices on the PE051, send an enquiry on the website or contact your nearest Pilot dealer.
+
+@@ electric_guns pages/electric-spray-guns.html
+Q What jobs is an electric paint sprayer best for?
+A Small coating and spraying jobs: furniture, sculpture painting, wood preservatives, insecticides, housekeeping and disinfection, where the E-88's 0.26 L/min output is enough. For painting whole walls and ceilings, an airless machine such as the Pilot PE051 is faster.
+Q How does an electric paint sprayer gun work?
+A A built-in pump draws liquid from the 0.8 L suction cup and sprays it through the nozzle, with no compressor needed. The E-88 runs on 65 W from a 220–230 V or 110 V socket and reaches up to 150 bar, so you simply plug in and spray.
+Q Which electric spray guns should I choose: E-88 or TEX-90?
+A Choose the E-88 to spray paint, preservatives, insecticides or disinfectants, at up to 0.26 L/min. Choose the TEX-90 stain removing gun, with an adjustable nozzle head and 0.06 L/min output, for textile, laundry and carpet cleaning.
+Q Can I use an electric spray paint gun for cars?
+A No. The E-88 with its 0.3 mm - 1.2 mm nozzles (standard size supplied: 1.2 mm) suit primers, base coats and thin flowing enamels. They are best used for small DIY spot painting jobs in wooden fences, furniture cabinets, outdoor metal doors and general disinfection.
+Q What affects the electric paint sprayer price?
+A Mainly the model (E-88 or TEX-90) and the extra nozzles you need (0.3 mm - 1.2 mm on the E-88). For current prices, send an enquiry on the website or call +91 22 6604 7000.
+
+@@ tanks pages/pressure-feed-tanks.html
+Q How do I set the pressure on a pressure feed tank?
+A Connect compressed air to the tank and use its air regulator to set the fluid outlet pressure, never above the 60 psi (4 bar) maximum inlet. Start low, test spray, and raise the pressure in small steps until the paint flows evenly. The relief valve guards against over-pressure.
+Q When do spray guns for painting need a pressure feed tank instead of a cup?
+A Use a tank for large areas and continuous painting. It removes frequent cup refilling, lets you thin paint in bulk for less colour variation, makes the gun lighter to hold, and lets you spray in any position. Agitation keeps the paint mixed throughout the job.
+Q What size pressure feed tank do I need?
+A Choose the 10 L tank (17.5 kg) for shorter jobs or the 20 L tank (21.5 kg) for longer runs with fewer refills. Both take up to 60 psi (4 bar) air inlet pressure. A 40 L size is listed as coming soon.
+Q Which high pressure spray guns connect to a Pilot pressure feed tank?
+A The HVLP 08 and Legacy Type P-70, each with or without its cup. This covers both HVLP and conventional high pressure spray guns. The cup-less versions are lighter to hold during long painting runs.
+Q How do I clean a pressure feed tank after use?
+A Release the air pressure from the tank first. Empty the leftover paint, then flush the tank, fluid hose and gun with the solvent that suits your paint until it runs clean. Clean straight after the job, before paint can dry in the hose or regulator.
+
+@@ service pages/service-guns.html
+Q How are service guns different from spray guns?
+A While spray guns apply the paint; service guns handle the surface preparation jobs around it. They blow off dust, wash with foam or water, spray oil/lubricants and foundry coatings, sand blast surfaces and apply underbody coating in garages, workshops and general industry.
+Q Which work tools do I need for cleaning, blasting and coating?
+A Pick by job: AG-03 for air blowing, FG-17 for foam cleaning, PCG-01 for pressure washing, OG-03 for oil spraying, FG-03 for foundry work, SBG-03 for sand blasting, and UBG-03 for underbody coating.
+Q What compressor does a sand blasting gun need?
+A Pilot's SBG-03 sand blasting gun needs at least a 2 HP compressor and uses 212 L/min (7.5 cfm) at 4 kg/cm², with a 4 mm nozzle. The SBG-03 has a gravity cup.
+Q What is the best gun for foam washing cars?
+A The FG-17 foam gun. It cleans cars, car seats, sofas and glass with low water wastage, using a 0.8 L cup at 5 to 7 kg/cm². For heavier washing with water, the PCG-01 pressure cleaning gun works up to 40 kg/cm² at 8.5 to 28 L/min.
+Q Which spray painting equipment applies underbody coating?
+A The UBG-03 underbody coating gun. It sprays anti-rust, mono-component and soundproofing compounds through a fixed or flexible nozzle at 3.5 kg/cm², needs a 2 HP compressor, and is used in garages, service stations and workshops.
+
+@@ airbrush pages/air-brush.html
+Q Is a dual action airbrush gun good for beginners?
+A Yes, with a little practice. All Pilot airbrushes are dual action, so one trigger controls both air and colour, giving finer control of lines and shading. Beginners can start with the AB-10/AB-12/AB-15, which have 5 ml/10 ml/15 ml cups respectively.
+Q Which air brush spray gun suits cake decorating, makeup or body art?
+A For fine detail on cakes, faces or nails, choose a 0.3 mm model such as the AB-10 Pro/AB-12 Pro/AB-15 Pro. For covering larger areas, such as body tanning, choose the AB-16 Pro with its 0.5 mm nozzle and 30/60 ml cup. Pro models add built-in air control.
+Q What compressor does an airbrush sprayer need?
+A A small compressor is enough. Pilot airbrushes need a minimum pressure of 1.5 kg/cm² and use only about 5 L/min (0.17 cfm) of air, so you do not need a large workshop compressor. Pro models let you fine-tune the airflow in the airbrush.
+Q Which nozzle size should an airbrush paint gun have?
+A Choose 0.3 mm for thin lines, fine shading and stencil detail; the AB-10 Pro/AB-12 Pro/AB-15 Pro use it with an output of about 2 cc/min. Choose the 0.5 mm nozzle on the AB-16 Pro when you need more colour flow over larger areas.
+Q What can I spray with an art paint sprayer like an airbrush?
+A Any colouring agent, including paints, inks and dyes, for free-hand or stencil designs. Pilot airbrushes, with stainless steel needles and nozzles, are used in art and handicraft, food decoration, makeup and body art, photo and fashion studios, and the glass industry. Airbrush guns are also called pen guns.
+
+@@ legacy pages/legacy-series.html
+Q Gravity feed or suction feed: which air sprayer paint gun should I choose?
+A Choose gravity feed for good control with slightly less air, and suction feed for a bigger cup and fewer refills. In the Legacy range, the Type 59 & Type P-80 have a 0.57 L & 0.75 L gravity cups, while the Type P-70 has a 1 L suction cup or comes without a cup for a pressure feed tank.
+Q How does a conventional high pressure paint sprayer work?
+A It uses higher air pressure, 2 to 5 kg/cm² on Legacy models, to break paint into very fine droplets. This super-fine atomisation gives a smooth, high-quality finish and lets you coat almost any type of surface or object.
+Q Which Legacy gun is best as a paint spray gun?
+A The Type-59, with a 0.57 L gravity cup, standard 1.6 mm nozzle (also available in different nozzle sizes) and 2 to 4 kg/cm² working pressure. It runs on a 1 to 2 HP compressor and is used for automobiles, furniture, industrial coatings and pharmaceuticals. For small parts, the Type-64 has a 0.34 L cup. All Pilot guns have S.S & Nylon Cups as an option.
+Q What compressor does a Legacy paint spray gun machine need?
+A At least 1 HP for the Type 64 and Type 68 models, 1 to 2 HP for the Type 59 models, and 2 HP for the Type P-70 and P-80. Send an enquiry if you need help matching a Legacy gun to the compressor you already have.
+Q Which Legacy guns suit large surfaces such as railway coaches and ships?
+A The Type P-70 and P-80. The P-70 has a 1 L suction cup, or comes without a cup for a pressure feed tank, and is used in railways and ship-building. The P-80 has a 0.75 L gravity cup and an output of 400 cc/min.
+
+@@ evolution pages/evolution-series.html
+Q Which is the best automotive spray gun in the Evolution Series?
+A For car refinishing, start with the HVLP 03, an HVLP auto paint sprayer with a 0.57 L gravity cup and 1.3 mm nozzle for an even, low-overspray finish. For larger panels and long runs, the HVLP 08 has a 1 L suction cup and connects to a pressure feed tank.
+Q What size compressor does an HVLP paint sprayer gun need?
+A Pilot lists a 2 HP minimum compressor for the HVLP 03 and HVLP 08. The HVLP 08 uses 340 to 370 L/min (12 to 13 cfm) at 2 to 4 kg/cm². The smaller HVLP 06 needs 1 HP and 115 to 170 L/min. The compressor must supply this air continuously.
+Q What is a high volume low pressure paint sprayer?
+A It is a spray gun that atomises paint with a large volume of air at low pressure. More paint lands on the job, so you get higher transfer efficiency, less overspray, lower material use and less pollution. Pilot's HVLP guns work at 2 to 4 kg/cm².
+Q What is the difference between Pilot HVLP and HP (EVO) spray guns?
+A HVLP guns focus on transfer efficiency, with less overspray and material use. HP (High Performance) guns (soon to be upgraded into EVO series) combine HVLP benefits with Legacy Series finish quality. The Evo series is built for high speed finishing and can also suit larger jobs with pressure feed tank compatibility.
+Q Which car paint sprayer gun suits small parts and touch-ups?
+A The HVLP 06, with a 1.0 mm nozzle, round and fan spray patterns and a 1 HP minimum compressor. For shading and blending on very small areas, the HP 68 has a 0.14 L gravity cup and 0.8 mm nozzle.

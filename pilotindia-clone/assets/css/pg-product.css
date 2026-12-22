@@ -378,3 +378,6 @@ html.pgp-soon-lock { overflow: hidden; }
   .pgp-desc.is-open .pgp-desc__panel { grid-template-rows: 1fr; margin-top: 10px; padding: 13px 18px 14px 20px; border-width: 1px; border-left-width: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { .pgp-desc__btn, .pgp-desc__ch, .pgp-desc__panel { transition: none !important; } }
+
+/* 2026-12-22: FAQs the client asked for on the office, shredder, counter and sorter pages carry .pi-faq--keep and stay visible in the model view */
+body.pg-view-model #faq.pi-faq.pi-faq--keep { display: block !important; }

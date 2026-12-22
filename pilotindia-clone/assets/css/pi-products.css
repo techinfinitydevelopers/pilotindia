@@ -271,7 +271,7 @@
 .pp-cta .pp-btn--fill:hover { background: #fff; border-color: #fff; }
 
 /* ---- responsive ---- */
-@media (max-width: 1100px) { .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1280px) { .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
   .pp-hero { margin: 10px 10px 0; padding-top: 112px; border-radius: 22px; }
   .pp-hero .pp-wrap { padding-left: 22px; padding-right: 22px; }
@@ -399,3 +399,52 @@
       var(--pp-ink);
   }
 }
+
+/* ---- hero film (2026-12-22): the spray gun loop replaces the banner photo. The 16:9 film is fitted to the hero height and anchored right
+   (the whole gun is always in view); its left edge dissolves into the dark panel so the headline sits on clean dark. On phones the film
+   gets its own full-width 16:9 band above the text. ---- */
+.pp-hero--film { background: var(--pp-ink); }
+.pp-hero--film .pp-wrap { position: relative; z-index: 2; }
+.pp-herofilm { container-type: size; --wv: calc(100cqh * 1.7778); position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; background: var(--pp-ink); }
+.pp-herofilm video { position: absolute; display: block; top: 0; right: 0; height: 100%; width: auto; aspect-ratio: 16 / 9; max-width: none; object-fit: cover; }
+.pp-herofilm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--pp-ink) 0, var(--pp-ink) 38%, rgba(10,10,10,.92) 44%, rgba(10,10,10,.72) 52%, rgba(10,10,10,.42) 61%, rgba(10,10,10,.18) 70%, rgba(10,10,10,.05) 79%, rgba(10,10,10,0) 88%), linear-gradient(180deg, rgba(10,10,10,.25) 0, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 82%, rgba(10,10,10,.45) 100%); }
+@media (max-width: 1280px) {
+  .pp-hero.pp-hero--film { padding-top: calc(56.25vw + 18px); }
+  .pp-herofilm { inset: 0 0 auto 0; height: 56.25vw; }
+  .pp-herofilm video { right: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pp-herofilm::after { background: linear-gradient(180deg, rgba(10,10,10,.4) 0, rgba(10,10,10,0) 28%, rgba(10,10,10,.1) 62%, var(--pp-ink) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .pp-herofilm video { display: none; } .pp-herofilm { background: var(--pp-ink) url("../img/pilot-spray-guns-loop-poster.jpg") right center / auto 100% no-repeat; } }
+
+/* ---- hero glass (2026-12-22): the black area left of the film is now a blurred, product-free frame of the film itself (pp-hero-glass-bg.jpg:
+   a still with the gun removed, Gaussian-blurred), tinted for text contrast and fading into the sharp film. The copy sits on a frosted
+   glass card (backdrop blur) that overlaps the start of the film, and starts further left than before. ---- */
+.pp-hero--film { background: linear-gradient(rgba(10,10,10,.40), rgba(10,10,10,.40)), url("../img/pp-hero-glass-bg.jpg") center / cover no-repeat, var(--pp-ink); }
+.pp-herofilm::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(10,10,10,.28) 0, rgba(10,10,10,0) 20%, rgba(10,10,10,0) 80%, rgba(10,10,10,.4) 100%); }
+.pp-herofilm::after { z-index: 1; background: linear-gradient(rgba(10,10,10,.40), rgba(10,10,10,.40)), url("../img/pp-hero-glass-bg.jpg") center / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0,0,0,1) calc(100% - var(--wv) + var(--wv) * 0), rgba(0,0,0,0.9) calc(100% - var(--wv) + var(--wv) * 0.03), rgba(0,0,0,0.66) calc(100% - var(--wv) + var(--wv) * 0.08), rgba(0,0,0,0.4) calc(100% - var(--wv) + var(--wv) * 0.14), rgba(0,0,0,0.2) calc(100% - var(--wv) + var(--wv) * 0.2), rgba(0,0,0,0.07) calc(100% - var(--wv) + var(--wv) * 0.27), rgba(0,0,0,0) calc(100% - var(--wv) + var(--wv) * 0.36)); mask-image: linear-gradient(90deg, #000 0, rgba(0,0,0,1) calc(100% - var(--wv) + var(--wv) * 0), rgba(0,0,0,0.9) calc(100% - var(--wv) + var(--wv) * 0.03), rgba(0,0,0,0.66) calc(100% - var(--wv) + var(--wv) * 0.08), rgba(0,0,0,0.4) calc(100% - var(--wv) + var(--wv) * 0.14), rgba(0,0,0,0.2) calc(100% - var(--wv) + var(--wv) * 0.2), rgba(0,0,0,0.07) calc(100% - var(--wv) + var(--wv) * 0.27), rgba(0,0,0,0) calc(100% - var(--wv) + var(--wv) * 0.36)); }
+.pp-glass { margin-left: -16px; }   /* plain text (no card), nudged left */
+@media (max-width: 1280px) {
+  .pp-hero--film { background: var(--pp-ink); }
+  .pp-herofilm::before { display: none; }
+  .pp-herofilm::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(180deg, rgba(10,10,10,.4) 0, rgba(10,10,10,0) 28%, rgba(10,10,10,.1) 62%, var(--pp-ink) 100%); }
+  .pp-glass { margin-left: 0; }
+}
+
+/* ---- hero film, phone + tablet (2026-12-22): stacked layout at <=1280px. The film band has one height variable (--ppf-h): ~44vw on tablets
+   (capped at 400px so the headline is not pushed below the fold), 78vw on phones so the gun is big enough and sits clear of the nav pill
+   (cover, focused low). The band fades into the dark panel at its bottom; the top gets a light shade for the nav. ---- */
+@media (max-width: 1280px) {
+  .pp-hero--film { --ppf-h: clamp(300px, 44vw, 400px); }
+  .pp-hero.pp-hero--film { padding-top: calc(var(--ppf-h) - 12px); }
+  .pp-herofilm { height: var(--ppf-h); }
+  .pp-herofilm video { object-position: 50% 72%; }
+  .pp-herofilm::after { background: linear-gradient(180deg, rgba(10,10,10,.38) 0, rgba(10,10,10,0) 24%, rgba(10,10,10,0) 52%, rgba(10,10,10,.7) 82%, var(--pp-ink) 100%); }
+}
+@media (max-width: 767px) {
+  .pp-hero--film { --ppf-h: max(280px, 80vw); }
+  .pp-hero.pp-hero--film { padding-top: calc(var(--ppf-h) - 6px); }
+}
+
+/* ---- FAQ on the Products page (2026-12-22): the shared accordion (pi-accordion.css), set into the page like the other rounded panels ---- */
+.pi-products .pi-faq { margin: clamp(56px, 8vw, 96px) 18px 0; border-radius: 28px; }
+@media (max-width: 767px) { .pi-products .pi-faq { margin: 56px 10px 0; border-radius: 22px; } }

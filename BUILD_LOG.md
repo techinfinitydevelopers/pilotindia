@@ -3283,3 +3283,40 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 
 ### 2026-12-18 Product range: open card = desktop look on mobile
 - 390/768 tap tests: open 437/460px, others 112px, no navigation on card tap. Not committed.
+
+## 2026-12-22 - Spray gun video loop (10 clips, whip-pan transitions)
+- Source: two zips from Downloads (14 clips numbered 7-20, 1080p 30 fps, 1.2-3.1 s). Used the 10 sharpest/cleanest: 7, 10, 13, 16, 19, 12, 14, 9, 15, 20 (dropped hazy 8, 17, 18 and the soft 11).
+- Same set and camera in every clip, so a crossfade would ghost two guns. Transitions are 10-frame whip pans (camera sweeps to the next gun, easeInOutQuart, 32-sample motion blur); the last clip whips back to the first so it loops with no jump (wrap frame diff 8.8 vs 8.7 normal).
+- Output: pilotindia-clone/assets/media/pilot-spray-guns-loop.mp4 - 19.03 s, 1920x1080, 30 fps, H.264 crf 16, 25.8 MB, no audio. Not wired into any page, not committed. Builder: tools/spray-gun-loop.py <out.mp4> <folder with 7.mp4..20.mp4>.
+
+## 2026-12-22 - Spray gun loop v2 (even transitions) + Products page hero
+- Rebuilt the loop so every clip holds the same time (59 frames, centre cut) and every whip-pan transition is the same length (12 frames, 0.4 s). Clip 16 (1.2 s) was too short for that, so clip 11 replaced it. Order: 7, 10, 13, 11, 19, 12, 14, 9, 15, 20. 15.67 s, 1080p30, 21 MB, silent, loops cleanly (wrap diff 8.4 vs 6-9 normal).
+- Added as the Products page (all collections) hero: pages/products.html (pp-hero--film + video, poster assets/img/pilot-spray-guns-loop-poster.jpg), pi-products.css v8 (desktop: right-anchored, left fade into dark; phone: own 16:9 band above the text). Verified playing at 1440/1020/820/390, no horizontal overflow. Spray-guns page hero untouched. Not committed. Backup: backups/products-hero-film-2026-12-22/.
+
+## 2026-12-22 - Products hero: glass panel + product-free blurred backdrop
+- Left black area of the Products hero replaced by a blurred still from the loop with the gun removed (assets/img/pp-hero-glass-bg.jpg, from clip 7 frame: gun patched out, Gaussian sigma 24, 82 KB). It fades into the sharp film using a mask tied to the video's own left edge (container query units, --wv), so no seam at any width.
+- Copy sits on a frosted glass card (.pp-glass: backdrop blur 18px, 7% white, 1px light border) and starts further left (text x 82 -> 67 at 1440).
+- Layout stacks (film band above text, no card) at <=1360px so the gun is never hidden behind the card; phone/tablet unchanged. pi-products.css v14, products.html wrapper div. Backup: backups/products-glass-2026-12-22/. Not committed; new jpg + mp4 + poster need explicit git add.
+
+## 2026-12-22 - Products hero: card removed, text only; loop v3 (slower, softer transitions)
+- Removed the glass card (not requested). Text is plain again on the blurred product-free backdrop, nudged 16 px left (.pp-glass margin only). Film stacks above the text at <=1280px so text never covers the gun; desktop >=1281 unchanged layout. pi-products.css v17.
+- Loop v3: transitions 12 -> 18 frames (0.4 -> 0.6 s) and the whip easing (quartic, peak speed 4x average) replaced by smootherstep (peak 1.9x), motion blur samples 40, shutter 0.7. Peak speed about 3x lower. 13.67 s, 1080p30, 16.9 MB, loops (wrap diff 8.7, max jump 26.7). Previous 12-frame version kept in backups/products-glass-2026-12-22/. Not committed.
+
+## 2026-12-22 - Products hero: phone + tablet fix
+- Problem: stacked film band was 56vw of the viewport, so at 1024-1280 it was 576-720 px tall and pushed the headline below the fold; on phones (203 px band) the gun sat under the nav pill and was tiny.
+- Fix (pi-products.css v18, appended block): one variable --ppf-h per width. <=1280: clamp(300px, 44vw, 400px); <=767: max(280px, 80vw). Video cover, focused low (50% 72%) so the gun clears the nav; stronger fade into the dark panel at the band bottom, light shade at top for the nav. Text padding follows --ppf-h.
+- Checked 360/390/768/1024/1280: playing, no horizontal overflow, headline + stats inside the first screen on phone/768. Desktop >=1281 untouched. Backup: backups/products-mobile-2026-12-22/. Not committed.
+
+## 2026-12-22 - New FAQs on 9 pages (client text)
+- Products (all collections), Office, Paper Shredders, Currency Counters, Currency Sorters, Power Tools, Gas Regulators, Gas Cutting Torches, Gas Welding/Brazing Torches: 5 Q&As each, the client's own wording, in the shared accordion (pi-accordion). Office, Counters, Sorters, Power Tools had an older FAQ - replaced. Others had none - added before </article> (Products: before the closing CTA, rounded panel like the other sections, pi-products.css v19).
+- Tool: tools/set-page-faq.py <key|all> [--dry] (keys: office, shredders, counters, sorters, powertools, regulators, cutting, welding) holds all the text; idempotent (replaces an existing pi-faq section).
+- Gotchas found: (1) pi-accordion.css only collapses closed answers once <html> has data-pi-acc (head inline script) - the tool adds it, without it every answer showed open. (2) pg-product.css hides #faq.pi-faq in the model view (sorters is a single model page, so the FAQ was display:none); new sections carry pi-faq--keep + an override rule (pg-product.css v54 on 16 pages). (3) Playwright element screenshots of the tall FAQ came out blank; scroll + viewport screenshot instead.
+- Checked at 1440 and 390 on all 9 pages: visible, 5 items, closed panels collapsed, clicking Q4 opens only Q4, no horizontal overflow. Not committed. Backups: backups/faq-pages-2026-12-22/ (+ products-faq-, sorters-faq-, counters-faq-).
+
+## 2026-12-22 - FAQs on 13 more pages (client text)
+- Added the client's 5 Q&As to: Home (index.html), Spray Guns hub (replaced the old FAQ), Welding hub (welding/index.html), Airless hub (airless/index.html), Electric Series, Electric Spray Guns, Pneumatic Series, Electro Hydraulic Series, Pressure Feed Tanks, Service Guns, Air Brush, Legacy Series, Evolution Series.
+- All text lives in tools/faq-text.txt (@@ key path / Q / A lines); tools/set-page-faq.py reads it. Re-run: python -X utf8 tools/set-page-faq.py <key|all>.
+- Edits to client text: "railwayss" -> "railways"; "aso available" -> "also available"; airless tip-size bullet list written as separate lines; Air Brush Q5 full stop added.
+- Home FAQ goes after the closing band, before </main> (ANCHOR in the tool). Inside the featured insights card it was hidden by the reveal animation.
+- Checked on all 13 pages: one FAQ, 5 items, opacity 1, no hidden ancestors, click opens one item; 1440 and 390 px, no horizontal overflow. Backups: backups/faq-pages-2026-12-22-b/.
+- Not committed. Not yet covered: blog posts, products-hub pages with other FAQs.

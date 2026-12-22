@@ -3342,3 +3342,7 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 - Held: Type 68 S (no card on site).
 - Open question: first FAQ item is open on all 22 accordion pages; not changed.
 - Not committed.
+
+## 2026-12-22 - Pushed f6fedaa to origin/main
+- Model FAQs from the SEO worksheet: 76 of 77 rows (Type 68 S held). Static cross-check of all 76 rows against tools/product-faq-sheet.json: no problems. Fixed duplicate accordion ids on stacked blocks before commit.
+- 76 files staged by explicit path (72 pilotindia-clone, 4 tools/logs). mockups/ and tools/zz-* left untracked.

@@ -236,3 +236,9 @@ html[data-pi-acc] .pi-acc__item[data-state="open"] > .pi-acc__panel {
 .pi-faq .pi-faq__h { text-align: center; }
 .pi-faq .pi-faq__h::after { margin: 16px auto 0; }
 .pi-faq .pi-faq__wrap > .pi-acc { width: 100%; max-width: 880px; }
+
+/* product FAQ per model: shown only in model view on its own card (set-model-faq.py) */
+.pi-faq--model{display:none}
+body.pg-view-model .pi-faq--model.is-current{display:block}
+/* a model view with no product FAQ of its own keeps the series FAQ */
+body.pg-view-model #faq.pi-faq.pi-faq--fallback{display:block !important}

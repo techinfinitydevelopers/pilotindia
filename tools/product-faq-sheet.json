@@ -1,0 +1,2158 @@
+[
+ {
+  "model": "HVLP 03",
+  "series": "evolution-series",
+  "card": "model-hvlp-03",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Pilot HVLP 03 used for?",
+    "The HVLP 03 is a gravity-feed high volume low pressure paint sprayer, or HVLP paint sprayer gun, for industrial, automobile, textile, furniture and sports coating. It has a 0.57 L cup, a 1.3 mm nozzle and a 430 mm maximum pattern width at a 200 mm (8 in) gun distance, so one pass covers a wide area."
+   ],
+   [
+    "What compressor does an automotive HVLP spray gun like the HVLP 03 need?",
+    "The HVLP 03 needs a compressor of at least 2 HP. It runs at 2 to 4 kg/cm2 and uses 340 to 370 L/min (12 to 13 CFM) of air, so check your compressor's delivery against these figures before you buy. For help matching a compressor, call +91 22 6604 7000."
+   ],
+   [
+    "Can the HVLP 03 work as an HVLP car paint sprayer?",
+    "Yes, automobiles are one of its listed uses. The 1.3 mm nozzle and 0.57 L gravity cup deliver 250 cc/min, and the built-in spreader control lets you switch the fan width. The same gun is also listed for furniture, textile and sports goods, so one gun covers several jobs."
+   ],
+   [
+    "What controls does the HVLP 03 have?",
+    "It has built-in air control and built-in spreader control, in a lightweight ergonomic body with a gravity cup. The air control adjusts the air supply at the gun, and the spreader control changes the spray pattern, up to 430 mm wide, to suit the panel you are coating."
+   ],
+   [
+    "How is the HVLP 03 different from the HVLP 06 and HVLP 08?",
+    "The HVLP 03 has a 0.57 L gravity cup and 1.3 mm nozzle. The HVLP 06 is smaller, with a 0.35 L cup, a 1.0 mm nozzle and a 1 HP compressor requirement. The HVLP 08 has a 1 L suction feed cup with the same 1.3 mm nozzle. Pick by cup size and surface area."
+   ]
+  ]
+ },
+ {
+  "model": "HVLP 06",
+  "series": "evolution-series",
+  "card": "model-hvlp-06",
+  "hold": null,
+  "qa": [
+   [
+    "What is the HVLP 06 designed for?",
+    "The HVLP 06 is a lightweight HVLP paint sprayer gun with a 0.35 L gravity cup and a 1.0 mm nozzle. It is listed for industrial, automobile, textile, furniture and sports coating, and its built-in spreader control gives both round and fan patterns, up to 300 mm wide."
+   ],
+   [
+    "How much air does the HVLP 06 use?",
+    "The HVLP 06 uses 115 to 170 L/min (4 to 6 CFM) at 2 to 3 kg/cm2, and the minimum compressor is 1 HP. That is lower than the 2 HP and 340 to 370 L/min of the HVLP 03 and HVLP 08, so this air sprayer paint gun suits a smaller air supply."
+   ],
+   [
+    "Is the HVLP 06 an HVLP auto paint sprayer?",
+    "Automobiles are one of its listed uses. With a 0.35 L cup and 1.0 mm nozzle it is a smaller high volume low pressure paint sprayer than the HVLP 03 and HVLP 08. It is a lightweight design at 353 g and runs on a 1 HP compressor at 2 to 3 kg/cm2."
+   ],
+   [
+    "How do I change the spray pattern on the HVLP 06?",
+    "Use the built-in spreader control. It lets you set a round or a fan pattern, with a maximum pattern width of 300 mm at the standard 200 mm (8 in) gun distance. The gravity cup feeds paint from above, and the gun weighs 353 g with the cup."
+   ],
+   [
+    "Should I choose the HVLP 06 or the HVLP 03?",
+    "Choose the HVLP 06 if you have a 1 HP compressor and want a 0.35 L cup and 1.0 mm nozzle. Choose the HVLP 03 for a 0.57 L cup, 1.3 mm nozzle and 430 mm pattern, which needs a 2 HP compressor. Call +91 22 6604 7000 to confirm."
+   ]
+  ]
+ },
+ {
+  "model": "HVLP 08",
+  "series": "evolution-series",
+  "card": "model-hvlp-08",
+  "hold": null,
+  "qa": [
+   [
+    "What makes the HVLP 08 different from other HVLP guns?",
+    "The HVLP 08 has a 1 L suction feed cup, the largest cup among the Evolution HVLP guns, and a 430 mm maximum pattern width. It is built for large surface coverage in industrial, automobile, textile, furniture and sports coating, so you refill less often on big jobs."
+   ],
+   [
+    "Can the HVLP 08 run from a pressure feed tank?",
+    "Yes, the page lists the HVLP 08 as compatible with pressure feed tanks. A pressure feed tank is useful when you spray continuously and do not want to stop to refill the 1 L cup. Pilot makes 10 L and 20 L tanks. Call +91 22 6604 7000 for pairing advice."
+   ],
+   [
+    "What are the air and compressor needs of the HVLP 08?",
+    "The HVLP 08 needs a compressor of at least 2 HP. It runs at 2 to 4 kg/cm2 and uses 340 to 370 L/min (12 to 13 CFM) of air. That air figure is the same as the one listed for the HVLP 03. Check your compressor's delivery against it, and call +91 22 6604 7000 if you need help."
+   ],
+   [
+    "Is the HVLP 08 suited to automotive work?",
+    "Automobiles are one of the listed uses. As an automotive HVLP spray gun and HVLP auto paint sprayer it suits larger panels and full-body coats, since the 1 L suction cup and 430 mm pattern cover more area per fill. It weighs 995 g with the cup, so it is heavier than the HVLP 03."
+   ],
+   [
+    "What is the difference between the HVLP 08 and the HVLP 08 without cup?",
+    "The only change listed is the cup. The HVLP 08 comes with its 1 L suction feed cup and weighs 995 g. The cup-less version weighs 673 g and is meant for use without the cup, for example on a pressure feed tank. Specs are otherwise the same."
+   ]
+  ]
+ },
+ {
+  "model": "HVLP 08 Without Cup",
+  "series": "evolution-series",
+  "card": "model-hvlp-08-without-cup",
+  "hold": null,
+  "qa": [
+   [
+    "What is the HVLP 08 Without Cup?",
+    "It is an HVLP paint sprayer gun, the HVLP 08 supplied without the cup, weighing 673 g. It keeps the 1.3 mm nozzle, the 430 mm maximum pattern width and the large-surface design, and is listed for industrial, automobile, textile, furniture and sports coating. Use it where you feed paint from another source."
+   ],
+   [
+    "Can I feed the HVLP 08 Without Cup from a pressure feed tank?",
+    "The HVLP 08 is listed as compatible with pressure feed tanks, and this version has no cup, so a tank is the natural feed. Pilot offers 10 L and 20 L pressure feed tanks with a 60 psi (4 bar) maximum air inlet. Call +91 22 6604 7000 for details."
+   ],
+   [
+    "What air supply does this gun need?",
+    "It needs a compressor of at least 2 HP and runs at 2 to 4 kg/cm2. Air consumption is 340 to 370 L/min (12 to 13 CFM), the same as the HVLP 08 with cup. Check your compressor's delivery against these numbers before you plan a job."
+   ],
+   [
+    "Is it a good HVLP paint sprayer for cars?",
+    "Automobiles are among its listed uses. For car refinishing, the 430 mm maximum pattern at 200 mm (8 in) gun distance suits large panels, and a tank feed means continuous spraying without refilling a cup. It is lighter than the cup version at 673 g."
+   ],
+   [
+    "Why would I buy the without-cup version?",
+    "Buy it if you already have a pressure feed tank or another feed arrangement and do not need the supplied cup. The spray specs match the HVLP 08: 1.3 mm nozzle, 2 to 4 kg/cm2 and 340 to 370 L/min. Email info@pilotindia.com to enquire."
+   ]
+  ]
+ },
+ {
+  "model": "HP 59 N",
+  "series": "evolution-series",
+  "card": "model-hp-59-n",
+  "hold": null,
+  "qa": [
+   [
+    "What is the HP 59 N suited to?",
+    "The HP 59 N is a lightweight paint spray gun with a 0.57 L gravity cup, suited to high-speed production. It is listed for industrial, automobile, textile, furniture and sports coating, and its 1.6 mm nozzle gives a pattern up to 300 mm wide at a 200 mm (8 in) distance."
+   ],
+   [
+    "What compressor is needed for the HP 59 N?",
+    "The minimum compressor is 1 to 2 HP, which is lower than the 2 HP of the HVLP 03. The gun runs at 2 to 4 kg/cm2 and uses 225 to 283 L/min (8 to 10 CFM). Call +91 22 6604 7000 if you are unsure about your compressor."
+   ],
+   [
+    "Is the HP 59 N an automotive paint spray gun?",
+    "Automobiles are among its listed uses, alongside industrial, textile, furniture and sports. As an automotive paint spray gun it uses a 1.6 mm nozzle and a 0.57 L gravity cup, and at 653 g with the cup it is a lightweight design suited to high-speed production."
+   ],
+   [
+    "How does the HP 59 N compare with the HVLP 03?",
+    "Both paint spray guns have a 0.57 L gravity cup. The HP 59 N has a larger 1.6 mm nozzle, a narrower 300 mm pattern, 225 to 283 L/min air use and a 1 to 2 HP compressor. The HVLP 03 has a 1.3 mm nozzle, 430 mm pattern and needs 2 HP."
+   ],
+   [
+    "Does the HP 59 N take a different feed from a gravity cup?",
+    "The page lists only the gravity cup for the HP 59 N, so it is a top-fed air sprayer paint gun. If you need a suction feed cup or pressure feed tank compatibility, look at the HP P-70, which is listed with a 1 L suction cup and tank compatibility. Email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "HP 64 N",
+  "series": "evolution-series",
+  "card": "model-hp-64-n",
+  "hold": null,
+  "qa": [
+   [
+    "What jobs is the HP 64 N made for?",
+    "The HP 64 N is made for small to medium surfaces. Its listed uses are sports goods, automobiles, handicrafts, furniture and electrical equipment. It has a 0.35 L gravity cup, a 1.6 mm nozzle, a maximum pattern width of 250 mm and round and fan patterns."
+   ],
+   [
+    "How much air and compressor power does the HP 64 N need?",
+    "It needs a 1 HP compressor at 2 to 3 kg/cm2, using 115 to 170 L/min (4 to 6 CFM). That is a modest requirement among Pilot's paint spray guns, so it suits workshops with smaller compressors. Call +91 22 6604 7000 to check a specific unit."
+   ],
+   [
+    "What is the output of the HP 64 N?",
+    "As an air sprayer paint gun, its material output is 300 cc/min through the 1.6 mm nozzle. The 0.35 L cup holds enough for small to medium parts, and the gun weighs 353 g. The recommended gun distance is 228.6 mm (9 in), a little more than the 200 mm used on the HP 59 N."
+   ],
+   [
+    "Can I switch between round and fan patterns?",
+    "Yes. The page lists round and fan patterns for the HP 64 N, with a maximum pattern width of 250 mm at a 228.6 mm (9 in) gun distance. The gravity cup keeps paint feeding from above, and the page lists a lightweight design for small to medium surfaces. Output is 300 cc/min."
+   ],
+   [
+    "HP 64 N or HP 68 N, which one should I pick?",
+    "Pick the HP 64 N for small to medium surfaces, with a 0.35 L cup, 1.6 mm nozzle and 300 cc/min output. Pick the HP 68 N for fine detail, with a 0.14 L cup, 0.8 mm nozzle and 85 cc/min. Email info@pilotindia.com for advice."
+   ]
+  ]
+ },
+ {
+  "model": "HP 68 N",
+  "series": "evolution-series",
+  "card": "model-hp-68-n",
+  "hold": null,
+  "qa": [
+   [
+    "What is the HP 68 N best used for?",
+    "The HP 68 N is built for precision work. Its listed uses are statues, artistry, textile, handicrafts and laboratory. It has a 0.14 L gravity cup and a 0.8 mm nozzle, and it supports fine shading and blending with accurate trigger control for detailed finishing."
+   ],
+   [
+    "Is the HP 68 N an art paint sprayer?",
+    "It suits artistic work, since artistry, statues and handicrafts are all listed uses. As an art paint sprayer it has a 100 mm maximum pattern width and 85 cc/min output, so it lays down fine coats. It is one of Pilot's smaller paint spray guns, with a 0.14 L cup. For brush-scale detail, see the AB series airbrushes."
+   ],
+   [
+    "What air does the HP 68 N need?",
+    "It runs at 1 to 2.5 kg/cm2 and uses 55 to 115 L/min (2 to 4 CFM). A 1 HP compressor is enough for this air sprayer paint gun. This is the lowest air demand among the Evolution HP guns, alongside the 0.8 mm nozzle and 85 cc/min output. For help checking your compressor, call +91 22 6604 7000."
+   ],
+   [
+    "How do shading and blending work with this gun?",
+    "The small 0.8 mm nozzle and 85 cc/min output keep the spray fine, and the accurate trigger control lets you build colour gradually. The 100 mm maximum pattern at 228.6 mm (9 in) gun distance suits shading on small pieces. Gravity feed from the 0.14 L cup keeps the gun light."
+   ],
+   [
+    "How does the HP 68 N differ from the HP 64 N?",
+    "The HP 68 N is the finer gun: 0.14 L cup, 0.8 mm nozzle, 85 cc/min and 295 g. The HP 64 N is larger: 0.35 L cup, 1.6 mm nozzle, 300 cc/min and 353 g. Use the HP 68 N for detail and the HP 64 N for small to medium surfaces."
+   ]
+  ]
+ },
+ {
+  "model": "HP P-70",
+  "series": "evolution-series",
+  "card": "model-hp-p-70",
+  "hold": null,
+  "qa": [
+   [
+    "Where is the HP P-70 used?",
+    "The HP P-70 is listed for industrial, railway, automobile and ship-building coating. It is a large-surface gun with a 1 L suction feed cup and a 360 mm maximum pattern width, and it is suited to high-speed production where small cups would mean frequent refills."
+   ],
+   [
+    "Can the HP P-70 be used with a pressure feed tank?",
+    "Yes, the page lists pressure feed tank compatibility. Pilot offers 10 L and 20 L tanks, each with a 60 psi (4 bar) maximum air inlet. As spray painting equipment, a tank feeds paint continuously, which suits the long runs on railway and ship-building jobs. Call +91 22 6604 7000."
+   ],
+   [
+    "What compressor and pressure does the HP P-70 need?",
+    "It needs a compressor of at least 2 HP and runs at 2.5 to 5 kg/cm2, a higher range than the HP 59 N. Air consumption is 200 to 283 L/min (7 to 10 CFM) and output is 200 cc/min through the 1.6 mm nozzle."
+   ],
+   [
+    "Is the HP P-70 an automotive paint spray gun?",
+    "Automobiles are one of its listed uses, so it works as an automotive paint spray gun for large panels and bodies. At 983 g with the cup, it is heavier than the 653 g HP 59 N, which is the trade-off for the 1 L capacity."
+   ],
+   [
+    "How does the HP P-70 compare with the HVLP 08?",
+    "Both paint spray guns have a 1 L suction cup and need 2 HP. The HP P-70 has a 1.6 mm nozzle, 2.5 to 5 kg/cm2 pressure and a 360 mm pattern. The HVLP 08 has a 1.3 mm nozzle, 2 to 4 kg/cm2 and a 430 mm pattern. Email info@pilotindia.com to choose."
+   ]
+  ]
+ },
+ {
+  "model": "HP P-70 Without Cup",
+  "series": "evolution-series",
+  "card": "model-hp-p-70-w-o-cup",
+  "hold": null,
+  "qa": [
+   [
+    "What is the HP P-70 Without Cup?",
+    "It is one of Pilot's paint spray guns, the HP P-70 sold without the 1 L cup and weighs 660 g. It keeps the large-surface design, the 360 mm maximum pattern width and the high-speed production suitability, and is listed for industrial, railway, automobile and ship-building coating."
+   ],
+   [
+    "What feed should I use with it?",
+    "The HP P-70 is listed as compatible with pressure feed tanks, so a tank is the natural feed when you buy the cup-less version as spray painting equipment. Pilot's 10 L tank weighs 17.5 kg and the 20 L tank 21.5 kg, both with a 60 psi (4 bar) maximum air inlet. Call +91 22 6604 7000."
+   ],
+   [
+    "What are the air and pressure requirements?",
+    "It needs at least a 2 HP compressor and runs at 2.5 to 5 kg/cm2. Air consumption is 200 to 283 L/min (7 to 10 CFM), and output is 200 cc/min. These match the cup version of the gun, so planning compressor capacity is the same."
+   ],
+   [
+    "Does the HP P-70 Without Cup change the pattern or output?",
+    "No. The page lists the same 360 mm maximum pattern width, 200 cc/min output and 228.6 mm (9 in) gun distance as the cup version. Only the cup is removed, so the spray result you plan for stays the same. With a pressure feed tank you can cover large railway and ship-building surfaces without refilling. Email info@pilotindia.com."
+   ],
+   [
+    "Is it suitable for car and vehicle painting?",
+    "Automobiles are among its listed uses, alongside industrial, railway and ship-building. For vehicle work the 360 mm pattern at 228.6 mm (9 in) gun distance covers large areas, and a pressure feed tank allows long continuous passes without stopping to refill."
+   ]
+  ]
+ },
+ {
+  "model": "Type 59 N",
+  "series": "legacy-series",
+  "card": "model-type-59-n",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type 59 N used for?",
+    "The Type 59 N is one of Pilot's Legacy paint spray guns, a gravity feed gun with a 0.57 L cup and a 1.6 mm nozzle. Its listed uses are industry, automobiles, textile, furniture and pharmaceuticals. It has a balanced handle and built-in spreader control for round and fan patterns, up to 355 mm wide."
+   ],
+   [
+    "What air supply does the Type 59 N need?",
+    "This air sprayer paint gun needs a compressor of at least 1 to 2 HP and a pressure of 2 to 4 kg/cm2. Air consumption is 300 to 310 L/min (10 CFM). Check your compressor's delivery against that figure before ordering, or call +91 22 6604 7000 for advice."
+   ],
+   [
+    "Is the Type 59 N an automotive paint spray gun?",
+    "Automobiles are one of its listed uses. As an automotive paint spray gun it delivers 265 cc/min through a 1.6 mm nozzle at a 200 mm (8 in) gun distance, with a 355 mm maximum pattern. At 640 g with the cup, it is the lighter of the two Type 59 guns."
+   ],
+   [
+    "What features does the Type 59 N list?",
+    "The page lists an iconic design and performance, a symmetric, durable gravity cup, a balanced handle and built-in spreader control for round and fan patterns. The gun weighs 640 g with the 0.57 L cup and sprays at a 200 mm (8 in) gun distance with a 355 mm maximum pattern width."
+   ],
+   [
+    "What is the difference between the Type 59 N and Type 59 S?",
+    "The listed specs are identical: 0.57 L cup, 1.6 mm nozzle, 265 cc/min and 355 mm pattern. The only difference on the page is weight. The Type 59 N is 640 g with the cup and the Type 59 S is 728 g. Email info@pilotindia.com for further differences."
+   ]
+  ]
+ },
+ {
+  "model": "Type 59 S",
+  "series": "legacy-series",
+  "card": "model-type-59-s",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type 59 S?",
+    "The Type 59 S is a gravity feed air sprayer paint gun with a 0.57 L cup and 1.6 mm nozzle, listed for industry, automobiles, textile, furniture and pharmaceuticals. It weighs 728 g with the cup and has a balanced handle, a durable gravity cup and built-in spreader control."
+   ],
+   [
+    "How heavy is the Type 59 S compared with the 59 N?",
+    "The Type 59 S weighs 728 g with the cup, and the Type 59 N weighs 640 g. That is the only spec difference on the page. If hand weight matters over a long shift, compare both before choosing. Call +91 22 6604 7000 to discuss the difference."
+   ],
+   [
+    "Which Pilot gun suits smaller jobs than the Type 59 S?",
+    "Among Pilot's paint spray guns, for small parts the Type 64 S has a 0.34 L cup, a 1.6 mm nozzle, a 180 mm pattern and a 1 HP compressor requirement. The Type 59 S has a 0.57 L cup, a 355 mm pattern and a 1 to 2 HP requirement, so it suits larger surfaces. Call +91 22 6604 7000 to choose."
+   ],
+   [
+    "Can the Type 59 S spray automotive paint?",
+    "Automobiles are among its listed uses. As an automotive paint spray gun it belongs to Pilot's Legacy range, and its spreader control switches between round and fan patterns. At 728 g with the cup it is the heavier of the two Type 59 guns, so consider handling for long panel work."
+   ],
+   [
+    "Which industries is the Type 59 S listed for?",
+    "The page lists industries, automobiles, textile, furniture and pharmaceuticals. Pharmaceuticals is not listed for the Type 64 or Type 68 guns on the same page. The Type 59 S has a 0.57 L gravity cup and 1.6 mm nozzle. For application-specific advice, email info@pilotindia.com or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "Type 64 N",
+  "series": "legacy-series",
+  "card": "model-type-64-n",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type 64 N designed for?",
+    "The Type 64 N is one of Pilot's paint spray guns, a lightweight gravity feed gun with a 0.34 L cup and a 1.6 mm nozzle. Listed uses are electrical, automobiles, handicrafts, furniture and sports goods. A rotatable air cap lets you set a round or fan pattern, with a 180 mm maximum width."
+   ],
+   [
+    "What compressor and pressure does the Type 64 N need?",
+    "This air sprayer paint gun needs a 1 HP compressor and a pressure of 2 to 3 kg/cm2. Air consumption is 200 to 210 L/min (7 CFM), which is lower than the 300 to 310 L/min of the Type 59 N. Call +91 22 6604 7000 to check whether your compressor fits."
+   ],
+   [
+    "How do I set the spray pattern?",
+    "Rotate the air cap. The page lists a rotatable air cap for round and fan patterns on the Type 64 N, with a maximum pattern width of 180 mm at a 200 mm (8 in) gun distance. Material output is 260 cc/min through the 1.6 mm nozzle."
+   ],
+   [
+    "Is the Type 64 N a good gun for small production parts?",
+    "Its 0.34 L cup, 180 mm pattern and 360 g weight suit small parts such as electrical items, handicrafts and sports goods, all listed uses. For larger panels, the Type 59 N offers a 0.57 L cup and 355 mm pattern. Email info@pilotindia.com to discuss."
+   ],
+   [
+    "What is the difference between the Type 64 N and 64 S?",
+    "Specs match: 0.34 L cup, 1.6 mm nozzle, 260 cc/min and 180 mm pattern. The page shows one difference, weight with cup. The Type 64 N weighs 360 g and the Type 64 S weighs 449 g, so choose the N if you want the lighter gun."
+   ]
+  ]
+ },
+ {
+  "model": "Type 64 S",
+  "series": "legacy-series",
+  "card": "model-type-64-s",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type 64 S?",
+    "The Type 64 S is a gravity feed paint spray gun with a 0.34 L cup and 1.6 mm nozzle. It is listed for electrical, automobiles, handicrafts, furniture and sports goods, with a rotatable air cap for round and fan patterns up to 180 mm wide."
+   ],
+   [
+    "How does the Type 64 S weigh against the Type 64 N?",
+    "This air sprayer paint gun weighs 449 g with the cup and the Type 64 N weighs 360 g. All other listed specs are identical. If you spray for long periods, compare the 89 g difference before choosing. Call +91 22 6604 7000 for help."
+   ],
+   [
+    "What if I need a bigger cup than the Type 64 S?",
+    "Among Pilot's paint spray guns, the Type 59 S has a 0.57 L gravity cup against 0.34 L, with a 355 mm maximum pattern against 180 mm and a 1 to 2 HP compressor requirement. The Type 64 S suits small parts and needs only 1 HP. Pick by surface size, and email info@pilotindia.com for advice."
+   ],
+   [
+    "Is the Type 64 S suited to electrical and sports goods work?",
+    "Electrical, sports goods, handicrafts, furniture and automobiles are all listed uses. The 0.34 L cup and 1.6 mm nozzle give 260 cc/min at a 200 mm (8 in) gun distance. The page lists a rotatable air cap for round and fan spray, so you can match the pattern to each part."
+   ],
+   [
+    "Should I pick the Type 64 S or the Type 68 S?",
+    "Pick the Type 64 S for small to medium parts with a 0.34 L cup, 1.6 mm nozzle and 260 cc/min. Pick the Type 68 S for fine work with a 0.14 L cup, 0.8 mm nozzle and 100 cc/min. Email info@pilotindia.com to confirm the fit."
+   ]
+  ]
+ },
+ {
+  "model": "Type 68 N",
+  "series": "legacy-series",
+  "card": "model-type-68-n",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type 68 N used for?",
+    "The Type 68 N is one of Pilot's smaller paint spray guns, a precision gun for artistry, handicrafts, textile, laboratory and pottery work. It has a 0.14 L gravity cup, a 0.8 mm nozzle and a 100 mm maximum pattern width, with built-in air control and accurate trigger control."
+   ],
+   [
+    "Can I use the Type 68 N as an art paint sprayer?",
+    "Yes, artistry is the first listed use. The page states it supports shading and blending, and the 0.8 mm nozzle with 100 cc/min output suits fine coats on small pieces. For even finer work, see Pilot's airbrush range, or call +91 22 6604 7000 for advice."
+   ],
+   [
+    "How much air does the Type 68 N need?",
+    "This air sprayer paint gun needs a 1 HP compressor and runs at 2 to 3 kg/cm2. Air use is 60 to 70 L/min (2 CFM), the lowest among the Legacy guns. That makes it easy to run from a small compressor. Call +91 22 6604 7000 to confirm yours."
+   ],
+   [
+    "What does the built-in air control do?",
+    "Built-in air control lets you adjust the air supply at the gun while you spray, which helps when you are shading or blending. The page also lists accurate trigger control. The gun weighs 287 g with its 0.14 L cup, and its 0.8 mm nozzle gives 100 cc/min output."
+   ],
+   [
+    "What is the difference between the Type 68 N and 68 S?",
+    "Specs are identical: 0.14 L cup, 0.8 mm nozzle, 100 cc/min and 100 mm pattern. The only listed difference is weight with cup, 287 g for the Type 68 N and 330 g for the Type 68 S. Email info@pilotindia.com if you need more detail."
+   ]
+  ]
+ },
+ {
+  "model": "Type 68 S",
+  "series": "legacy-series",
+  "card": null,
+  "hold": "no card on the page (only Type 68 N)",
+  "qa": [
+   [
+    "What is the Type 68 S best for?",
+    "The Type 68 S is one of Pilot's paint spray guns for fine detail work in artistry, handicrafts, textile, laboratory and pottery. It has a 0.14 L gravity cup, a 0.8 mm nozzle and a 100 mm maximum pattern, and the page lists shading and blending with accurate trigger control."
+   ],
+   [
+    "How does the Type 68 S compare with the Type 68 N?",
+    "The listed specs are the same except weight. The Type 68 S weighs 330 g with the cup and the Type 68 N weighs 287 g. Both use a 0.8 mm nozzle and a 1 HP compressor. Call +91 22 6604 7000 to discuss which suits you."
+   ],
+   [
+    "How heavy is the Type 68 S?",
+    "This air sprayer paint gun weighs 330 g with its 0.14 L cup, compared with 287 g for the Type 68 N. The page lists a lightweight precision design with built-in air control and accurate trigger control for shading and blending. It needs a 1 HP compressor and uses 60 to 70 L/min (2 CFM)."
+   ],
+   [
+    "Is the Type 68 S suited to pottery and laboratory work?",
+    "Pottery and laboratory are both listed uses, along with artistry, handicrafts and textile. The 0.8 mm nozzle gives 100 cc/min output with a 100 mm maximum pattern at a 200 mm (8 in) gun distance. As an art paint sprayer it runs from a small 1 HP compressor."
+   ],
+   [
+    "When should I choose the Type 68 S over the Type 64 S?",
+    "Choose the Type 68 S when you need fine shading with a 0.14 L cup, 0.8 mm nozzle and 100 mm pattern. Choose the Type 64 S for broader coverage with a 0.34 L cup, 1.6 mm nozzle and 180 mm pattern. Email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "Type P-70 With Cup",
+  "series": "legacy-series",
+  "card": "model-type-p-70-with-cup",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type P-70 with cup made for?",
+    "It is made for large surface coverage and high-speed production in industries, automobiles, railways and ship-building. It has a 1 L suction feed cup, a superior air cap, spreader control and a 305 mm maximum pattern width at a 200 mm (8 in) gun distance."
+   ],
+   [
+    "Can the Type P-70 run from a pressure feed tank?",
+    "Yes, the page lists pressure feed tank compatibility. Pilot offers 10 L and 20 L tanks with a 60 psi (4 bar) maximum air inlet. As spray painting equipment, a tank allows continuous spraying on long jobs, without stopping to refill the 1 L cup. Call +91 22 6604 7000."
+   ],
+   [
+    "What air and pressure does the Type P-70 need?",
+    "It needs a compressor of at least 2 HP and a pressure of 2.5 to 5 kg/cm2. Air consumption is 290 to 300 L/min (10 CFM). Match your compressor's delivery to these figures, since this is a higher demand than the smaller Legacy guns."
+   ],
+   [
+    "Is it an automotive paint spray gun?",
+    "Automobiles are among its listed uses. For vehicle work, the 1 L cup and the superior air cap suit larger panels, and the weight with cup is 945 g. Spreader control lets you adjust the pattern. Email info@pilotindia.com for model advice."
+   ],
+   [
+    "How does the Type P-70 differ from the Type P-80?",
+    "Among Pilot's paint spray guns, the Type P-70 has a 1 L suction feed cup and works with pressure feed tanks. The Type P-80 has a 0.75 L gravity cup and delivers 400 cc/min. Both need 2 HP and use a 1.6 mm nozzle. The P-70 weighs 945 g with its cup and the P-80 weighs 768 g."
+   ]
+  ]
+ },
+ {
+  "model": "Type P-70 Without Cup",
+  "series": "legacy-series",
+  "card": "model-type-p-70-without-cup",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type P-70 without cup?",
+    "It is one of Pilot's paint spray guns, the Type P-70 supplied without the cup, weighing 630 g against 945 g for the cup version. It keeps the large surface coverage, superior air cap, spreader control and 305 mm maximum pattern, and suits high-speed production in industries, automobiles, railways and ship-building."
+   ],
+   [
+    "What feed should I pair it with?",
+    "As spray painting equipment, the Type P-70 is listed as pressure feed tank compatible. Pilot's 10 L tank weighs 17.5 kg and the 20 L tank weighs 21.5 kg, each with a 60 psi (4 bar) maximum air inlet. Call +91 22 6604 7000 for help pairing a tank."
+   ],
+   [
+    "What pressure and compressor does it need?",
+    "It needs a compressor of at least 2 HP and a pressure of 2.5 to 5 kg/cm2, with 290 to 300 L/min (10 CFM) of air. These are the same as the cup version, so your compressor planning does not change when you drop the cup."
+   ],
+   [
+    "Why is the cup capacity not listed?",
+    "The page does not list a cup capacity for the without-cup model, because no cup is supplied. If you want the 1 L suction feed cup, choose the Type P-70 with cup instead. Email info@pilotindia.com to confirm what comes in the box."
+   ],
+   [
+    "Is it suitable for large automotive or railway jobs?",
+    "Automobiles and railways are both listed uses, along with industries and ship-building. The 305 mm pattern at 200 mm (8 in) distance covers large surfaces, and a tank feed supports long passes. If you prefer a built-in cup, see the P-70 with cup."
+   ]
+  ]
+ },
+ {
+  "model": "Type P-80",
+  "series": "legacy-series",
+  "card": "model-type-p-80",
+  "hold": null,
+  "qa": [
+   [
+    "What is the Type P-80 designed for?",
+    "The Type P-80 is spray painting equipment designed for large surface coverage and high-speed production in industries, automobiles, chemicals and ship-building. It has a large 0.75 L gravity cup, a superior air cap, spreader control and a 305 mm maximum pattern width. It needs a 2 HP compressor and delivers 400 cc/min."
+   ],
+   [
+    "What is the output of the Type P-80?",
+    "Material output is 400 cc/min through a 1.6 mm nozzle at a 200 mm (8 in) gun distance. That is higher than the Type 59 at 265 cc/min and the Type 64 at 260 cc/min. The 0.75 L gravity cup feeds paint from above, and the gun weighs 768 g with the cup."
+   ],
+   [
+    "What compressor does the Type P-80 need?",
+    "It needs a compressor of at least 2 HP and a pressure of 2.5 to 5 kg/cm2. Air consumption is 260 to 270 L/min (9 CFM), a little lower than the Type P-70's 290 to 300 L/min. Call +91 22 6604 7000 to check your compressor."
+   ],
+   [
+    "Is the Type P-80 an automotive paint spray gun?",
+    "Automobiles are among its listed uses. As an automotive paint spray gun it carries 0.75 L from a gravity cup, so paint feeds from above rather than by suction. It weighs 768 g with the cup, lighter than the 945 g P-70 with cup."
+   ],
+   [
+    "Type P-80 or Type P-70, which should I choose?",
+    "Among Pilot's paint spray guns, choose the Type P-80 for a 0.75 L gravity cup, 400 cc/min output and lower air use. Choose the Type P-70 for a 1 L suction cup and pressure feed tank compatibility. Chemicals is a listed use for the P-80 only. Email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "AB-10 Pro",
+  "series": "air-brush",
+  "card": "model-ab-10-pro",
+  "hold": null,
+  "qa": [
+   [
+    "What is the AB-10 Pro used for?",
+    "The AB-10 Pro is a Pilot airbrush, a dual action airbrush spray gun for precision artistic jobs, free-hand work and stencil design. It has a 5 ml cup, a stainless steel needle and nozzle with a 0.3 mm orifice, and sprays any colouring agent, including paints, inks and dyes."
+   ],
+   [
+    "What compressor does the AB-10 Pro need?",
+    "It needs a minimum 1/8 HP air compressor. The airbrush runs at a minimum pressure of 1.5 kg/cm2 and uses 5 L/min (0.17 CFM) of air, so a small compressor is enough. Call +91 22 6604 7000 if you need help choosing one."
+   ],
+   [
+    "What does \"Pro\" add to the AB-10?",
+    "On the page, the Pro models carry built-in air control for finer adjustment, which the standard AB-10 does not list. Everything else listed is the same: 5 ml cup, 0.3 mm nozzle, 2 cc/min output. The AB-10 Pro weighs 103 g and the AB-10 weighs 105 g."
+   ],
+   [
+    "What can I spray with the AB-10 Pro?",
+    "The page says it adapts to any colouring agent such as paints, inks and dyes. Listed application areas are art and handicraft, food decoration, makeup, body art and tanning, design and fashion studios, glass industry and photo studios. Use it for free-hand or stencil work."
+   ],
+   [
+    "Is the AB-10 Pro a good airbrush paint gun for fine detail?",
+    "It suits fine detail, with a 0.3 mm fluid nozzle, a 20 mm maximum pattern width at a 50 mm (2 in) distance and a needle adjustment for fluid control. Output is 2 cc/min. For a larger cup in the same range, look at the AB-12 Pro or AB-15 Pro."
+   ]
+  ]
+ },
+ {
+  "model": "AB-12 Pro",
+  "series": "air-brush",
+  "card": "model-ab-12-pro",
+  "hold": null,
+  "qa": [
+   [
+    "What is the capacity of the AB-12 Pro?",
+    "The AB-12 Pro has a 10 ml cup, double the 5 ml cup of the AB-10 Pro. It keeps the same 0.3 mm fluid nozzle and 2 cc/min output, so you can spray longer without refilling. It weighs 123 g, compared with 103 g for the AB-10 Pro."
+   ],
+   [
+    "How does the AB-12 Pro compare in weight with the other Pro airbrushes?",
+    "This Pilot airbrush weighs 123 g with a 10 ml cup. The AB-10 Pro weighs 103 g with a 5 ml cup, the AB-15 Pro 136 g and the AB-16 Pro 208 g. All four Pro models list built-in air control for finer adjustment and a precision stainless steel needle and nozzle. Call +91 22 6604 7000 for help choosing."
+   ],
+   [
+    "Does the AB-12 Pro have air control?",
+    "Yes. It has built-in air control for finer adjustment, a feature listed on the Pro models only. It is a dual action airbrush spray gun with needle adjustment for fluid control and a precision stainless steel needle and nozzle. This lets you fine-tune both air and fluid while spraying paints, inks or dyes."
+   ],
+   [
+    "What is the maximum spray pattern of the AB-12 Pro?",
+    "The AB-12 Pro airbrush gun lists a 20 mm maximum pattern width at a 50 mm (2 in) gun distance, with a 0.3 mm fluid nozzle and 2 cc/min material output. That suits free-hand and stencil designing on small detailed work, in line with the precision artistic jobs the Pro airbrushes are listed for."
+   ],
+   [
+    "How does the AB-12 Pro differ from the standard AB-12?",
+    "Both have a 10 ml cup, 0.3 mm nozzle and 2 cc/min output. The Pro adds built-in air control for finer adjustment and weighs 123 g, while the standard AB-12 weighs 118 g, so the weight difference is small. Email info@pilotindia.com to compare them for your work."
+   ]
+  ]
+ },
+ {
+  "model": "AB-15 Pro",
+  "series": "air-brush",
+  "card": "model-ab-15-pro",
+  "hold": null,
+  "qa": [
+   [
+    "What is special about the AB-15 Pro?",
+    "The AB-15 Pro is the heaviest of the 0.3 mm Pro airbrushes at 136 g, and it has built-in air control for finer adjustment. It is a dual action gun with a stainless steel needle and nozzle, suited to precision art, free-hand and stencil work."
+   ],
+   [
+    "What features does the AB-15 Pro list?",
+    "The page describes the AB-15 Pro as a lightweight, ergonomically well designed dual action airbrush gun with built-in air control for finer adjustment and needle adjustment for fluid control. It weighs 136 g. The precision stainless steel needle and nozzle suit free-hand and stencil designing. Call +91 22 6604 7000 for help."
+   ],
+   [
+    "What nozzle and output does the AB-15 Pro have?",
+    "The AB-15 Pro has a 0.3 mm fluid nozzle and 2 cc/min material output, with a 20 mm maximum pattern width at a 50 mm (2 in) gun distance. As an airbrush paint gun, the fine nozzle suits precision artistic work, and needle adjustment gives you fluid control while the built-in air control fine-tunes the air."
+   ],
+   [
+    "Can the AB-15 Pro spray inks and dyes?",
+    "Yes. The page says Pilot airbrushes work with any colouring agent, including paints, inks and dyes. Use the needle adjustment for fluid control and the built-in air control for finer adjustment, on art, food decoration, makeup and photo studio work."
+   ],
+   [
+    "How does the AB-15 Pro differ from the AB-16 Pro?",
+    "The AB-16 Pro has a 0.5 mm fluid nozzle and 12 cc/min output, while the AB-15 Pro has a 0.3 mm nozzle and 2 cc/min. The AB-15 Pro weighs 136 g and the AB-16 Pro 208 g. Both list built-in air control and a 1/8 HP compressor. Choose by how much fluid you need. Email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "AB-16 Pro",
+  "series": "air-brush",
+  "card": "model-ab-16-pro",
+  "hold": null,
+  "qa": [
+   [
+    "How is the AB-16 Pro different from the other Pro airbrushes?",
+    "The AB-16 Pro has a 0.5 mm fluid nozzle against 0.3 mm on the others, and its output is 12 cc/min against 2 cc/min. It is also the heaviest at 208 g. Air demand stays at 5 L/min (0.17 CFM) and 1.5 kg/cm2."
+   ],
+   [
+    "How heavy is the AB-16 Pro?",
+    "The AB-16 Pro weighs 208 g, the heaviest airbrush on the page, against 103 g for the AB-10 Pro and 136 g for the AB-15 Pro. It is a lightweight, ergonomically designed dual action airbrush with built-in air control. Call +91 22 6604 7000 or email info@pilotindia.com for details."
+   ],
+   [
+    "What is the AB-16 Pro good for?",
+    "As an airbrush paint sprayer, it suits precision artistic jobs, free-hand and stencil work with paints, inks and dyes. The larger 0.5 mm nozzle and 12 cc/min output let it cover more area than the 0.3 mm models, useful as an art paint sprayer for bigger pieces."
+   ],
+   [
+    "What compressor does it need?",
+    "The minimum is a 1/8 HP air compressor. The AB-16 Pro uses 5 L/min (0.17 CFM) at a minimum 1.5 kg/cm2, so a small compressor works even though its nozzle and output are larger than on other Pilot airbrushes. It weighs 208 g."
+   ],
+   [
+    "Does the AB-16 Pro have air control and needle adjustment?",
+    "Yes, this airbrush spray gun has both. The page lists built-in air control for finer adjustment on all Pro models, and needle adjustment for fluid control. The needle and nozzle are precision stainless steel, with a 20 mm maximum pattern width at a 50 mm (2 in) distance."
+   ]
+  ]
+ },
+ {
+  "model": "AB-10",
+  "series": "air-brush",
+  "card": "model-ab-10",
+  "hold": null,
+  "qa": [
+   [
+    "What is the AB-10 airbrush gun used for?",
+    "The AB-10 is a dual action airbrush for precision artistic jobs, free-hand and stencil designing. It has a 5 ml cup and a stainless steel needle and nozzle with a 0.3 mm orifice, and it takes paints, inks, dyes and other colouring agents."
+   ],
+   [
+    "How heavy is the AB-10 and what cup does it use?",
+    "This airbrush paint gun weighs 105 g with its 5 ml cup, the smallest cup on the page. It is a dual action airbrush with a stainless steel needle and nozzle and a 0.3 mm fluid orifice, and its 2 cc/min output suits small designs. The AB-10 Pro is slightly lighter at 103 g. Call +91 22 6604 7000."
+   ],
+   [
+    "What pattern width does the AB-10 give?",
+    "As an airbrush sprayer, the AB-10 lists a 20 mm maximum pattern width at a 50 mm (2 in) gun distance, with a 0.3 mm fluid nozzle and 2 cc/min output. That is a narrow, controlled spray for small detailed pieces. Needle adjustment gives fluid control, so you can tune how much material leaves the nozzle."
+   ],
+   [
+    "What is the difference between the AB-10 and AB-10 Pro?",
+    "The Pro adds built-in air control for finer adjustment. The AB-10 does not list it. Both have a 5 ml cup, 0.3 mm nozzle and 2 cc/min output. The AB-10 weighs 105 g and the AB-10 Pro weighs 103 g."
+   ],
+   [
+    "Which Pilot airbrush has a bigger cup than the AB-10?",
+    "The AB-12 has a 10 ml cup and weighs 118 g, and the AB-15 has a 15 ml cup and weighs 135 g, against 5 ml and 105 g for the AB-10. All three share the 0.3 mm fluid nozzle and 2 cc/min output. Email info@pilotindia.com for guidance on the right size."
+   ]
+  ]
+ },
+ {
+  "model": "AB-12",
+  "series": "air-brush",
+  "card": "model-ab-12",
+  "hold": null,
+  "qa": [
+   [
+    "What cup size does the AB-12 airbrush spray gun have?",
+    "The AB-12 is a Pilot airbrush with a 10 ml cup, twice the 5 ml cup of the AB-10. It keeps the 0.3 mm fluid nozzle, 2 cc/min output and stainless steel needle and nozzle, and weighs 118 g. It is a dual action airbrush for free-hand and stencil designing."
+   ],
+   [
+    "What fluid control does the AB-12 have?",
+    "The AB-12 airbrush gun has needle adjustment for fluid control and a precision stainless steel needle and nozzle with a 0.3 mm fluid orifice. Material output is 2 cc/min, and the maximum pattern width is 20 mm at a 50 mm (2 in) gun distance. The whole airbrush weighs 118 g with its 10 ml cup. Call +91 22 6604 7000."
+   ],
+   [
+    "Does the AB-12 have built-in air control?",
+    "No, it is not listed. Built-in air control is listed only on the Pro models, so choose the AB-12 Pro if you want finer air adjustment. The AB-12 still has needle adjustment for fluid control and works with paints, inks and dyes."
+   ],
+   [
+    "Is the AB-12 suitable for makeup and food decoration?",
+    "Both are listed application areas, along with art and handicraft, body art and tanning, design and fashion studios, the glass industry and photo studios. As an airbrush paint sprayer, the AB-12 takes paints, inks, dyes and other colouring agents, and its 10 ml cup suits small pieces."
+   ],
+   [
+    "How does the AB-12 compare with the AB-15?",
+    "The AB-12 has a 10 ml cup and weighs 118 g. The AB-15 has a 15 ml cup and weighs 135 g. Both share a 0.3 mm nozzle, 2 cc/min output and 1/8 HP compressor requirement. Email info@pilotindia.com for guidance."
+   ]
+  ]
+ },
+ {
+  "model": "AB-15",
+  "series": "air-brush",
+  "card": "model-ab-15",
+  "hold": null,
+  "qa": [
+   [
+    "What is the AB-15 airbrush sprayer?",
+    "The AB-15 is a dual action airbrush sprayer with a 15 ml cup, the largest cup among the standard AB models. It has a 0.3 mm fluid nozzle, a precision stainless steel needle and nozzle, and a 135 g body."
+   ],
+   [
+    "What output does the AB-15 give?",
+    "This airbrush gun delivers 2 cc/min through its 0.3 mm fluid nozzle, with a 20 mm maximum pattern width at a 50 mm (2 in) gun distance. Its 15 ml cup is the largest among the standard AB models, so one fill lasts longer than on the 5 ml and 10 ml guns. Call +91 22 6604 7000 for help."
+   ],
+   [
+    "Can the AB-15 spray different colouring agents?",
+    "Yes. The page says it can use any colouring agent, including paints, inks and dyes. Needle adjustment controls the fluid, and the 20 mm maximum pattern width at a 50 mm (2 in) distance is suited to detail and stencil work."
+   ],
+   [
+    "What is the difference between the AB-15 and AB-15 Pro?",
+    "The Pro version of this Pilot airbrush adds built-in air control for finer adjustment and weighs 136 g against 135 g for the AB-15. The AB-15 has a 15 ml cup and is a standard model without air control. Both share a 0.3 mm fluid nozzle and 2 cc/min output. Email info@pilotindia.com for clarification."
+   ],
+   [
+    "How does the AB-15 compare with the AB-10?",
+    "This airbrush spray gun has a 15 ml cup and weighs 135 g, while the AB-10 has a 5 ml cup and weighs 105 g. Both share a 0.3 mm fluid nozzle, 2 cc/min output and a stainless steel needle and nozzle. Pick the AB-15 for longer runs between refills. Email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "E-88 Electric Power Spray Gun",
+  "series": "electric-spray-guns",
+  "card": "model-e-88",
+  "hold": null,
+  "qa": [
+   [
+    "Does the E-88 need a compressor?",
+    "No. The E-88 is an electric paint sprayer gun: plug it in and spray. It has a 65 W pump, rated for 220-230 V or 110 V at 50-60 Hz, and a maximum pressure of 150 bar. That makes it practical where no compressed air line is available."
+   ],
+   [
+    "Which nozzle should I use on the E-88?",
+    "Use 0.3 mm for oils and washes, 0.4 or 0.5 mm for thin flowing enamels, 0.6 or 0.7 mm for primers, base-coats and thick flowing enamels, 0.8 mm as a general purpose tip, and 1.0 or 1.2 mm for medium viscous material."
+   ],
+   [
+    "Can the E-88 spray primers and base-coats in a garage?",
+    "Yes, garages are a listed use. The E-88 takes 0.6 or 0.7 mm nozzles for primers, base-coats and thick flowing enamels, and has an 800 ml suction cup, a strong pump and a valve design for excellent atomization. No compressor is needed, so you can plug in and spray."
+   ],
+   [
+    "What are the E-88 specifications?",
+    "Code 880000, one of Pilot's electric spray guns. Maximum delivery rate is 0.26 L/min (water), rated power 65 W, cup capacity 800 ml, weight 1.43 kg and noise level 80 dB. Pressure goes up to 150 bar. Call +91 22 6604 7000 or email info@pilotindia.com for a quote."
+   ],
+   [
+    "What else can the E-88 spray besides paint?",
+    "The page lists furniture, photographers, housekeeping, garages, insecticides, preservatives, sculpture and painting, and disinfection or sanitization. Match the nozzle to the material: 0.3 mm for oils and washes, up to 1.2 mm for medium viscous materials. Delivery rate is 0.26 L/min (water) from the 800 ml cup."
+   ]
+  ]
+ },
+ {
+  "model": "TEX-90 Stain Removing Gun",
+  "series": "electric-spray-guns",
+  "card": "model-tex-90",
+  "hold": null,
+  "qa": [
+   [
+    "What is the TEX-90 used for?",
+    "The TEX-90 is an electric stain removing gun for the textile industry, laundry and the carpet industry. It has an 800 ml suction cup, an adjustable nozzle head and a 65 W pump, and sprays at a delivery rate of 0.06 L/min (water)."
+   ],
+   [
+    "Does the TEX-90 need a compressor?",
+    "No. It is one of Pilot's electric spray guns: plug in and spray. It runs on 220-230 V or 110 V at 50/60 Hz and draws 65 W. Noise level is 80 dB. Call +91 22 6604 7000 if you need to confirm the voltage for your site."
+   ],
+   [
+    "How does the TEX-90 compare with the E-88?",
+    "Both have a 65 W pump and an 800 ml cup. The TEX-90 delivers 0.06 L/min and weighs 1.2 kg with cup, and is for stain removal. The E-88 delivers 0.26 L/min, reaches 150 bar and weighs 1.43 kg, and is for sprayed coatings and similar fluids."
+   ],
+   [
+    "What maintenance does the TEX-90 need?",
+    "The page lists long life with minimal maintenance. It has a strong and reliable pump and a symmetric, durable suction cup. The adjustable nozzle head lets you change the spray for the stain and fabric you are treating. Call +91 22 6604 7000 for details."
+   ],
+   [
+    "Which industries buy the TEX-90?",
+    "The page lists textile, laundry and carpet applications. In each, the TEX-90 uses an 800 ml suction cup, a 65 W pump and a 0.06 L/min delivery rate, and it needs no compressor. It weighs 1.2 kg with the cup. To enquire about a TEX-90 for your plant or shop, call +91 22 6604 7000 or email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "AG-03 Air Blow Gun",
+  "series": "service-guns",
+  "card": "model-ag-03",
+  "hold": null,
+  "qa": [
+   [
+    "What is the AG-03 used for?",
+    "The AG-03 is one of Pilot's work tools, an air blow gun for foundries, machine shops, garages and the plastic moulding industry. It has a well balanced, comfortable pistol grip, a smooth trigger action and durable metal construction, with an extended nozzle that reaches hard-to-reach areas. It weighs 232 g."
+   ],
+   [
+    "What air supply does the AG-03 need?",
+    "It needs a compressor of 1 to 2 HP at 3 to 4 kg/cm2 and uses 212 L/min (7.5 CFM) through a 3 mm nozzle. Check your compressor's delivery against these numbers before you buy. For help matching a compressor, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "How heavy is the AG-03 compared with the AG-16?",
+    "The AG-03 weighs 232 g, while the AG-16 weighs 88 g. Both guns share the same 3 mm nozzle, 3 to 4 kg/cm2 pressure and 212 L/min air consumption, so the AG-03 adds its extended nozzle and durable, long-lasting metal construction at the cost of extra weight."
+   ],
+   [
+    "Why choose the AG-03 over the AG-16?",
+    "Choose the AG-03 when you need the extended nozzle to reach hard-to-reach areas and want its durable metal body. Choose the AG-16 if a lighter 88 g gun matters more. Air use and nozzle size are the same for both: a 3 mm nozzle and 212 L/min of air at 3 to 4 kg/cm2."
+   ],
+   [
+    "Is the AG-03 an air gun sprayer?",
+    "No. The page lists the AG-03 as an air blow gun with a 3 mm nozzle and an extended nozzle, for foundries, machine shops, garages and the plastic moulding industry. It uses 212 L/min of air at 3 to 4 kg/cm2. For a gun that sprays liquid, see Pilot's paint spray guns or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "AG-16 Air Blow Gun",
+  "series": "service-guns",
+  "card": "model-ag-16",
+  "hold": null,
+  "qa": [
+   [
+    "What is the AG-16 designed for?",
+    "The AG-16 is one of Pilot's work tools, a lightweight, ergonomic air blow gun with a well balanced, comfortable pistol grip and an effortless, smooth trigger action. It is listed for foundries, machine shops, garages and the plastic moulding industry, and it works as a simple pneumatic work tool on a 1 to 2 HP compressor."
+   ],
+   [
+    "How much does the AG-16 weigh?",
+    "The AG-16 weighs 88 g, much lighter than the 232 g AG-03, and the page lists a lightweight, ergonomic design. Both guns use a 3 mm nozzle and 212 L/min of air. For availability and a quotation, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "What are the air requirements of the AG-16?",
+    "It has a 3 mm nozzle, needs 3 to 4 kg/cm2 and uses 212 L/min (7.5 CFM) of air, with a minimum compressor of 1 to 2 HP. These figures match the AG-03, so one compressor can support both guns if your shop uses a mix of the two."
+   ],
+   [
+    "Does the AG-16 have an extended nozzle?",
+    "No. The extended nozzle for hard-to-reach areas is listed for the AG-03 only. The AG-16 is listed with a balanced pistol grip, smooth trigger action and a lightweight, ergonomic design. Choose the AG-03 if you need to reach into tight spots, and the AG-16 if weight matters more."
+   ],
+   [
+    "Is the AG-16 an air gun sprayer?",
+    "The page lists the AG-16 as an air blow gun with a 3 mm nozzle, not a sprayer, for foundries, machine shops, garages and the plastic moulding industry. It uses 212 L/min of air at 3 to 4 kg/cm2 on a 1 to 2 HP compressor. For a model fit to your workshop, email info@pilotindia.com or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "FG-17 Foam Gun",
+  "series": "service-guns",
+  "card": "model-fg-17",
+  "hold": null,
+  "qa": [
+   [
+    "What is the FG-17 foam gun used for?",
+    "The FG-17 is one of Pilot's work tools for foam cleaning of large surfaces. Listed applications are automobile cleaning, car seat cleaning, sofa cleaning and glass cleaning. It is an ergonomically designed, high-efficiency gun with an 800 ml suction cup, and the page notes low water wastage, so it is environmentally friendly."
+   ],
+   [
+    "What air pressure does the FG-17 need?",
+    "It needs 5 to 7 kg/cm2 and uses 340 to 424 L/min (12 to 15 CFM) of air, a higher demand than the 3 to 4 kg/cm2 of Pilot's AG air blow guns. A minimum compressor rating is not listed on the page, so call +91 22 6604 7000 to confirm that your compressor suits it."
+   ],
+   [
+    "How much does the FG-17 output?",
+    "Output is 1600 cc/min of water from its 800 ml suction cup. The gun weighs 616 g. The page lists low water wastage as a benefit, and the symmetric, durable suction cup keeps fluid feeding to the gun. The page also lists an ergonomic design and high efficiency."
+   ],
+   [
+    "Is the FG-17 easy to maintain?",
+    "The page lists it as low-maintenance and easy to use and clean. It is ergonomically designed, with a symmetric and durable suction cup. As an air sprayer for foam, it is made for large-surface cleaning, with automobile, car seat, sofa and glass cleaning listed as uses."
+   ],
+   [
+    "Can the FG-17 clean car seats and sofas?",
+    "Yes. Car seat cleaning and sofa cleaning are both listed, along with automobile cleaning and glass cleaning, and the gun is described as ideal for foam cleaning large surfaces. For a quotation or a demo enquiry, email info@pilotindia.com or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "FG-03 Foundry Gun",
+  "series": "service-guns",
+  "card": "model-fg-03",
+  "hold": null,
+  "qa": [
+   [
+    "What does triple action mean on the FG-03?",
+    "The FG-03 is a triple action gun among Pilot's work tools: it can blow air, spray and agitate. The page says it is easily operated using finger and thumb action, gives adjustable and fine spray, and has durable, long-lasting metal construction. It is a suction feed gun listed for foundry and moulding work."
+   ],
+   [
+    "What air does the FG-03 need?",
+    "It needs a 1 HP compressor at 3 to 4 kg/cm2 and uses 85 L/min (3 CFM) of air, which is the lowest air use among Pilot's service guns with listed consumption. The nozzle is 3.8 mm. Call +91 22 6604 7000 if you need help matching a compressor."
+   ],
+   [
+    "What are the spray figures of the FG-03?",
+    "Output is 150 cc/min with a 100 mm maximum pattern width at a 228.6 mm (9 in) gun distance. It uses suction feed and weighs 260 g. These figures suit foundry and moulding work, which are the listed uses of the FG-03."
+   ],
+   [
+    "Can the FG-03 work as a fine air sprayer?",
+    "The page lists adjustable and fine spray, so you can control how the material leaves the gun. As an air sprayer it delivers 150 cc/min through a 3.8 mm nozzle, with a pattern up to 100 mm wide. The listed uses are foundry and moulding."
+   ],
+   [
+    "How does the FG-03 differ from the FG-17 foam gun?",
+    "The FG-03 is a suction feed foundry gun with 85 L/min air use at 3 to 4 kg/cm2 and 150 cc/min output. The FG-17 is a foam gun with an 800 ml cup, 1600 cc/min output and 340 to 424 L/min at 5 to 7 kg/cm2. Email info@pilotindia.com for guidance."
+   ]
+  ]
+ },
+ {
+  "model": "PCG-01 Pressure Cleaning Gun",
+  "series": "service-guns",
+  "card": "model-pcg-01",
+  "hold": null,
+  "qa": [
+   [
+    "What is the PCG-01 used for?",
+    "The PCG-01 is a pressure cleaning gun for high-pressure washing. Listed applications are hotel kitchens, cement plants, animal and bird breeding farms and automobiles. It is described as robust, compact and reliable, and it has an adjustable control knob so you can set low or high pressure for the job."
+   ],
+   [
+    "What are the build and weight of the PCG-01?",
+    "The PCG-01 weighs 536 g. The page describes it as robust, compact and reliable, and suitable for high-pressure washing. It carries an adjustable control knob for low and high pressure, which makes it one of Pilot's practical work tools for repeated washing jobs. Call +91 22 6604 7000 or email info@pilotindia.com for details."
+   ],
+   [
+    "What is the discharge of the PCG-01?",
+    "The listed discharge range is 8.5 to 28 LPM. This is the flow the gun is built to pass, so match it to the pump on your washing set-up. If you need help pairing a pump with the PCG-01, one of Pilot's high pressure spray guns, email info@pilotindia.com."
+   ],
+   [
+    "How do I adjust the pressure on the PCG-01?",
+    "Turn the adjustable control knob. It sets low or high pressure on this gun, so you can step down for delicate surfaces and step up for heavy cleaning. That makes one gun useful across jobs such as degreasing a hotel kitchen or washing a vehicle."
+   ],
+   [
+    "Is the PCG-01 suited to harsh settings?",
+    "It is built for high-pressure washing in demanding settings such as cement plants and animal and bird breeding farms, as well as hotel kitchens and automobiles. Match the 8.5 to 28 LPM discharge to your pump, and use the control knob to set the pressure level for each surface."
+   ]
+  ]
+ },
+ {
+  "model": "OG-03 Oil Gun",
+  "series": "service-guns",
+  "card": "model-og-03",
+  "hold": null,
+  "qa": [
+   [
+    "What does the OG-03 do?",
+    "The OG-03 is an oil gun with an internal atomization type nozzle. It is used in vehicle workshops, service centres and industries. A symmetric, durable suction cup feeds the fluid, and a 2.9 mm nozzle sets the flow. It is an air sprayer for oils, weighing 535 g with the cup."
+   ],
+   [
+    "What air does the OG-03 need?",
+    "It needs 4 to 6 kg/cm2 and uses 180 L/min (6.3 CFM), with a minimum compressor of 1 to 2 HP. That is a higher pressure than the 3 to 4 kg/cm2 of the AG-03 air blow gun. Call +91 22 6604 7000 for help matching your compressor."
+   ],
+   [
+    "Can I change the nozzle on the OG-03?",
+    "Yes. It has an interchangeable straight and bend nozzle for specialised applications. The degree of atomization is also adjustable from light to heavy, so you can adapt the spray to the oil or fluid you are applying, and to the part you are reaching."
+   ],
+   [
+    "What is internal atomization on this spray gun?",
+    "The page describes the OG-03 as an internal atomization type nozzle, with an adjustable light or heavy degree of atomization. That lets you choose a fine mist or a heavier spray for the job. The 2.9 mm nozzle size is listed, and cup capacity and output are not."
+   ],
+   [
+    "Where is the OG-03 oil gun used?",
+    "As one of Pilot's work tools, the OG-03 is listed for vehicle workshops, service centres and industries. The interchangeable straight and bend nozzles help with reaching different parts of a vehicle or machine. It weighs 535 g with the cup and uses 180 L/min of air at 4 to 6 kg/cm2. Email info@pilotindia.com to enquire about this oil gun."
+   ]
+  ]
+ },
+ {
+  "model": "SBG-03G Sand Blasting Gun, Gravity Cup",
+  "series": "service-guns",
+  "card": "model-sbg-03-g",
+  "hold": null,
+  "qa": [
+   [
+    "What is the SBG-03G used for?",
+    "The SBG-03G is one of Pilot's work tools for quick and easy cleaning and refinishing by removing old paint, rust and corrosion. It suits small and large areas, and is listed for etching metal, stone, wood and glass, and for cleaning rust on automobiles and garden tools. It has a symmetric, durable gravity cup."
+   ],
+   [
+    "What compressor does the SBG-03G need?",
+    "Like Pilot's spray guns, it needs a compressor of at least 2 HP at 4 kg/cm2, with air use of 212 L/min (7.5 CFM) through a 4 mm nozzle. Check your compressor's delivery against these figures before you buy. Call +91 22 6604 7000 or email info@pilotindia.com for help."
+   ],
+   [
+    "What does the G in SBG-03G stand for?",
+    "The page lists a symmetric, durable gravity cup on this gun, so the G version feeds from a gravity cup. The SBG-03S is the suction type, which the page describes as available for large scale application. Both share the same 4 mm nozzle and air figures."
+   ],
+   [
+    "Can the SBG-03G etch glass or stone?",
+    "Yes. The page lists etching on metal, stone, wood and glass as applications, along with cleaning rust on automobiles and garden tools. It does this by removing old paint, rust and corrosion, so the same gun serves both cleaning and surface refinishing jobs."
+   ],
+   [
+    "How does the SBG-03G differ from the SBG-03S?",
+    "Both use a 4 mm nozzle, 4 kg/cm2 and 212 L/min on a 2 HP compressor. The SBG-03G has a gravity cup and weighs 435 g with the cup. The SBG-03S is the suction type and weighs 479 g with the cup. Email info@pilotindia.com to choose."
+   ]
+  ]
+ },
+ {
+  "model": "SBG-03S Sand Blasting Gun, Suction Type",
+  "series": "service-guns",
+  "card": "model-sbg-03-s",
+  "hold": null,
+  "qa": [
+   [
+    "What is the SBG-03S designed for?",
+    "It is the suction type sand blasting gun among Pilot's work tools for large scale cleaning and refinishing. It removes old paint, rust and corrosion on small and large areas, and is listed for etching metal, stone, wood and glass, and for cleaning rust on automobiles and garden tools."
+   ],
+   [
+    "What air does the SBG-03S use?",
+    "It uses 212 L/min (7.5 CFM) at 4 kg/cm2 through a 4 mm nozzle, and, like Pilot's spray guns, it needs a minimum 2 HP compressor. These figures are the same as for the gravity cup SBG-03G. Call +91 22 6604 7000 if you want help checking your compressor."
+   ],
+   [
+    "Why choose the suction type SBG-03S?",
+    "The page says the SBG-03S is available in suction type for large scale application. The gravity cup SBG-03G has the same nozzle and air figures. Weight with the cup is 479 g for the SBG-03S and 435 g for the SBG-03G. Email info@pilotindia.com to discuss which suits your job."
+   ],
+   [
+    "What jobs does the SBG-03S handle?",
+    "It cleans rust on automobiles and garden tools and etches metal, stone, wood and glass. It does this by removing old paint, rust and corrosion, so it can prepare a surface for refinishing as well as clean it, on both small and large areas."
+   ],
+   [
+    "Is the SBG-03S suited to large areas?",
+    "Yes. The page lists suitability for small and large areas, and describes the suction type as available for large scale application. It needs a 2 HP compressor and 212 L/min of air at 4 kg/cm2, so plan your air supply for continuous work. Call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "UBG-03 Under Body Coating Gun",
+  "series": "service-guns",
+  "card": "model-ubg-03",
+  "hold": null,
+  "qa": [
+   [
+    "What is the UBG-03 used for?",
+    "As one of Pilot's work tools, it applies anti-rust protective bases, mono components and soundproofing protective compounds. The page lists garages, service stations and workshops as applications. It has a durable, long-lasting metal construction and weighs 403 g. It uses 160 L/min of air and a 2 HP compressor."
+   ],
+   [
+    "What air does the UBG-03 need?",
+    "It needs a minimum of 3.5 kg/cm2, with air consumption of 160 L/min (5.6 CFM) and a minimum 2 HP compressor. Check your compressor's delivery against these figures before you buy. For help, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "What nozzle does the UBG-03 have?",
+    "The page lists the nozzle orifice as 7/1.5 mm, for fixed and flexible. That means a 7 mm fixed nozzle and a 1.5 mm flexible nozzle, used with durable metal construction and a 2 HP compressor at a minimum 3.5 kg/cm2. For fuller specifications, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "Is the UBG-03 spray painting equipment for garages?",
+    "Garages, service stations and workshops are the listed uses. It is spray painting equipment for under body protection rather than for paint: the page lists anti-rust protective bases, mono components and soundproofing protective compounds as the materials it applies. Email info@pilotindia.com to enquire."
+   ],
+   [
+    "Is the UBG-03 built for heavy workshop use?",
+    "The page describes durable, long-lasting metal construction. At 403 g it is a handheld gun used in garages, service stations and workshops, where it applies anti-rust protective bases, mono components and soundproofing protective compounds. Email info@pilotindia.com to enquire about this under body coating gun."
+   ]
+  ]
+ },
+ {
+  "model": "Pressure Feed Tank 10 L",
+  "series": "pressure-feed-tanks",
+  "card": "model-pressure-feed-tanks",
+  "hold": null,
+  "qa": [
+   [
+    "What does the 10 L pressure feed tank do?",
+    "It holds 10 litres of paint and feeds it to the spray gun, giving greater control without the fear of spilling or an interruption of paint supply. It has air regulators to set the outlet fluid pressure, safety pressure relief valves and agitation, and it is easy to operate."
+   ],
+   [
+    "What is the maximum air inlet pressure of the 10 L tank?",
+    "The maximum air inlet pressure is 60 psi (4 bar). Keep your air supply within this limit, and use the air regulator to set outlet fluid pressure. For setup advice with this pressure feed tank, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "Which Pilot spray guns can run from a pressure feed tank?",
+    "The Evolution HVLP 08 and HP P-70 and the Legacy Type P-70 are each listed as compatible with pressure feed tanks. These are Pilot's large-surface paint spray guns with a 1 L suction feed cup, so a tank removes the need to refill the cup during long runs."
+   ],
+   [
+    "How heavy is the 10 L tank?",
+    "It weighs 17.5 kg, compared with 21.5 kg for the 20 L tank. The page describes a lightweight and strong body construction, easy operation and a long life with minimum maintenance. It takes a 60 psi (4 bar) maximum air inlet and has agitation for the paint."
+   ],
+   [
+    "Which industries use the 10 L pressure feed tank?",
+    "The page lists automobile, industries, infrastructure, marine, railways and wood. The 10 L tank pairs with Pilot's large-surface paint spray guns, and it has air regulators and safety pressure relief valves. For a quotation on this spray painting equipment, email info@pilotindia.com or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "Pressure Feed Tank 20 L",
+  "series": "pressure-feed-tanks",
+  "card": "model-pressure-feed-tanks",
+  "hold": null,
+  "qa": [
+   [
+    "Why choose the 20 L pressure feed tank?",
+    "As spray painting equipment, it holds 20 litres, twice the 10 L tank, so you refill less often on large jobs. Both share a 60 psi (4 bar) maximum air inlet, air regulators, safety pressure relief valves and agitation. The 20 L tank weighs 21.5 kg, against 17.5 kg for the 10 L tank."
+   ],
+   [
+    "What air pressure does the 20 L tank take?",
+    "The maximum air inlet pressure is 60 psi (4 bar), the same as the 10 L tank. Use the air regulators to set outlet fluid pressure, and the safety pressure relief valves are there for protection. Call +91 22 6604 7000 for help setting up this pressure feed tank."
+   ],
+   [
+    "Is a 40 L tank available?",
+    "The page says a 40 L size is available soon. For now, Pilot lists the 10 L and 20 L tanks. If you need a larger pressure feed tank for marine or railway work, email info@pilotindia.com or call +91 22 6604 7000 and ask about timing."
+   ],
+   [
+    "What features does the 20 L tank have?",
+    "The page lists a lightweight and strong body construction, easy operation, greater control without the fear of spilling or interruption of paint supply, and long life with minimum maintenance. It also has air regulators, safety pressure relief valves and agitation for the paint."
+   ],
+   [
+    "Where is the 20 L tank used with paint spray guns?",
+    "The page lists automobile, industries, infrastructure, marine, railways and wood. The 20 L size suits large surfaces on these jobs, and it can feed Pilot's paint spray guns that are listed as pressure feed tank compatible, such as the HVLP 08 and HP P-70."
+   ]
+  ]
+ },
+ {
+  "model": "PE051",
+  "series": "electric-series",
+  "card": "model-electric-airless",
+  "hold": null,
+  "qa": [
+   [
+    "What is the PE051 electric airless spray machine?",
+    "The PE051 is Pilot's electric airless painting machine built for professional construction and architectural painting contractors. It uses a 1500 W (2 HP) brushless DC motor with a smart drive controller and digital display, and gives a maximum flow of 3.9 litres per minute at up to 230 bar."
+   ],
+   [
+    "What power supply does the PE051 need?",
+    "The PE051 runs on a 230 V, 16 A, single phase supply. This means it can be used wherever a standard single phase point of that rating is available. Its motor is rated 1500 W (2 HP), so check the site supply before you start spraying, and call +91 22 6604 7000 if unsure."
+   ],
+   [
+    "Which jobs suit this airless spray painting machine?",
+    "Pilot lists the PE051 for interior painting, exterior painting, industrial painting and structural fabrication. With 3.9 L/min flow and 230 bar maximum pressure, it is aimed at professional contractors who need a compact, rugged commercial spray paint machine for architectural and construction coatings. Call +91 22 6604 7000 for advice on your job."
+   ],
+   [
+    "What protections does the PE051 have?",
+    "The PE051 has built-in dry-run protection, voltage protection and current protection. Pilot lists all three as built-in features of the PE051, not optional extras. It also has a stainless steel filter and a quick-open suction valve, which make routine handling and cleaning simpler."
+   ],
+   [
+    "What is the difference between the PE051 stand and trolley versions?",
+    "Both versions are the same PE051 machine and share the same specifications: 3.9 L/min, 230 bar and a 1500 W brushless DC motor. The versions are listed as stand and trolley. For help choosing between them, call +91 22 6604 7000 or write to info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PEH2261",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic-copy",
+  "hold": null,
+  "qa": [
+   [
+    "What are the main specifications of the PEH2261?",
+    "The PEH2261 has a 3 HP motor on a 230 V AC single phase supply. It delivers a maximum flow of 6.1 L/min at a maximum pressure of 276 bar. It is part of Pilot's electro hydraulic range and uses Pilot's proprietary springless hydraulic motor with a stainless steel pump section."
+   ],
+   [
+    "Is the PEH2261 an electro hydraulic machine or a standard electric airless spray machine?",
+    "It is an electro hydraulic machine, driven by an electric motor but pumping through Pilot's springless, stall-free hydraulic motor. Like an electric airless spray machine it runs on mains power, here 230 V single phase. The hydraulic motor is what sets the series apart."
+   ],
+   [
+    "Can the PEH2261 spray cement based wall putty?",
+    "Yes. Pilot designed the electro hydraulic series for cement based wall putty spraying, and the PEH2261 is part of it. Its 6.1 L/min flow, the highest among the single phase models, also suits grouting, flooring, waterproofing and building painting. At 276 bar it works as a high pressure paint spray machine."
+   ],
+   [
+    "Why choose the PEH2261 over the PEH2243?",
+    "Both run on 230 V single phase with a 3 HP motor. The PEH2261 gives more flow, 6.1 L/min against 4.3 L/min, but lower maximum pressure, 276 bar against 364 bar. Choose the PEH2261 for covering large areas faster, and the PEH2243 when you need the higher pressure."
+   ],
+   [
+    "What materials and coatings can the PEH2261 handle?",
+    "Pilot lists grouting chemicals, flooring and roof coatings, waterproofing materials, putty, airless plasters, paints and protective coatings, and road marking and curb coatings for the series. The PEH2261 is part of that series. For help with a specific material, call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "PEH2261",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic",
+  "hold": null,
+  "qa": [
+   [
+    "What are the main specifications of the PEH2261?",
+    "The PEH2261 has a 3 HP motor on a 230 V AC single phase supply. It delivers a maximum flow of 6.1 L/min at a maximum pressure of 276 bar. It is part of Pilot's electro hydraulic range and uses Pilot's proprietary springless hydraulic motor with a stainless steel pump section."
+   ],
+   [
+    "Is the PEH2261 an electro hydraulic machine or a standard electric airless spray machine?",
+    "It is an electro hydraulic machine, driven by an electric motor but pumping through Pilot's springless, stall-free hydraulic motor. Like an electric airless spray machine it runs on mains power, here 230 V single phase. The hydraulic motor is what sets the series apart."
+   ],
+   [
+    "Can the PEH2261 spray cement based wall putty?",
+    "Yes. Pilot designed the electro hydraulic series for cement based wall putty spraying, and the PEH2261 is part of it. Its 6.1 L/min flow, the highest among the single phase models, also suits grouting, flooring, waterproofing and building painting. At 276 bar it works as a high pressure paint spray machine."
+   ],
+   [
+    "Why choose the PEH2261 over the PEH2243?",
+    "Both run on 230 V single phase with a 3 HP motor. The PEH2261 gives more flow, 6.1 L/min against 4.3 L/min, but lower maximum pressure, 276 bar against 364 bar. Choose the PEH2261 for covering large areas faster, and the PEH2243 when you need the higher pressure."
+   ],
+   [
+    "What materials and coatings can the PEH2261 handle?",
+    "Pilot lists grouting chemicals, flooring and roof coatings, waterproofing materials, putty, airless plasters, paints and protective coatings, and road marking and curb coatings for the series. The PEH2261 is part of that series. For help with a specific material, call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "PEH2243",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic-copy",
+  "hold": null,
+  "qa": [
+   [
+    "What pressure and flow does the PEH2243 deliver?",
+    "The PEH2243 delivers a maximum flow of 4.3 L/min and a maximum pressure of 364 bar. It is powered by a 3 HP motor on a 230 V AC single phase supply. Among the single phase electro hydraulic models, it is the one built for higher pressure rather than higher flow."
+   ],
+   [
+    "Is the PEH2243 a high pressure paint spray machine?",
+    "Yes. At 364 bar it gives a higher maximum pressure than the PEH2261, which reaches 276 bar. It feeds a high pressure airless spray gun, with flow of 4.3 L/min. Choose it when the job needs pressure more than volume. It is an industrial hydraulic sprayer for contractors."
+   ],
+   [
+    "Does the PEH2243 need a three phase connection?",
+    "No. The PEH2243 runs on 230 V AC single phase, so it suits sites without three phase power. The three phase 415 V models in the series are the PEH3071 and PEH3043. Both of those use a 4 HP motor, while the PEH2243 has 3 HP."
+   ],
+   [
+    "How does the PEH2243 differ from the PEH3043?",
+    "Both deliver 4.3 L/min. The PEH2243 runs on 230 V single phase with a 3 HP motor and reaches 364 bar. The PEH3043 runs on 415 V three phase with a 4 HP motor and reaches 448 bar. Pick by the supply available on your site and the pressure you need."
+   ],
+   [
+    "Is the PEH2243 portable on site?",
+    "Pilot supplies the electro hydraulic series with a robust cart for easy and comfortable transportation. That makes it easier to move the PEH2243 around a site, from one wall or floor to the next. Call +91 22 6604 7000 for model advice."
+   ]
+  ]
+ },
+ {
+  "model": "PEH2243",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic",
+  "hold": null,
+  "qa": [
+   [
+    "What pressure and flow does the PEH2243 deliver?",
+    "The PEH2243 delivers a maximum flow of 4.3 L/min and a maximum pressure of 364 bar. It is powered by a 3 HP motor on a 230 V AC single phase supply. Among the single phase electro hydraulic models, it is the one built for higher pressure rather than higher flow."
+   ],
+   [
+    "Is the PEH2243 a high pressure paint spray machine?",
+    "Yes. At 364 bar it gives a higher maximum pressure than the PEH2261, which reaches 276 bar. It feeds a high pressure airless spray gun, with flow of 4.3 L/min. Choose it when the job needs pressure more than volume. It is an industrial hydraulic sprayer for contractors."
+   ],
+   [
+    "Does the PEH2243 need a three phase connection?",
+    "No. The PEH2243 runs on 230 V AC single phase, so it suits sites without three phase power. The three phase 415 V models in the series are the PEH3071 and PEH3043. Both of those use a 4 HP motor, while the PEH2243 has 3 HP."
+   ],
+   [
+    "How does the PEH2243 differ from the PEH3043?",
+    "Both deliver 4.3 L/min. The PEH2243 runs on 230 V single phase with a 3 HP motor and reaches 364 bar. The PEH3043 runs on 415 V three phase with a 4 HP motor and reaches 448 bar. Pick by the supply available on your site and the pressure you need."
+   ],
+   [
+    "Is the PEH2243 portable on site?",
+    "Pilot supplies the electro hydraulic series with a robust cart for easy and comfortable transportation. That makes it easier to move the PEH2243 around a site, from one wall or floor to the next. Call +91 22 6604 7000 for model advice."
+   ]
+  ]
+ },
+ {
+  "model": "PEH3071",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic-copy",
+  "hold": null,
+  "qa": [
+   [
+    "What makes the PEH3071 different from the single phase models?",
+    "The PEH3071 runs on 415 V AC three phase with a 4 HP motor, while the PEH2261 and PEH2243 run on 230 V single phase with 3 HP. It also delivers the highest flow in the series, 7.1 L/min, at a maximum pressure of 288 bar."
+   ],
+   [
+    "Which electro hydraulic model has the highest flow?",
+    "The PEH3071, with 7.1 L/min. The PEH2261 gives 6.1 L/min, while the PEH2243 and PEH3043 give 4.3 L/min each. If your priority is covering large wall, floor or roof areas quickly with an electro hydraulic machine, the PEH3071 is the model to look at."
+   ],
+   [
+    "Which large area jobs suit this airless spray machine?",
+    "Pilot lists flooring and roof coatings, waterproofing materials, airless plasters and building painting among the electro hydraulic series applications. With 7.1 L/min, the highest flow in the series, the PEH3071 is the airless spray machine to look at for larger surfaces on a three phase site."
+   ],
+   [
+    "What is the PEH3071 pump section made of?",
+    "The electro hydraulic series has a stainless steel pump section, driven by Pilot's springless, stall-free hydraulic motor. This applies to the PEH3071. If you only have a standard 230 V single phase point, look at the PEH2261 or PEH2243 instead. Contact info@pilotindia.com to confirm which suits your site."
+   ],
+   [
+    "What is PEH3071 pressure compared with other industrial hydraulic models?",
+    "The PEH3071 reaches 288 bar. That is above the PEH2261 at 276 bar, but below the PEH2243 at 364 bar and the PEH3043 at 448 bar. As a pressure paint machine within Pilot's industrial hydraulic range, this model trades some pressure for the highest flow, 7.1 L/min."
+   ]
+  ]
+ },
+ {
+  "model": "PEH3071",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic",
+  "hold": null,
+  "qa": [
+   [
+    "What makes the PEH3071 different from the single phase models?",
+    "The PEH3071 runs on 415 V AC three phase with a 4 HP motor, while the PEH2261 and PEH2243 run on 230 V single phase with 3 HP. It also delivers the highest flow in the series, 7.1 L/min, at a maximum pressure of 288 bar."
+   ],
+   [
+    "Which electro hydraulic model has the highest flow?",
+    "The PEH3071, with 7.1 L/min. The PEH2261 gives 6.1 L/min, while the PEH2243 and PEH3043 give 4.3 L/min each. If your priority is covering large wall, floor or roof areas quickly with an electro hydraulic machine, the PEH3071 is the model to look at."
+   ],
+   [
+    "Which large area jobs suit this airless spray machine?",
+    "Pilot lists flooring and roof coatings, waterproofing materials, airless plasters and building painting among the electro hydraulic series applications. With 7.1 L/min, the highest flow in the series, the PEH3071 is the airless spray machine to look at for larger surfaces on a three phase site."
+   ],
+   [
+    "What is the PEH3071 pump section made of?",
+    "The electro hydraulic series has a stainless steel pump section, driven by Pilot's springless, stall-free hydraulic motor. This applies to the PEH3071. If you only have a standard 230 V single phase point, look at the PEH2261 or PEH2243 instead. Contact info@pilotindia.com to confirm which suits your site."
+   ],
+   [
+    "What is PEH3071 pressure compared with other industrial hydraulic models?",
+    "The PEH3071 reaches 288 bar. That is above the PEH2261 at 276 bar, but below the PEH2243 at 364 bar and the PEH3043 at 448 bar. As a pressure paint machine within Pilot's industrial hydraulic range, this model trades some pressure for the highest flow, 7.1 L/min."
+   ]
+  ]
+ },
+ {
+  "model": "PEH3043",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic-copy",
+  "hold": null,
+  "qa": [
+   [
+    "What is the maximum pressure of the PEH3043?",
+    "The PEH3043 reaches a maximum pressure of 448 bar, the highest in Pilot's electro hydraulic series. Maximum flow is 4.3 L/min. It uses a 4 HP motor on a 415 V AC three phase supply, and drives the pump through Pilot's springless stall-free hydraulic motor."
+   ],
+   [
+    "When should I pick the PEH3043 over the PEH3071?",
+    "Both are 4 HP, 415 V three phase machines. Pick the PEH3043 when you need pressure, up to 448 bar, for a high pressure airless spray gun. Pick the PEH3071 when you need flow, 7.1 L/min instead of 4.3 L/min, with pressure of up to 288 bar."
+   ],
+   [
+    "Is the PEH3043 a high pressure paint spray machine for protective coatings?",
+    "Pilot lists paints and protective coatings, and road marking and curb coatings, among the electro hydraulic series applications. With 448 bar and 4.3 L/min, the PEH3043 offers the most pressure in the series for such work. Call +91 22 6604 7000 to discuss your coating."
+   ],
+   [
+    "Does the PEH3043 run on single phase power?",
+    "No. The PEH3043 is specified for 415 V AC three phase. For a single phase 230 V supply, Pilot's electro hydraulic options are the PEH2261 (6.1 L/min, 276 bar) and PEH2243 (4.3 L/min, 364 bar). Contact +91 22 6604 7000 to confirm the right model."
+   ],
+   [
+    "What parts wear on the PEH3043 and are they available?",
+    "Pilot lists spray guns, turn clean nozzles, filter elements, high pressure hoses and seals as spare parts for the electro hydraulic series. Contact info@pilotindia.com to ask about spares for the PEH3043 as an industrial hydraulic sprayer, and say which part you need."
+   ]
+  ]
+ },
+ {
+  "model": "PEH3043",
+  "series": "electro-hydraulic-series",
+  "card": "model-electro-hydraulic",
+  "hold": null,
+  "qa": [
+   [
+    "What is the maximum pressure of the PEH3043?",
+    "The PEH3043 reaches a maximum pressure of 448 bar, the highest in Pilot's electro hydraulic series. Maximum flow is 4.3 L/min. It uses a 4 HP motor on a 415 V AC three phase supply, and drives the pump through Pilot's springless stall-free hydraulic motor."
+   ],
+   [
+    "When should I pick the PEH3043 over the PEH3071?",
+    "Both are 4 HP, 415 V three phase machines. Pick the PEH3043 when you need pressure, up to 448 bar, for a high pressure airless spray gun. Pick the PEH3071 when you need flow, 7.1 L/min instead of 4.3 L/min, with pressure of up to 288 bar."
+   ],
+   [
+    "Is the PEH3043 a high pressure paint spray machine for protective coatings?",
+    "Pilot lists paints and protective coatings, and road marking and curb coatings, among the electro hydraulic series applications. With 448 bar and 4.3 L/min, the PEH3043 offers the most pressure in the series for such work. Call +91 22 6604 7000 to discuss your coating."
+   ],
+   [
+    "Does the PEH3043 run on single phase power?",
+    "No. The PEH3043 is specified for 415 V AC three phase. For a single phase 230 V supply, Pilot's electro hydraulic options are the PEH2261 (6.1 L/min, 276 bar) and PEH2243 (4.3 L/min, 364 bar). Contact +91 22 6604 7000 to confirm the right model."
+   ],
+   [
+    "What parts wear on the PEH3043 and are they available?",
+    "Pilot lists spray guns, turn clean nozzles, filter elements, high pressure hoses and seals as spare parts for the electro hydraulic series. Contact info@pilotindia.com to ask about spares for the PEH3043 as an industrial hydraulic sprayer, and say which part you need."
+   ]
+  ]
+ },
+ {
+  "model": "PP 38",
+  "series": "pneumatic-series",
+  "card": "model-pneumatic-airless",
+  "hold": null,
+  "qa": [
+   [
+    "What does the 38:1 ratio mean on the PP 38?",
+    "The pump multiplies air pressure by 38. With a maximum air input of 7 bar, the PP 38 delivers fluid to the airless paint spray gun at up to 266 bar. This makes it the lowest pressure model in the pneumatic series, but it matches the highest recommended output, 11.4 L/min."
+   ],
+   [
+    "How much air does the PP 38 use?",
+    "The PP 38 uses 1.75 CFM of air per litre of paint, the lowest air use in Pilot's pneumatic series. Maximum air input is 7 bar. Check your compressor can supply enough air for the flow you plan to spray, up to the recommended output of 11.4 L/min."
+   ],
+   [
+    "Is the PP 38 an airless spray machine for large areas?",
+    "It suits high output work. Its recommended output of 11.4 L/min is the joint highest in the series, shared with the PP 68, while its pressure is 266 bar. Pilot positions the pneumatic range as a powerful, compact and budget friendly solution for a wide range of paints and protective coatings."
+   ],
+   [
+    "What is Super Breath Air Motor technology in the PP 38?",
+    "Super Breath Air Motor Technology is the air motor that drives every Pilot pneumatic airless sprayer, including the PP 38. Pilot lists exponential air drive, less pulsation, stall free operation, and no spring detents or poppet valves for it. Call +91 22 6604 7000 for details."
+   ],
+   [
+    "Who should buy the PP 38 rather than the PP 48?",
+    "Choose the PP 38 for higher output, 11.4 L/min against 9.6 L/min, and lower air use of 1.75 CFM per litre. Choose the PP 48 if you need more pressure, 336 bar against 266 bar. For advice, call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "PP 48",
+  "series": "pneumatic-series",
+  "card": "model-pneumatic-airless",
+  "hold": null,
+  "qa": [
+   [
+    "What pressure does the PP 48 reach?",
+    "The PP 48 reaches a maximum working pressure of 336 bar. This comes from its 48:1 pump ratio and a maximum air input of 7 bar. The pressure can be sent to a high pressure airless spray gun, with a recommended output of up to 9.6 L/min."
+   ],
+   [
+    "How much air does the PP 48 pneumatic airless sprayer use?",
+    "Air use is 1.95 CFM per litre of paint, on a maximum air input of 7 bar. That is slightly higher than the PP 38 at 1.75 CFM. At the recommended output of 9.6 L/min, make sure your air supply is sized for this machine."
+   ],
+   [
+    "Where does the PP 48 sit in the pneumatic range?",
+    "It is the second model, after the PP 38. It adds pressure over the PP 38, 336 bar against 266 bar, while output drops from 11.4 L/min to 9.6 L/min. The PP 63, PP 68 and PP 79 give higher pressures of 441, 476 and 553 bar."
+   ],
+   [
+    "Is the PP 48 affected by icing?",
+    "No. Pilot specifies icing freedom for the pneumatic series, meaning icing has zero effect on the Super Breath Air Motor. This applies to the PP 48 as an airless spray machine run from compressed air at up to 7 bar input."
+   ],
+   [
+    "Does the PP 48 need electricity?",
+    "The page lists no electric power supply for the PP 48. It is driven by compressed air, up to 7 bar input, through the Super Breath Air Motor. That makes it a pneumatic option where an electric machine does not fit. Ask info@pilotindia.com if you need help matching it to your compressor."
+   ]
+  ]
+ },
+ {
+  "model": "PP 63",
+  "series": "pneumatic-series",
+  "card": "model-pneumatic-airless",
+  "hold": null,
+  "qa": [
+   [
+    "What is the pump ratio and pressure of the PP 63?",
+    "The PP 63 has a 63:1 pump ratio. With the maximum 7 bar air input, it delivers a maximum working pressure of 441 bar. That is enough for a high pressure airless spray gun, while recommended output is 7.2 L/min, the lowest in the pneumatic series."
+   ],
+   [
+    "How much air does the PP 63 consume?",
+    "The PP 63 uses 2.75 CFM of air per litre of paint. That is more than the PP 38 at 1.75 CFM and PP 48 at 1.95 CFM, in Pilot's published figures. Maximum air input is 7 bar. Plan your compressor capacity accordingly."
+   ],
+   [
+    "Why choose the PP 63 when the PP 68 has more output?",
+    "The PP 63 suits work where lower flow is acceptable, at 7.2 L/min, and you want a pneumatic airless paint sprayer with 441 bar. The PP 68 gives 11.4 L/min at 476 bar, but at 2.95 CFM per litre, slightly more air use than the PP 63."
+   ],
+   [
+    "Can the PP 63 spray high solids materials?",
+    "Pilot lists the pneumatic series for high and 100% solids materials, and the PP 63 belongs to that series. The page gives no coating list for the PP 63 itself, so call +91 22 6604 7000 with your material and the finish you want."
+   ],
+   [
+    "How does the PP 63 compare with the PP 48 in pressure?",
+    "The PP 63 reaches 441 bar against 336 bar on the PP 48, a rise of 105 bar. In exchange, recommended output falls from 9.6 L/min to 7.2 L/min. Choose the PP 63 for an airless paint spray gun that needs the higher pressure at lower flow."
+   ]
+  ]
+ },
+ {
+  "model": "PP 68",
+  "series": "pneumatic-series",
+  "card": "model-pneumatic-airless",
+  "hold": null,
+  "qa": [
+   [
+    "What are the PP 68 key specifications?",
+    "The PP 68 has a 68:1 pump ratio, a maximum working pressure of 476 bar, a maximum air input of 7 bar and a recommended output of 11.4 L/min. Air use is 2.95 CFM per litre. It runs on Pilot's Super Breath Air Motor, driven by compressed air."
+   ],
+   [
+    "Why is the PP 68 output as high as the PP 38?",
+    "Both models have a recommended output of 11.4 L/min, the highest in the pneumatic series. The difference is pressure: 476 bar on the PP 68 against 266 bar on the PP 38. So the PP 68 is the pneumatic airless sprayer to choose if you need both."
+   ],
+   [
+    "What air supply does the PP 68 need?",
+    "The PP 68, a pneumatic airless paint sprayer, accepts up to 7 bar air input and uses 2.95 CFM of air per litre of paint. At full recommended output of 11.4 L/min, that is a significant demand on a compressor. Size your compressor to suit, and call +91 22 6604 7000 if you need guidance."
+   ],
+   [
+    "Does the PP 68 work as a high pressure airless spray gun system?",
+    "Yes. The PP 68 supplies fluid at up to 476 bar to a high pressure airless spray gun. Pilot lists spray guns separately and the page gives no gun or tip specifications for this model. As an airless spray machine it is driven by compressed air, so no electric supply is involved."
+   ],
+   [
+    "How does the PP 68 differ from the PP 63?",
+    "The PP 68 has a higher pump ratio, 68:1 against 63:1, and a higher pressure, 476 bar against 441 bar. Its recommended output is much higher at 11.4 L/min against 7.2 L/min. Air use rises slightly from 2.75 to 2.95 CFM per litre."
+   ]
+  ]
+ },
+ {
+  "model": "PP 79",
+  "series": "pneumatic-series",
+  "card": "model-pneumatic-airless",
+  "hold": null,
+  "qa": [
+   [
+    "How does the PP 79 reach 553 bar?",
+    "Through its 79:1 pump ratio. The pump multiplies the air input, which is at most 7 bar, so the PP 79 delivers fluid at up to 553 bar. This is the highest pressure among Pilot's pneumatic airless paint sprayer models, with a recommended output of 9.6 L/min."
+   ],
+   [
+    "How much air does the PP 79 use?",
+    "The PP 79 uses 3.25 CFM of air per litre of paint, the highest air use in the pneumatic series. Maximum air input is 7 bar. Air use rises across the series with pump ratio, which matters when choosing a compressor for this model."
+   ],
+   [
+    "Who should choose the PP 79 instead of the PP 68?",
+    "Choose the PP 79 if you need the highest pressure for a high pressure airless spray gun, 553 bar against 476 bar. Choose the PP 68 if you need more output, 11.4 L/min against 9.6 L/min, with lower air use of 2.95 CFM per litre."
+   ],
+   [
+    "Which industries is the PP 79 aimed at?",
+    "Pilot lists industrial, ship, railway and marine work, pipe and protective coating, and PEB and structural fabrication for its pneumatic series. The PP 79 is the top pressure model, 553 bar. For your specific coating, call +91 22 6604 7000 or email info@pilotindia.com."
+   ],
+   [
+    "How does the PP 79 differ from the PP 48 if both give 9.6 L/min?",
+    "Both have a recommended output of 9.6 L/min. The PP 79 has a 79:1 ratio and reaches 553 bar, against 48:1 and 336 bar on the PP 48. Its air use is higher, 3.25 CFM per litre against 1.95. Pick the PP 79 when pressure matters most for your airless paint spray gun."
+   ]
+  ]
+ },
+ {
+  "model": "GT 18 Detachable",
+  "series": "gas-welding-brazing-torches",
+  "card": "model-gt-18-detachable",
+  "hold": null,
+  "qa": [
+   [
+    "What plate thickness is the GT 18 Detachable gas welding torch suited to?",
+    "The GT 18 Detachable is suited to plates of 0.5 to 3 mm. That makes it a practical welding torch for thin sheet and light fabrication jobs. It is a multi-application design, and it comes with 1 mm and 1.2 mm tips, so you can start work without buying separate tips first."
+   ],
+   [
+    "Which gases does the GT 18 Detachable use for oxy acetylene welding?",
+    "It works with oxy acetylene welding, which means oxygen and acetylene. The page lists both gases at 0.14 kg/cm². We recommend setting this pressure on your regulators and checking the torch's listed details before you light it. For help choosing regulators to match, call +91 22 6604 7000."
+   ],
+   [
+    "Can the GT 18 Detachable weld plate thicker than 3 mm?",
+    "The page lists the GT 18 Detachable for 0.5 to 3 mm plates, so thicker plate is outside its listed range. If your work goes beyond that, look at the Standard or Premium gas welding torches on the same page, whose nozzle chart covers up to 8 mm. Our team can advise at info@pilotindia.com."
+   ],
+   [
+    "Does the GT 18 Detachable have any safety feature?",
+    "Yes, it has backfire safety protection. This is built into its multi-application design. Protection on the torch does not replace safe habits, so we recommend checking all connections before each use and asking our team at info@pilotindia.com whether your gas setup needs additional flashback protection before you start welding."
+   ],
+   [
+    "Which jobs is the GT 18 Detachable used for?",
+    "The page lists service stations, wrought iron furniture and garages as its uses. Its multi-application design and oxy acetylene operation suit general repair and light fabrication in those workplaces. If you are building a kit of gas welding tools, ask us which regulators to pair with it on +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "Gas Torches Standard, Detachable & Swage",
+  "series": "gas-welding-brazing-torches",
+  "card": "model-gas-torches-standard-detachable-and-swage",
+  "hold": null,
+  "qa": [
+   [
+    "What thickness range does the Standard gas welding torch cover?",
+    "The nozzle chart runs from 0.6 mm with tip 0 up to 8 mm with tip 25. In between it lists 0.91 mm, 1.2 mm, 2.1 mm, 2.6 mm, 3.2 mm, 3.9 mm, 4.8 mm and 6.4 mm. Pick the gas welding nozzle that matches your plate thickness from this chart."
+   ],
+   [
+    "What gas pressures does the Standard torch need?",
+    "The chart lists oxygen and acetylene at 0.14 kg/sq cm for tips 0 to 5, 0.28 kg/sq cm for tips 7 to 13, and 0.42 kg/sq cm for tips 18 and 25. Higher tip numbers need higher pressure, so set your regulators to the value for the tip you fit."
+   ],
+   [
+    "Which tip suits a 3.2 mm plate on the Standard torch?",
+    "For 3.2 mm the chart lists tip 7 at 0.28 kg/sq cm. For 2.1 mm it lists tip 3 at 0.14 kg/sq cm, and for 4.8 mm it lists tip 13 at 0.28 kg/sq cm. Use the chart as your guide when you change gas welding torches or nozzles between jobs."
+   ],
+   [
+    "What is the Standard torch made of, and what keeps it from leaking?",
+    "The page describes a sturdy high quality brass body and nylon sealed gas valves. The nylon sealed valves are there to prevent leaks and prolong service life. The torch is also lightweight and convenient to handle, which helps during longer jobs. Ask us on +91 22 6604 7000 for details."
+   ],
+   [
+    "What are the detachable and swage versions, and where are they used?",
+    "The Standard torch is offered in Detachable and Swage versions under the same page and nozzle chart. Uses listed are service stations, wrought iron furniture and garages. For help choosing between the two versions for your welding and cutting torches setup, write to info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "Gas Torches Premium, Detachable & Swage",
+  "series": "gas-welding-brazing-torches",
+  "card": "model-gas-torches-premium-detachable-and-swage",
+  "hold": null,
+  "qa": [
+   [
+    "What makes the Premium gas welding torch different from the Standard?",
+    "The page lists the same brass body, nylon sealed gas valves and nozzle chart for both, with one addition. The Premium has an in-built mixer. If you want that feature in your gas welding equipment, choose Premium; otherwise the Standard shares the other listed features."
+   ],
+   [
+    "Is the Premium torch easy to handle for long jobs?",
+    "The page describes the Premium as lightweight and convenient to handle. It also has nylon sealed gas valves that are intended to prevent leaks and prolong service life. Together with its sturdy high quality brass body, these are the handling and durability points listed for this welding torch."
+   ],
+   [
+    "Does the Premium come in Detachable and Swage versions?",
+    "Yes, the Premium is listed in both Detachable and Swage versions. The page does not describe how the two differ, so we suggest telling us your current hose and torch setup before ordering. Email info@pilotindia.com or call +91 22 6604 7000 and our team will help you choose."
+   ],
+   [
+    "Where is the Premium torch used?",
+    "It is listed for service stations, wrought iron furniture and garages. The in-built mixer is the feature that sets it apart from the Standard torch for these jobs. For a complete set of welding and cutting torches for a workshop, ask us about the cutting torch listed on our gas cutting page."
+   ],
+   [
+    "Which tips does the Premium use for thicker plate?",
+    "Its chart lists tip 18 for 6.4 mm plate and tip 25 for 8 mm plate, both at 0.42 kg/sq cm oxygen and acetylene pressure. These are the highest tip numbers on the chart, which is the same as the Standard torch. Set your regulators to that pressure for these tips."
+   ]
+  ]
+ },
+ {
+  "model": "GCT-07",
+  "series": "gas-cutting-torches",
+  "card": "model-gct-07",
+  "hold": null,
+  "qa": [
+   [
+    "How thick can the GCT-07 oxy acetylene cutting torch cut?",
+    "The page says it cuts mild steel up to 300 mm (12\"). The nozzle chart steps up from 6 mm with the 1/32\" nozzle to 12 mm, 50 mm, 100 mm, 150 mm and finally 300 mm with the 1/8\" nozzle. Choose the nozzle by the thickness of steel you need to cut."
+   ],
+   [
+    "Which nozzle does the GCT-07 need to cut 50 mm mild steel?",
+    "The chart lists the 1/16\" nozzle for 50 mm (2\") mild steel, with oxygen at 3.0 bar (45 psi). For 100 mm it lists the 5/64\" nozzle at 4.0 bar oxygen. Check the chart each time you change nozzle on this welding cutting torch."
+   ],
+   [
+    "What oxygen pressure does the GCT-07 use?",
+    "Oxygen pressure rises with nozzle size. The chart lists 1.5 bar for the 1/32\" nozzle, 2.0 bar for 3/64\", 3.0 bar for 1/16\", 4.0 bar for 5/64\" and 3/32\", and 4.5 bar for 1/8\". Acetylene is listed at 0.1 to 0.2 bar. We recommend setting regulators accordingly."
+   ],
+   [
+    "Can the GCT-07 work as an oxy fuel cutting torch at high and low pressure?",
+    "The page says the torch is designed to work with high and low pressures. It is used for oxy acetylene cutting, and the nozzle chart lists the oxygen and acetylene pressure for each nozzle. Call +91 22 6604 7000 if you want advice on matching regulators to the pressures you plan to use."
+   ],
+   [
+    "What features and uses does the GCT-07 list?",
+    "Features are nylon sealed gas valves that prevent leaks and prolong service life, plus a lightweight, convenient-to-handle build. It is described as useful in metallic construction or demolition. Application areas are service stations, wrought iron furniture, garages and fabrication. Write to info@pilotindia.com for details."
+   ]
+  ]
+ },
+ {
+  "model": "GRO-SSSG Single Gauge",
+  "series": "gas-regulators",
+  "card": "model-single-stage-regulator",
+  "hold": null,
+  "qa": [
+   [
+    "Which gases can the GRO-SSSG welding gas regulator be used with?",
+    "The page lists oxygen, nitrogen, argon, hydrogen, air, helium, nitrous oxide and other compressed gases. Its application is all welding, cutting and heating, and it carries a single gauge. For acetylene the page lists a separate GRO-SSSG model, so use that one with dissolved acetylene rather than this model."
+   ],
+   [
+    "What inlet pressure does the GRO-SSSG handle?",
+    "The inlet pressure (P1) is listed as 0-150 bar. The outlet pressure (P2) is listed as NA because this model has a single gauge. If you need an outlet pressure gauge as well, look at the GRO-SSDG double gauge model on the same page."
+   ],
+   [
+    "What is the GRO-SSSG made of?",
+    "The page lists a forged brass body and bonnet, a reinforced neoprene rubber diaphragm, a fine mesh sintered inlet filter and stainless steel springs. It also has a stainless steel poppet pin. These materials are listed for this piece of welding equipment on the page."
+   ],
+   [
+    "Can the GRO-SSSG be used as an argon regulator?",
+    "Argon is on the gas list for the GRO-SSSG, along with nitrogen, hydrogen, air, helium and nitrous oxide. It carries a single gauge and a 0-150 bar inlet range. The page does not list a separate CO2 model, so please ask us if you need a regulator for carbon dioxide on +91 22 6604 7000."
+   ],
+   [
+    "Is the GRO-SSSG only for welding?",
+    "No. Besides welding, cutting, brazing and heating, the page lists beverages, purging and process control as application areas. That makes it useful beyond a gas welding equipment kit when the gas is on its list. To confirm your gas and use, email info@pilotindia.com and our team will check."
+   ]
+  ]
+ },
+ {
+  "model": "GRO-SSDG Double Gauge",
+  "series": "gas-regulators",
+  "card": "model-single-stage-regulator",
+  "hold": null,
+  "qa": [
+   [
+    "What inlet and outlet pressures does the GRO-SSDG have?",
+    "The inlet pressure (P1) is 0-150 bar and the outlet pressure (P2) is 0-10 bar. Two gauges let you read both sides. This is the difference from the GRO-SSSG, which lists its outlet as NA. Choose the double gauge if you want both readings on this welding gas regulator."
+   ],
+   [
+    "When should I pick the GRO-SSDG over the single gauge model?",
+    "Pick the GRO-SSDG when you want to read the outlet pressure as well as the cylinder inlet pressure. The single gauge GRO-SSSG shows no outlet range. Both list the same gases and the same 0-150 bar inlet, so the gauge arrangement is the deciding point between them in your welding equipment and tools."
+   ],
+   [
+    "What features does the GRO-SSDG list?",
+    "Listed features are an easy operation and maintenance design, precision machined components, a leak proof assembly, a fine mesh sintered filter for gas filtration and an accurate pressure gauge. Together they suit gas welding equipment used in workshops. Call +91 22 6604 7000 for more details."
+   ],
+   [
+    "Can the GRO-SSDG be used for oxygen cutting?",
+    "Yes, oxygen is on its gas list and cutting is a listed application. As a comparison, the GCT-07 cutting torch chart lists oxygen from 1.5 to 4.5 bar, which sits inside this regulator's 0-10 bar outlet range. For acetylene, use the acetylene GRO-SSDG instead."
+   ],
+   [
+    "Which compressed gases does the GRO-SSDG cover besides oxygen?",
+    "Besides oxygen the page lists nitrogen, argon, hydrogen, air, helium, nitrous oxide and other compressed gases. It is not made for acetylene, which has its own GRO-SSDG model with a different pressure range. If you are unsure about your gas, email info@pilotindia.com for guidance."
+   ]
+  ]
+ },
+ {
+  "model": "GRO-SSSG Single Gauge, Acetylene",
+  "series": "gas-regulators",
+  "card": "model-single-stage-regulator-2",
+  "hold": null,
+  "qa": [
+   [
+    "Which gas is the GRO-SSSG acetylene gas regulator made for?",
+    "It is made for dissolved acetylene (DA). The page lists its application as all welding, cutting and heating. It is the acetylene counterpart to the general GRO-SSSG model, which covers oxygen, nitrogen, argon and other compressed gases, so choose by the gas you use."
+   ],
+   [
+    "What pressure range does this oxy acetylene regulator have?",
+    "The inlet pressure (P1) is 0-25 bar. The outlet pressure (P2) is listed as NA, since this is a single gauge model. By comparison, the general GRO-SSSG lists a 0-150 bar inlet range, so check the inlet range against your gas before ordering."
+   ],
+   [
+    "Which parts of this regulator keep gas clean and sealed?",
+    "The page lists a fine mesh sintered filter for gas filtration and a leak proof assembly. It also lists a stainless steel poppet pin and precision machined components. These are the features that matter when this welding gas regulator is connected to a dissolved acetylene supply. Ask us for more on +91 22 6604 7000."
+   ],
+   [
+    "Do I need a second regulator for oxy acetylene welding?",
+    "Oxy acetylene welding uses oxygen as well as acetylene. This model is listed for dissolved acetylene only, while the general GRO-SSSG lists oxygen. So the oxygen side would be handled by that regulator or the GRO-SSDG. Email info@pilotindia.com if you would like help putting a pair together."
+   ],
+   [
+    "What jobs is the acetylene GRO-SSSG listed for?",
+    "The page lists brazing, heating, welding, beverages, cutting, purging and process control as application areas, with dissolved acetylene as the gas. If you also need a model that shows outlet pressure, ask about the acetylene GRO-SSDG double gauge, or call +91 22 6604 7000."
+   ]
+  ]
+ },
+ {
+  "model": "GRO-SSDG Double Gauge, Acetylene",
+  "series": "gas-regulators",
+  "card": "model-single-stage-regulator-2",
+  "hold": null,
+  "qa": [
+   [
+    "What pressures does the acetylene GRO-SSDG regulator handle?",
+    "The inlet pressure (P1) is 0-25 bar and the outlet pressure (P2) is 0-1.5 bar. Two gauges let you read both. Dissolved acetylene is the only gas the page lists for this model, so use this acetylene gas regulator with that gas and check both ranges before ordering."
+   ],
+   [
+    "How is this different from the general GRO-SSDG?",
+    "The general GRO-SSDG lists 0-150 bar inlet and 0-10 bar outlet for oxygen, nitrogen, argon and other compressed gases. This acetylene model lists 0-25 bar inlet and 0-1.5 bar outlet for dissolved acetylene. Match the regulator to your gas, and check the inlet and outlet ranges before ordering."
+   ],
+   [
+    "Can I read the GCT-07's acetylene pressure on this regulator?",
+    "The GCT-07 cutting torch chart lists acetylene at 0.1 to 0.2 bar. This regulator's outlet gauge covers 0-1.5 bar, so those values fall within its scale and you can read the outlet pressure while setting up. This pairing is our suggestion; call +91 22 6604 7000 to confirm for your setup."
+   ],
+   [
+    "What is the acetylene GRO-SSDG built from?",
+    "The page lists a forged brass body and bonnet, a reinforced neoprene rubber diaphragm, a fine mesh sintered inlet filter, stainless steel springs and a stainless steel poppet pin. These materials are listed for the regulators on this page, and they apply to this gas welding equipment too."
+   ],
+   [
+    "Should I choose the acetylene single gauge or double gauge model?",
+    "Choose the double gauge GRO-SSDG welding gas regulator if you want to read the 0-1.5 bar outlet pressure. The single gauge GRO-SSSG acetylene model lists its outlet as NA, though both share the 0-25 bar inlet range. For help deciding, call +91 22 6604 7000 or email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "HG-25 Heat Gun",
+  "series": "power-tools",
+  "card": "model-hg-25",
+  "hold": null,
+  "qa": [
+   [
+    "What temperature range does the HG-25 heat gun cover?",
+    "The HG-25 heat gun covers 220-650 °C. Its dual-speed switch gives 2 heat settings, so you can use the lower setting for gentler work and the higher one for jobs such as paint stripping or bending tubes. Power input is 1600-1800 W on a 220-240 V, 50 Hz supply."
+   ],
+   [
+    "Can the HG-25 be used as a shrink wrap heat gun?",
+    "Yes. Shrink packaging is one of the uses listed for the HG-25, along with wrapping cars, paint stripping and bending tubes. As a heat shrink gun it offers a 220-650 °C range and 2-speed settings, so you can match the heat to the film or tubing you are working with."
+   ],
+   [
+    "Does the HG-25 hot air gun have overheat protection?",
+    "Yes. Overheat protection is a listed feature of the HG-25 industrial heat gun, together with the 2-speed heat settings and a temperature range of 220-650 °C. The gun is listed under industrial heat and stripping tools, with power input of up to 1800 W for demanding jobs."
+   ],
+   [
+    "Is the HG-25 industrial heat gun suitable for car wrapping and paint stripping?",
+    "Yes. Wrapping cars and paint stripping are both listed uses of the HG-25. The 2-speed switch lets you choose a lower heat for wrapping film and a higher heat, up to 650 °C, for stripping. It is listed under industrial heat and stripping tools."
+   ],
+   [
+    "What power does the HG-25 heat gun need?",
+    "The HG-25 has a power input of 1600-1800 W (up to 1800 W) and runs on 220-240 V, 50 Hz. For a quote, bulk orders or help choosing a heat gun, call +91 22 6604 7000 or write to info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "BL-25 Blower",
+  "series": "power-tools",
+  "card": "model-bl-25",
+  "hold": null,
+  "qa": [
+   [
+    "How powerful is the BL-25 electric blower?",
+    "The BL-25 electric blower has a 600 W power input and a no-load speed of 16,000 rpm. It discharges air at 120 CFM and runs on a 220 V, 50 Hz supply. That combination gives strong airflow for cleaning tasks in workshops, homes and industrial settings."
+   ],
+   [
+    "Can the BL-25 also work as a vacuum?",
+    "Yes. The BL-25 is a dual-function tool, working as both a blower and a vacuum. The same 600 W motor and 120 CFM airflow are used in either mode, so one electric air blower covers blowing dust away as well as picking it up."
+   ],
+   [
+    "Is the BL-25 a portable blower that is easy to carry?",
+    "The BL-25 weighs 1.45 kg, which keeps it light enough to use as a hand blower around a workshop, vehicle or home. It is designed for automotive and workshop work, household and miscellaneous jobs, and industrial cleaning, so you can move it between tasks."
+   ],
+   [
+    "Where can I use the BL-25 electric air blower?",
+    "The page lists three use areas: automotive and workshop, household and miscellaneous, and industrial cleaning. Its 120 CFM airflow and 16,000 rpm no-load speed suit clearing dust and debris, and the vacuum function helps collect it afterwards instead of just moving it around."
+   ],
+   [
+    "What is the difference between the BL-25 and the BL-26VS?",
+    "Both share 120 CFM airflow, a 16,000 rpm no-load speed and blower-vacuum function. The BL-26VS adds variable speed control and weighs 1.65 kg against 1.45 kg for the BL-25. For help choosing, call +91 22 6604 7000 or email info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "BL-26VS Blower",
+  "series": "power-tools",
+  "card": "model-bl-26vs",
+  "hold": null,
+  "qa": [
+   [
+    "What does variable speed control do on the BL-26VS electric blower?",
+    "Variable speed control lets you adjust the speed of the BL-26VS instead of running it at one setting. You can use a lower setting around delicate or dusty areas and the full 16,000 rpm no-load speed for stronger airflow of 120 CFM when a job needs it."
+   ],
+   [
+    "What airflow does the BL-26VS electric air blower deliver?",
+    "The BL-26VS discharges air at 120 CFM with a no-load speed of 16,000 rpm, and runs on 220 V, 50 Hz. These figures match the BL-25. The difference is the variable speed control, which lets you adjust the blower to suit the task."
+   ],
+   [
+    "Can this electric air blower also vacuum?",
+    "Yes. The BL-26VS has a dual blower and vacuum function. You can use it to blow dust and debris away, or switch to vacuum mode to collect it. Combined with variable speed control, this makes it flexible for both cleaning and clearing jobs."
+   ],
+   [
+    "How heavy is the BL-26VS hand blower?",
+    "The BL-26VS weighs 1.65 kg, slightly more than the 1.45 kg BL-25. At that weight it remains a portable blower for use around workshops, vehicles and homes. It is listed for automotive and workshop, household and miscellaneous, and industrial cleaning uses."
+   ],
+   [
+    "Should I choose the BL-26VS or the BL-25?",
+    "Choose the BL-26VS if you want speed control, at 1.65 kg. Choose the BL-25 at 1.45 kg if you do not need it. Both offer 120 CFM airflow, 16,000 rpm no-load speed and blower-vacuum function. For advice or a quote, call +91 22 6604 7000 or write to info@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-12 CC",
+  "series": "paper-shredders",
+  "card": "model-pilot-12-cc",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets can the PILOT-12 CC shred at once?",
+    "The PILOT-12 CC shreds 12 sheets at a time with a cross-cut of 4 x 33 mm and security level 3. It feeds through a 220 mm opening at 2.7 m/min. That suits a paper shredder machine for office use in homes and small offices, where documents are shredded in modest batches."
+   ],
+   [
+    "Is the PILOT-12 CC a good office paper shredder for small offices?",
+    "The page lists it for small offices and homes. It has automatic start/stop, a 16.8 L plastic bin and 0.18 kW power consumption, and weighs 6.8 kg. For larger offices with heavier volumes, the 15 CC and larger models in the range are better matched."
+   ],
+   [
+    "What can the PILOT-12 CC shred besides paper?",
+    "Besides paper, the PILOT-12 CC handles credit cards, CDs, staples and U-pins. This makes it a practical shredder machine for disposing of confidential documents and old cards in one place. It feeds through a 220 mm opening at 2.7 m/min with security level 3."
+   ],
+   [
+    "How long can the PILOT-12 CC run continuously?",
+    "Its rating is 3 minutes working followed by 30 minutes idle. That suits light, occasional shredding rather than continuous use. Sound level is 66 dB at no load and 70 dB under load. It is not photocell controlled and weighs 6.8 kg."
+   ],
+   [
+    "What warranty does the PILOT-12 CC paper shredder have?",
+    "The page lists a 12-month on-site warranty for the PILOT-12 CC. It also lists a 220 mm feed opening and 220 V power connection. For availability, paper shredder price enquiries or help choosing between paper shredders, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-15 CC",
+  "series": "paper-shredders",
+  "card": "model-pilot-15-cc",
+  "hold": null,
+  "qa": [
+   [
+    "What is the capacity of the PILOT-15 CC office shredder?",
+    "The PILOT-15 CC shreds 15 sheets at a time with a 4 x 39 mm cross-cut at security level 3. Its bin holds 26 L and the feed opening is 220 mm. Shred speed is 1.8 m/min, with 0.18 kW power consumption."
+   ],
+   [
+    "What protection features does the PILOT-15 CC have?",
+    "It includes overload protection, a bin-full warning and overheating notifications, along with automatic start/stop and photocell control. These features alert you before a jam, a full bin or heat build-up interrupts work, which helps in a busy office paper shredder setup."
+   ],
+   [
+    "How long can the PILOT-15 CC run before resting?",
+    "The duty rating is 5 minutes working and 30 minutes idle. This suits regular office shredding in short sessions. Noise is 73 dB at no load and 75 dB under load. The unit weighs 14 kg and measures 534 x 376 x 286 mm (HxWxD)."
+   ],
+   [
+    "What is the difference between the PILOT-12 CC and the PILOT-15 CC?",
+    "The PILOT-15 CC shreds 15 sheets against 12, has a larger 26 L bin against 16.8 L, and adds photocell control, overload protection and bin-full warning. It runs slower at 1.8 m/min against 2.7 m/min and weighs 14 kg against 6.8 kg."
+   ],
+   [
+    "What can I shred in the PILOT-15 CC, and is it under warranty?",
+    "It shreds paper, credit cards, CDs, staples and U-pins, and carries a 12-month on-site warranty. It has a 4 x 39 mm cross-cut at security level 3. To choose the right office shredder or ask about other paper shredders in the range, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-08 MC",
+  "series": "paper-shredders",
+  "card": "model-pilot-08-mc",
+  "hold": null,
+  "qa": [
+   [
+    "What security level does the PILOT-08 MC offer?",
+    "The PILOT-08 MC is rated at security level 4, with a fine 2 x 12 mm shred width. That is the highest security level listed across Pilot's shredders, which are otherwise rated 2 or 3. It suits offices that need documents destroyed into very small pieces."
+   ],
+   [
+    "Does the PILOT-08 MC save power when idle?",
+    "Yes. It has an idle (sleep) mode for low power consumption, and its electrical consumption is 0.10 kW, the lowest of the shredders listed. It is also photocell controlled and uses electronic and digital control systems, which suits an office paper shredder left on through the day."
+   ],
+   [
+    "What size is the PILOT-08 MC, and how big is its bin?",
+    "The PILOT-08 MC measures 500 x 390 x 275 mm (HxWxD) and weighs 13 kg. Its bin holds 25.6 L, and the feed opening is 220 mm on a 220 V power connection. It is a deskside paper destroyer machine, so check the space beside your desk before ordering."
+   ],
+   [
+    "How long can the PILOT-08 MC run, and how loud is it?",
+    "The rating is 5 minutes working and 20 minutes idle. Sound level is 55 dB at no load and 60 dB under load. It weighs 13 kg, feeds through a 220 mm opening and shreds at 2.7 m/min, which suits steady use as an office shredder."
+   ],
+   [
+    "What can the PILOT-08 MC shred and what warranty applies?",
+    "It shreds paper, credit cards, U-pins and staples, and the page lists a 12-month on-site warranty. It also has overload protection, a bin-full warning and overheating notifications. For help choosing between paper shredders or to place an enquiry, call +91 22 6604 7000 or email sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-16 CC",
+  "series": "paper-shredders",
+  "card": "model-pilot-16-cc",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets does the PILOT-16 CC shred?",
+    "The PILOT-16 CC shreds 16 sheets at a time into 3.9 x 38 mm cross-cut pieces at security level 3. The feed opening is 220 mm and shred speed is 2.7 m/min. It is a deskside office paper shredder with a 25.6 L bin and 0.21 kW power consumption."
+   ],
+   [
+    "How long can the PILOT-16 CC shredder machine run continuously?",
+    "The rating is 10 minutes working and 20 minutes idle, which is longer than the 12 CC and 15 CC working ratings of 3 and 5 minutes. This suits offices that shred bigger batches. Noise is 55 dB at no load and 65 dB under load."
+   ],
+   [
+    "Which controls does the PILOT-16 CC have?",
+    "It has electronic and digital control systems, automatic start/stop, photocell control and an idle (sleep) mode for low power consumption. The page lists a 220 V power connection and 0.21 kW consumption, so plan the power connection accordingly before installing it in your office."
+   ],
+   [
+    "What is the difference between the PILOT-16 CC and PILOT-16 SC?",
+    "Both paper shredders shred 16 sheets with the same bin and controls. The 16 CC is cross-cut at security level 3 and weighs 13 kg. The 16 SC is strip-cut at security level 2 and weighs 11 kg. Choose the 16 CC for finer shreds."
+   ],
+   [
+    "What can the PILOT-16 CC shred, and how do I get a paper shredder price?",
+    "This paper shredder machine shreds paper, credit cards, CDs, staples and U-pins, and has a 12-month on-site warranty. The page does not list a paper shredder price, so for price details, availability or a catalogue, call +91 22 6604 7000 or email sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-16 SC",
+  "series": "paper-shredders",
+  "card": "model-pilot-16",
+  "hold": null,
+  "qa": [
+   [
+    "What cut does the PILOT-16 SC produce?",
+    "The PILOT-16 SC is a strip-cut shredder with a 3.9 mm shred width and security level 2. It handles 16 sheets at once through a 220 mm feed opening at 2.7 m/min. Security level 2 is the lowest listed; cross-cut models are level 3 and the 08 MC is level 4."
+   ],
+   [
+    "How heavy is the PILOT-16 SC office shredder?",
+    "The PILOT-16 SC weighs 11 kg, which is lighter than the 13 kg PILOT-16 CC despite the same 500 x 390 x 275 mm size. Its bin holds 25.6 L. It is a paper shredder machine for office use at a desk or beside one."
+   ],
+   [
+    "What duty cycle does the PILOT-16 SC shredder machine have?",
+    "The rating is 10 minutes working followed by 20 minutes idle. Noise is 55 dB at no load and 65 dB under load, and power consumption is 0.21 kW. It is photocell controlled and has an idle (sleep) mode for low power consumption."
+   ],
+   [
+    "How does the PILOT-16 SC compare with the PILOT-26 SC?",
+    "The 26 SC takes 26 sheets against 16, has a 32.7 L bin against 25.6 L, runs 20 minutes working against 10, and draws 0.53 kW against 0.21 kW. It also weighs 24.5 kg against 11 kg. The 16 SC suits lighter office shredding."
+   ],
+   [
+    "What can I put in the PILOT-16 SC, and what warranty applies?",
+    "It shreds paper, credit cards, CDs, staples and U-pins, with a 12-month on-site warranty. The page also offers a catalogue download. To compare paper shredders in the 16-sheet range or ask for a quote, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-22 CC",
+  "series": "paper-shredders",
+  "card": "model-pilot-22-cc",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets does the PILOT-22 CC EDP shredder handle?",
+    "The PILOT-22 CC shreds 22 sheets at once into 3.9 x 38 mm cross-cut pieces at security level 3. The feed opening is 230 mm, speed is 2.2 m/min, and the bin holds 32.7 L. Its 20-minute working rating suits larger shredding volumes among Pilot paper shredders."
+   ],
+   [
+    "What makes the PILOT-22 CC suited to heavier use?",
+    "It is rated for 20 minutes working and 30 minutes idle, with a 0.53 kW motor. A semi floating shock absorption system, dust-proof design and anti-static system are fitted. The machine also stops when the bin door is open and has an idle (sleep) mode."
+   ],
+   [
+    "How does the PILOT-22 CC differ from the PILOT-16 CC?",
+    "The 22 CC shreds 22 sheets against 16, has a 32.7 L bin against 25.6 L, and a 20-minute working rating against 10. It draws 0.53 kW against 0.21 kW, runs slower at 2.2 m/min against 2.7, and weighs 26 kg against 13 kg."
+   ],
+   [
+    "How big and loud is the PILOT-22 CC?",
+    "It measures 640 x 435 x 320 mm (HxWxD) and weighs 26 kg. Sound level is 55 dB at no load and 65 dB under load. It is photocell controlled and uses electronic and digital controls, with a 230 mm feed opening."
+   ],
+   [
+    "What does the PILOT-22 CC shred, and is it under warranty?",
+    "It shreds paper, credit cards, CDs, staples and U-pins, and has a 12-month on-site warranty. The page also offers a catalogue download for full details. For help choosing the right office paper shredder, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-26 SC",
+  "series": "paper-shredders",
+  "card": "model-pilot-26",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets can the PILOT-26 SC shred?",
+    "The PILOT-26 SC shreds 26 sheets at a time with a 3.9 mm strip-cut at security level 2. It has a 230 mm feed opening and runs at 2.2 m/min. The 32.7 L bin suits high-volume document shredding as an office paper shredder in EDP environments."
+   ],
+   [
+    "How does the PILOT-26 SC differ from the PILOT-22 CC?",
+    "The 26 SC is strip-cut and takes 26 sheets at security level 2. The 22 CC is cross-cut and takes 22 sheets at security level 3. Both share the 32.7 L bin, 0.53 kW motor and 20-minute working rating, and the 26 SC is lighter at 24.5 kg."
+   ],
+   [
+    "How does the PILOT-26 SC compare with the PILOT-35 SC?",
+    "Among Pilot paper shredders, the 35 SC shreds 35 sheets against 26 with a 4 mm strip against 3.9 mm. It has an 80 L bin against 32.7 L, a 30-minute working rating against 20, a 310 mm feed opening against 230 mm, and weighs 54 kg against 24.5 kg."
+   ],
+   [
+    "How long can the PILOT-26 SC run?",
+    "The rating is 20 minutes working and 30 minutes idle. Noise is 55 dB at no load and 65 dB under load. The unit measures 640 x 425 x 320 mm and weighs 24.5 kg, which suits busy offices that shred in long sessions."
+   ],
+   [
+    "What can I shred in the PILOT-26 SC, and what warranty applies?",
+    "It shreds paper, credit cards, CDs, staples and U-pins into 3.9 mm strips, with a 12-month on-site warranty. Its 26-sheet capacity, 230 mm feed opening and security level 2 are listed on the page. For quotes on this paper shredder machine, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-28 CC",
+  "series": "paper-shredders",
+  "card": "model-pilot-28-cc",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets does the PILOT-28 CC heavy duty shredder take?",
+    "The PILOT-28 CC shreds 28 sheets at once in a 4 x 30 mm cross-cut. Its feed opening is 310 mm, the largest among the models listed, and it shreds at 2.2 m/min. The 80 L bin means fewer interruptions to empty it during large shredding jobs."
+   ],
+   [
+    "How long can the PILOT-28 CC run continuously?",
+    "Its rating is 30 minutes working and 30 minutes idle, the longest of the range. The 0.53 kW motor is supported by a semi floating shock absorption system. This suits sustained work as a heavy duty industrial shredding machine, compared with the deskside paper shredders."
+   ],
+   [
+    "How does the PILOT-28 CC compare with the PILOT-22 CC?",
+    "The 28 CC shreds 28 sheets against 22 and has an 80 L bin against 32.7 L. It runs 30 minutes working against 20 and has a 310 mm feed opening against 230 mm. The cut is 4 x 30 mm, against 3.9 x 38 mm on the 22 CC."
+   ],
+   [
+    "What size is the PILOT-28 CC, and how loud?",
+    "It measures 895 x 520 x 385 mm (HxWxD) and has an 80 L bin. Sound level is 58 dB at no load and 65 dB under load. It is photocell controlled with electronic and digital controls, so check the available space before ordering."
+   ],
+   [
+    "What does the PILOT-28 CC shred, and what is the warranty?",
+    "It shreds paper, credit cards, CDs, staples and U-pins into 4 x 30 mm cross-cut pieces and has a 12-month on-site warranty. Its 310 mm feed opening and 80 L bin suit heavy duty work. For enquiries on this heavy duty shredder machine, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-35 SC",
+  "series": "paper-shredders",
+  "card": "model-pilot-8211-35",
+  "hold": null,
+  "qa": [
+   [
+    "How many sheets can the PILOT-35 SC shred?",
+    "The PILOT-35 SC shreds 35 sheets at once with a 4 mm strip-cut at security level 2, the highest sheet capacity in the range. It has a 310 mm feed opening and runs at 2.2 m/min. The 80 L bin suits large volumes of paper."
+   ],
+   [
+    "What is the duty cycle of this industrial shredding machine?",
+    "The rating is 30 minutes working and 30 minutes idle with a 0.53 kW motor. That is the longest working rating among Pilot's paper shredders, along with the 28 CC. A semi floating shock absorption system is fitted for heavy use."
+   ],
+   [
+    "How does the PILOT-35 SC differ from the PILOT-28 CC?",
+    "Both share the 80 L bin, 310 mm feed opening, 0.53 kW motor and 30-minute working rating. The 35 SC is strip-cut with 35-sheet capacity at security level 2, while the 28 CC is cross-cut with 28-sheet capacity. The 35 SC weighs 54 kg."
+   ],
+   [
+    "What size and noise level does the PILOT-35 SC have?",
+    "It measures 895 x 520 x 385 mm (HxWxD) and has an 80 L bin. Sound level is 58 dB at no load and 65 dB under load. It is photocell controlled and stops automatically when the bin door is open."
+   ],
+   [
+    "What does it shred, and what warranty applies?",
+    "It shreds paper, credit cards, CDs, staples and U-pins, with a 12-month on-site warranty. It also has overload protection, a bin-full warning and overheating notifications. To enquire about this heavy duty shredder, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "C-10 UV/MG",
+  "series": "currency-counters",
+  "card": "model-c-10-uv-mg",
+  "hold": null,
+  "qa": [
+   [
+    "How fast is the C-10 UV/MG money counter machine?",
+    "The C-10 UV/MG counts more than 1000 notes per minute. It has auto start/stop, batching, counting, clearing and adding functions, and a self-examination feature. Weighing 5 kg and measuring 190 x 250 x 310 mm, it is compact enough for a counter or desk."
+   ],
+   [
+    "What counterfeit detection does the C-10 UV/MG have?",
+    "It uses IR, UV and MG sensors to detect fake, double and half notes. The LCD shows error codes for fake or suspected notes and gives voice notification. This makes it a useful note counting machine where cash is received and checked all day."
+   ],
+   [
+    "What does manual value counting mean on this cash counting machine?",
+    "Manual value counting is for a single denomination. You load notes of one denomination and the machine counts the quantity. For mixed denominations, the page lists the CV-70 UV/MG/IR mixed value counter instead, which displays multiple denominations and has a denomination sort function based on the first banknote."
+   ],
+   [
+    "Who uses the C-10 UV/MG, and what are its electrical specs?",
+    "The page lists corporate and commercial offices, banking and financial institutions, government financial institutions, religious establishments, and transport and logistics. It runs on AC 220 V, 50-60 Hz with power under 60 W, and can switch sound on or off."
+   ],
+   [
+    "Can I connect an external display to the C-10 UV/MG?",
+    "Yes. The unit has a rear port for an external display, which lets customers see the count. For a quote on this currency counting machine or help choosing between currency counters, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "CV-70 UV/MG/IR",
+  "series": "currency-counters",
+  "card": "model-cv-70",
+  "hold": null,
+  "qa": [
+   [
+    "What is a mixed value counter like the CV-70 UV/MG/IR?",
+    "A mixed value counter counts notes of different denominations in one run. The CV-70 shows multiple denominations on screen and has a denomination sort function based on the first banknote. It counts more than 1000 notes per minute, with batching and auto start/stop."
+   ],
+   [
+    "Which faults can the CV-70 note counting machine detect?",
+    "Using IR, UV and MG sensors, it detects fake, double, chained, half and damaged notes. Voice and alarm notifications alert the operator. A self-examination function is also included, which helps staff trust results during heavy cash handling in banks and offices."
+   ],
+   [
+    "What display does the CV-70 have?",
+    "It has a front TFT colour screen and a side LED screen, along with voice and alarm notification. You can switch sound on or off. The page also lists software updates for new banknotes, so the machine can be kept current as notes change."
+   ],
+   [
+    "What are the CV-70 specifications?",
+    "It weighs 6 kg, measures 190 x 310 x 290 mm, and draws under 75 W. It runs on AC 220 V, 50 Hz or AC 110 V, 60 Hz. Functions include mixed value counting, batching, clearing, adding and auto start/stop."
+   ],
+   [
+    "Where can I use the CV-70 money counter machine?",
+    "The page lists corporate and commercial offices, banking and financial institutions, government financial institutions, religious establishments, and transport and logistics. For a quote on this cash counting machine or help choosing currency counters, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "CBT-30",
+  "series": "currency-counters",
+  "card": "model-cbt-30",
+  "hold": null,
+  "qa": [
+   [
+    "How quickly does the CBT-30 bundle counter count notes?",
+    "The CBT-30 counts approximately 100 notes in 4 seconds and holds 150 notes. It uses vacuum counting and has a dust removal system. As a bundle cash counting machine and currency counting machine, it is built for counting stapled or banded notes rather than loose notes."
+   ],
+   [
+    "What modes does the CBT-30 offer?",
+    "It offers four modes: Check, Free, Batch and Stamp. Batch Mode lets you count notes in set quantities, and the dual LED display shows 4 and 3 digits. A feather touch keypad controls the machine, and a dust removal system keeps the counting path clear."
+   ],
+   [
+    "Can the CBT-30 count stapled or banded notes?",
+    "Yes. The page lists stapled and banded notes as supported. Document size ranges from a minimum of 45 x 100 mm to a maximum of 100 x 420 mm. This makes the CBT-30 a practical money counter machine for bundles from banks and cash offices."
+   ],
+   [
+    "How does the CBT-30 handle voltage fluctuations?",
+    "It has a cut-off system for voltage fluctuations, which helps protect the machine. It runs on AC 230 V (10%), 50 Hz and draws 380 W. This matters for currency counters used in locations where the supply varies during the working day."
+   ],
+   [
+    "What is the size of the CBT-30, and how does it differ from the CBF-30?",
+    "The CBT-30 is table top, measuring 330 x 420 x 240 mm and weighing 35 kg. The CBF-30 has the same counting features but is floor standing at 450 x 300 x 790 mm and 47 kg. Call +91 22 6604 7000 for help choosing."
+   ]
+  ]
+ },
+ {
+  "model": "CBF-30",
+  "series": "currency-counters",
+  "card": "model-cbf-30",
+  "hold": null,
+  "qa": [
+   [
+    "What size and weight is the floor standing CBF-30?",
+    "The CBF-30 measures 450 x 300 x 790 mm and weighs 47 kg. The table top CBT-30 is 330 x 420 x 240 mm and weighs 35 kg. Plan the space for this cash counting machine before it is installed."
+   ],
+   [
+    "What power does the CBF-30 draw?",
+    "The CBF-30 draws 380 W on AC 230 V (10%), 50 Hz. It includes a cut-off system for voltage fluctuations. The table top CBT-30 lists the same 380 W and voltage, so both bundle counters need a similar supply. Its modes are Check, Free, Batch and Stamp."
+   ],
+   [
+    "Which sectors does the CBF-30 serve?",
+    "The page lists corporate and commercial offices, banking and financial institutions, government financial institutions, religious establishments, and transport and logistics. As a money counter machine and currency counting machine for stapled or banded bundles, it suits places where notes arrive in volume rather than loose."
+   ],
+   [
+    "Does the CBF-30 detect fake notes?",
+    "The page does not list sensors or counterfeit detection for the CBF-30, so treat it as a counting machine. For UV, MG or IR detection of fake notes, the page lists the C-10 UV/MG and CV-70 UV/MG/IR, which count more than 1000 notes per minute."
+   ],
+   [
+    "How do I choose between the CBF-30 and the CBT-30?",
+    "Both count approximately 100 notes in 4 seconds with a 150-note capacity, so choose by placement. The CBF-30 is floor standing at 47 kg and the CBT-30 sits on a table at 35 kg. For help choosing currency counters, call +91 22 6604 7000 or write to sales@pilotindia.com."
+   ]
+  ]
+ },
+ {
+  "model": "PILOT-2101",
+  "series": "currency-sorters",
+  "card": "model-pilot-2101",
+  "hold": null,
+  "qa": [
+   [
+    "How fast is the PILOT-2101 currency sorter?",
+    "The PILOT-2101 sorts more than 800 pieces per minute, up to 50,000 banknotes per hour. It is a cash counting and sorting machine for high-volume work, with a 500-piece hopper, a 200-piece pocket and a rejected-note capacity of 100 pieces."
+   ],
+   [
+    "Which sensors does the PILOT-2101 currency sorter use?",
+    "It uses light image, spectrum image, IR image, IR optical, UV optical, MG, fluorescence, metal thread and serial number, digital encoding and multipoint thickness sensors. This wide set of checks helps the note sorter machine separate genuine notes from rejects."
+   ],
+   [
+    "Which currencies does the PILOT-2101 handle?",
+    "Available currency is listed as \"as per requirement,\" with examples such as USD, EUR, GBP and INR. Tell Pilot India which currencies you need when you enquire at +91 22 6604 7000 or sales@pilotindia.com, so the currency sorter machine is set up accordingly."
+   ],
+   [
+    "How does the PILOT-2101 connect to a PC?",
+    "It has an RS-232 serial port as a PC interface. Power is up to 90 W at 220 V (+/-10%) or as required, 50 Hz (+/-5%), with a temperature rise of up to 20 C. Size is 300 x 300 x 360 mm and weight is about 18 kg."
+   ],
+   [
+    "Who uses a currency sorter like the PILOT-2101?",
+    "The page lists corporate and commercial offices, banking and financial institutions, government financial institutions, religious establishments, and transport and logistics. A currency sorter is used where large volumes of notes must be counted, checked and separated quickly. Call +91 22 6604 7000 to enquire."
+   ]
+  ]
+ }
+]

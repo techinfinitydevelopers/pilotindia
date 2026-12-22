@@ -3320,3 +3320,25 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 - Home FAQ goes after the closing band, before </main> (ANCHOR in the tool). Inside the featured insights card it was hidden by the reveal animation.
 - Checked on all 13 pages: one FAQ, 5 items, opacity 1, no hidden ancestors, click opens one item; 1440 and 390 px, no horizontal overflow. Backups: backups/faq-pages-2026-12-22-b/.
 - Not committed. Not yet covered: blog posts, products-hub pages with other FAQs.
+
+## 2026-12-22 - Pushed to origin/main
+- Commit 5130e5a (32 files): Products hero film + glass backdrop, FAQs on 13 more pages, tools/set-page-faq.py, tools/faq-text.txt, tools/spray-gun-loop.py. Pushed ff2630b..5130e5a. Git hit a transient OneDrive write lock on .git/objects; retried per file.
+
+## 2026-12-22 - Product FAQs from the SEO worksheet
+- Source: Google Drive export of "Pilot India SEO Worksheet" (product faq & 2liner block, 73 rows). Only the FAQ column was used; keywords, 2-liners and meta fields were not touched.
+- Data: tools/product-faq-sheet.json (model, series page, card id, 5 Q&A each; card null = held).
+- Writer: tools/set-model-faq.py (python -X utf8 tools/set-model-faq.py [--dry]).
+- Placed 57 of 73 (one model card each). Single-model pages (electric-series, gas-cutting-torches, currency-sorters): series FAQ replaced. Multi-model pages (evolution, legacy, air-brush, electric spray guns, service guns, gas welding, power tools, paper shredders, currency counters): one FAQ block per model, shown only in that model's view; series FAQ kept for the list view.
+- Model view fallback: a model card with no sheet FAQ (currency-counters PILOT-2101 card) keeps the series FAQ.
+- Held 16 rows (not placed, need a decision): Type 68 S (no card on site); Pressure Feed Tank 10 L / 20 L (one card); PEH2261/2243/3071/3043 (two generic cards); PP 38/48/63/68/79 (one generic card); GRO-SSSG/SSDG single gauge and acetylene variants (two cards).
+- Assets: pi-accordion.css ?v=3, pi-accordion.js ?v=2 on all pages (new .pi-faq--model rules and sync script).
+- Checked in browser (1440): list view, model views (evolution hvlp-03, hp-p-70-w-o-cup, c-10-uv-mg), single model page, fallback card; no page errors.
+- Not committed.
+
+## 2026-12-22 - Product FAQ fill (all sheet models)
+- 76 of 77 sheet rows placed. Shared cards get stacked blocks: PP 38-79 on pneumatic-airless (5), PEH x4 on electro-hydraulic and electro-hydraulic-copy (4 each), Pressure Feed Tank 10/20 L on pressure-feed-tanks (2), GRO single gauge on single-stage-regulator (2), GRO acetylene on single-stage-regulator-2 (2).
+- Single-model-card pages (pneumatic, pressure-feed, electric-series, gas-cutting, currency-sorters) replace the series FAQ; multi-card pages keep it for list view only.
+- set-model-faq.py is idempotent (re-run safe). Verified: stacked counts per model view; series FAQ hidden on model views, shown on list views.
+- Held: Type 68 S (no card on site).
+- Open question: first FAQ item is open on all 22 accordion pages; not changed.
+- Not committed.

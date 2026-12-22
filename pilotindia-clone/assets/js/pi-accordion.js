@@ -64,3 +64,20 @@
   var roots = document.querySelectorAll('.pi-acc');
   for (var i = 0; i < roots.length; i++) init(roots[i]);
 })();
+
+;(function () {
+  /* marks the product FAQ block of the model on show (.pg-prod.is-shown); no block -> series FAQ stays */
+  function syncModelFaq() {
+    var cur = document.querySelector('.pg-prod.is-shown'), id = cur ? cur.id : '';
+    var blocks = document.querySelectorAll('.pi-faq--model'), has = false;
+    for (var i = 0; i < blocks.length; i++) {
+      var on = !!id && blocks[i].getAttribute('data-model') === id;
+      blocks[i].classList.toggle('is-current', on);
+      if (on) has = true;
+    }
+    var faq = document.getElementById('faq');
+    if (faq) faq.classList.toggle('pi-faq--fallback', !!id && !has);
+  }
+  syncModelFaq();
+  if (window.MutationObserver) new MutationObserver(syncModelFaq).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();

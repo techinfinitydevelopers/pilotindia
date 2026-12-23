@@ -44,3 +44,16 @@
   var start = want && pills.filter(function (b) { return b.getAttribute('data-s') === want; })[0];
   if (start) pick(start, false); else render();
 })();
+
+/* A cover of an ordinary shape (3:2 to 16:9 and a bit over) gets a frame of its own shape: whole picture, no blurred strips.
+   Banners and squares keep the 16:10 frame with the blurred fill (2026-12-23). */
+(function () {
+  function fit(img) {
+    var r = img.naturalWidth / img.naturalHeight;
+    if (r >= 1.45 && r <= 1.85) img.parentNode.style.aspectRatio = r;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pi-blogs__pic img'), function (img) {
+    if (img.complete) fit(img);
+    img.addEventListener('load', function () { fit(img); });
+  });
+})();

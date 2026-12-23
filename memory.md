@@ -512,3 +512,4 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 - 2026-12-23 catalogue form Interested-in / Product are multi-select dropdowns (.pi-lead__dd), not flat checkboxes (user asked).
 - 2026-12-23 preloader = logo-reveal video (pi-preload.js + assets/media/pilot-logo-reveal.mp4); replaces TEX-90 gun. Server has no byte ranges, so the film is fetched as a blob.
 - 2026-12-23 catalogue form Interested-in and Product are MANDATORY (client); enforced in pi-lead.js, catalogue-page.mjs, leads.mjs handleLeadPost.
+- 2026-12-23 blog cards follow cover ratio (1.45-1.85); outside that keep 16:10 with blurred fill. Live blogs.html can be a DB row, so fix in JS, not html.

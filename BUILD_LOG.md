@@ -3377,3 +3377,6 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 
 ## 2026-12-23 - Pushed
 - 5c7a000 pushed to origin/main (preloader, form dropdowns, closed FAQs, table lines).
+
+## 2026-12-23 - Blog covers: blurred strips fixed
+- Cause: 16:9 covers in a 16:10 card, gap filled with a blurred copy. Cards (blogs list, related posts) now take the cover's own shape for ratios 1.45-1.85 (pi-blogs.js, pi-post.js). Not committed.

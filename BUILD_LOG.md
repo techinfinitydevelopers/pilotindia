@@ -3374,3 +3374,6 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 
 ## 2026-12-23 - Interested in / Product mandatory
 - Both catalogue forms and /api/leads now require at least one choice in each. pi-lead js ?v=14, css ?v=16. Not committed.
+
+## 2026-12-23 - Pushed
+- 5c7a000 pushed to origin/main (preloader, form dropdowns, closed FAQs, table lines).

@@ -100,7 +100,7 @@ CHEV = '<span class="pi-acc__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><
 def section(qa):
     items = ''
     for i, (q, a) in enumerate(qa, 1):
-        op = i == 1
+        op = False   # every item starts closed (client rule, 2026-12-22)
         items += ('<div class="pi-acc__item" data-slot="accordion-item" data-state="%s"><h3 class="pi-acc__h"><button type="button" class="pi-acc__trigger" data-slot="accordion-trigger" id="pi-acc-t%d" aria-expanded="%s" aria-controls="pi-acc-p%d"><span class="pi-acc__n">%02d</span><span class="pi-acc__q">%s</span>%s</button></h3><div class="pi-acc__panel" data-slot="accordion-content" id="pi-acc-p%d" role="region" aria-labelledby="pi-acc-t%d"%s><div class="pi-acc__inner"><div class="pi-acc__a">%s</div></div></div></div>'
                   % ('open' if op else 'closed', i, 'true' if op else 'false', i, i, html.escape(q, quote=False), CHEV, i, i,
                      '' if op else ' inert', ''.join('<p>%s</p>' % html.escape(x, quote=False) for x in a.split('\n') if x.strip())))

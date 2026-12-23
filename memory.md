@@ -507,3 +507,8 @@ Airless studio photos (-airless folders) have a grey backdrop. Crop = luminance 
 - 2026-12-22: FAQs on 9 pages come from tools/set-page-faq.py (client text lives in that file; rerun to change). Needs <html data-pi-acc> head script and .pi-faq--keep (model view hides #faq otherwise). Pages not covered: spray-guns, airless, welding landing, blogs.
 - 2026-12-22: all FAQ text now in tools/faq-text.txt (13 pages added). Home FAQ must sit before </main> (inside the insights card it is hidden by pi-reveal). Client-text edits: railwayss->railways, aso->also.
 - 2026-12-22: product FAQs come from the SEO worksheet (Drive id 1BCVXYKHjOxk6oClMjKSTP1gcfg9sRGU3; Sheets connector cannot open it). tools/product-faq-sheet.json + tools/set-model-faq.py. Model FAQ = pi-faq--model block per card, shown in model view only. 16 rows held (shared or missing cards): see BUILD_LOG 2026-12-22.
+- 2026-12-22 client rule: FAQ items start closed on every page. Model-page Technical Data table = .pgp-mx in pg-product.css (built by pg-product.js); pg-series tables are hidden there.
+- 2026-12-23 catalogue forms have optional Interested-in / Product checkboxes; picks saved in lead message (leads.mjs lists allowed values).
+- 2026-12-23 catalogue form Interested-in / Product are multi-select dropdowns (.pi-lead__dd), not flat checkboxes (user asked).
+- 2026-12-23 preloader = logo-reveal video (pi-preload.js + assets/media/pilot-logo-reveal.mp4); replaces TEX-90 gun. Server has no byte ranges, so the film is fetched as a blob.
+- 2026-12-23 catalogue form Interested-in and Product are MANDATORY (client); enforced in pi-lead.js, catalogue-page.mjs, leads.mjs handleLeadPost.

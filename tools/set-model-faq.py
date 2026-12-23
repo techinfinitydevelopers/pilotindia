@@ -23,7 +23,7 @@ CHEV = '<span class="pi-acc__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><
 def items_html(qa, prefix):
     out = ''
     for i, (q, a) in enumerate(qa, 1):
-        op = i == 1
+        op = False   # every item starts closed (client rule, 2026-12-22)
         out += ('<div class="pi-acc__item" data-slot="accordion-item" data-state="%s"><h3 class="pi-acc__h"><button type="button" class="pi-acc__trigger" data-slot="accordion-trigger" id="%s-t%d" aria-expanded="%s" aria-controls="%s-p%d"><span class="pi-acc__n">%02d</span><span class="pi-acc__q">%s</span>%s</button></h3><div class="pi-acc__panel" data-slot="accordion-content" id="%s-p%d" role="region" aria-labelledby="%s-t%d"%s><div class="pi-acc__inner"><div class="pi-acc__a">%s</div></div></div></div>'
                 % ('open' if op else 'closed', prefix, i, 'true' if op else 'false', prefix, i, i,
                    html.escape(q, quote=False), CHEV, prefix, i, prefix, i,
@@ -58,7 +58,10 @@ def apply_page(series, rows, dry):
     pos = m.start() if m else None
     s = BLOCK_RE.sub('', s)
     i = s.find('<section class="pi-faq')
-    blocks = ''.join(model_section(r['card'], r['qa'], keep=False, n=k) + '\n' for k, r in enumerate(rows))
+    by_card = {}   # one section per card: models sharing a card run on as one list (01, 02 ... 06 ...)
+    for r in rows:
+        by_card.setdefault(r['card'], []).extend(r['qa'])
+    blocks = ''.join(model_section(card, qa, keep=False) + '\n' for card, qa in by_card.items())
     if n_cards == 1:
         # single model page: the series FAQ is replaced by the model blocks (the card is always on show)
         if pos is not None:

@@ -63,14 +63,14 @@ const squeezed = new Map();     // path + mtime + encoding -> compressed bytes
 // The inline stub is a click catcher only (~0.6 KB): a click on a catalogue link made before pi-lead.js has loaded is held,
 // not followed to the PDF, and pi-lead.js opens the card for it as soon as it runs.
 const LEAD_STUB = "<script>(function(){var d=document;d.addEventListener('click',function(e){if(window.__piLead)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/\\.pdf(\\?|#|$)/i.test(h)||!/catalog/i.test((a.textContent||'')+' '+(a.getAttribute('aria-label')||'')+' '+h)||/(?:^|;\\s*)pi_dl_ok=1/.test(d.cookie))return;e.preventDefault();e.stopImmediatePropagation();window.__piLeadQ=a.href},true)})()</script>\n";
-const LEAD_TAGS = '<link rel="stylesheet" href="/assets/css/pi-lead.css?v=10" />\n' + LEAD_STUB + '<script src="/assets/js/pi-lead.js?v=10" async></script>\n';
+const LEAD_TAGS = '<link rel="stylesheet" href="/assets/css/pi-lead.css?v=16" />\n' + LEAD_STUB + '<script src="/assets/js/pi-lead.js?v=14" async></script>\n';
 // The two fonts the whole site uses (theme.css @font-face, font-display: swap). Without a preload the browser only finds them
 // after theme.css is parsed and text has laid out, so headlines paint in the fallback face and reflow when the real one arrives.
 const FONT_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/pi-dm-sans-italic-latin.woff2" crossorigin>\n<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/pi-inter-latin.woff2" crossorigin>\n';
 // the "PILOT" preloader (assets/js/pi-preload.js): first thing in <head>, so its card is painted before anything else. It decides
 // by itself whether to show (home page every time, other pages once per visit; never in the admin, an iframe, with reduced
 // motion or to automated browsers), so the page file needs nothing.
-const PRELOADER_TAG = '<script src="/assets/js/pi-preload.js?v=10"></script>\n';
+const PRELOADER_TAG = '<script src="/assets/js/pi-preload.js?v=12"></script>\n';
 function withLeadGate(buf) {
   let html = buf.toString('utf8');
   if (html.includes('pi-lead.js')) return buf;

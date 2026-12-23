@@ -257,6 +257,12 @@ button.pgp-arrow { border: 0; padding: 0; cursor: pointer; font: inherit; z-inde
 .pgp-mx tbody th { color: var(--ink); font-weight: 600; min-width: 200px; }
 .pgp-mx td { color: var(--mut); }
 .pgp-mx tbody tr:last-child th, .pgp-mx tbody tr:last-child td { border-bottom: 0; }
+/* column lines: vertical rules between the table's columns (technical data grid) */
+.pgp-mx th + th, .pgp-mx td + td, .pgp-mx th + td { border-left: 1px solid var(--line); }
+/* same padding in every cell so values line up with their headings; no theme margin below, so the lines reach the edge */
+.pgp .pgp-mx { margin: 0 !important; }
+.pgp .pgp-mx th, .pgp .pgp-mx td { padding: 12px 24px !important; vertical-align: middle; }
+@media (max-width: 767px) { .pgp .pgp-mx th, .pgp .pgp-mx td { padding: 10px 10px !important; font-size: 13px !important; } .pgp .pgp-mx tbody th { min-width: 0; } }
 
 
 /* 2026-12-04 audit: on Power Tools the model page sat ~6000px down, below the hub's landing sections (series picker, marquee,

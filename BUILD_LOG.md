@@ -3346,3 +3346,31 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 ## 2026-12-22 - Pushed f6fedaa to origin/main
 - Model FAQs from the SEO worksheet: 76 of 77 rows (Type 68 S held). Static cross-check of all 76 rows against tools/product-faq-sheet.json: no problems. Fixed duplicate accordion ids on stacked blocks before commit.
 - 76 files staged by explicit path (72 pilotindia-clone, 4 tools/logs). mockups/ and tools/zz-* left untracked.
+
+## 2026-12-22 - FAQs start closed; technical data grid lines
+- All FAQ sections: every item closed on load (70 pages). set-page-faq.py and set-model-faq.py now generate closed items.
+- Technical Data table on model pages (.pgp-mx, built by pg-product.js; styles in pg-product.css): added vertical column lines, equal cell padding, lines reach the bottom edge, smaller padding on phones. pg-product.css ?v=55.
+- Checked: pressure feed tank model page at 1440 and 390; FAQ 0 open on load, opens on click.
+- Not committed.
+
+## 2026-12-22 - Shared-card FAQs merged
+- One FAQ section per product card; shared cards number straight through (06 onwards) instead of a second FAQs section. set-model-faq.py updated and re-run. Not committed.
+
+## 2026-12-23 - Catalogue form checkboxes
+- Below Company Name: Interested in (Product Enquiry, Dealership) and Product (All Products, Airless Spray Systems, Office Products). Optional, multi-select.
+- Both forms: popup (pi-lead.js) and /get-catalogue (catalogue-page.mjs). leads.mjs stores picks in the lead message field, shown in admin Leads and CSV. pi-lead ?v=11.
+- Tested both submits locally; test rows removed. Not committed.
+
+## 2026-12-23 - Catalogue form dropdowns
+- Interested in / Product are now multi-select dropdowns (details + tick boxes) styled like the form fields, popup and /get-catalogue. pi-lead.js ?v=12, css ?v=13. Both submits tested. Not committed.
+
+## 2026-12-23 - Dropdown polish
+- Minimal dropdown: one-line summary, round ticks on the right, tinted selected row, soft shadow. All Products and single products exclude each other. pi-lead js ?v=13, css ?v=14. Not committed.
+
+## 2026-12-23 - Video preloader
+- pi-preload.js replaced: plays assets/media/pilot-logo-reveal.mp4 (288 KB H.264, no audio, from the supplied 9.2 MB file; SSIM 0.9997). Lifts once page loaded and t>=3.4s, or on end; Skip/Esc; 4s no-start and 10s hard fallbacks. Same show rules as before. ?v=12.
+- Old gun preloader saved: backups/pi-preload-gun-2026-12-23.js.
+- Commit note: git add the new mp4 by name. Not committed.
+
+## 2026-12-23 - Interested in / Product mandatory
+- Both catalogue forms and /api/leads now require at least one choice in each. pi-lead js ?v=14, css ?v=16. Not committed.

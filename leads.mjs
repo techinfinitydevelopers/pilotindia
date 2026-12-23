@@ -108,6 +108,9 @@ export function hasAccess(req) {
 }
 
 // ---- the form submission
+const INTERESTS = ['Product Enquiry', 'Dealership'], PRODUCTS = ['All Products', 'Airless Spray Systems', 'Office Products'];
+// only the listed tick-box values are kept
+const ticked = (v, allowed) => (Array.isArray(v) ? allowed.filter(a => v.includes(a)) : []);
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 function validate(b) {
   const name = clean(b.name, 80), email = clean(b.email, 120).toLowerCase(), phone = clean(b.phone, 24);
@@ -135,9 +138,15 @@ export async function handleLeadPost(req, res) {
   if (clean(b.website, 200)) return json(res, 200, { ok: true });
   const v = validate(b);
   if (Object.keys(v.errors).length) return json(res, 422, { ok: false, errors: v.errors });
+  const interest = ticked(b.interest, INTERESTS), products = ticked(b.products, PRODUCTS);
+  const missing = {};
+  if (!interest.length) missing.interest = 'Please choose what you are interested in.';
+  if (!products.length) missing.products = 'Please choose a product.';
+  if (Object.keys(missing).length) return json(res, 422, { ok: false, errors: missing });
+  const picks = [interest.length && 'Interested in: ' + interest.join(', '), products.length && 'Product: ' + products.join(', ')].filter(Boolean).join(' | ');
   const row = {
     name: v.name, email: v.email, phone: v.phone, country: v.country, company: v.company,
-    file: clean(b.file, 300), page: clean(b.page, 300),
+    file: clean(b.file, 300), page: clean(b.page, 300), message: picks || null,
     ip: clientIp(req), user_agent: clean(req.headers['user-agent'], 300),
     created_at: new Date().toISOString(),
   };
@@ -216,11 +225,11 @@ export function gatePage(file) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download catalogue - Pilot India</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/theme/theme.css"><link rel="stylesheet" href="/assets/css/pi-lead.css?v=10">
+<link rel="stylesheet" href="/theme/theme.css"><link rel="stylesheet" href="/assets/css/pi-lead.css?v=16">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f5f1;font-family:var(--pi-font-body,'Open Sans',system-ui,sans-serif);color:#111114}
 .pi-gate-page{max-width:520px;padding:32px 20px;text-align:center}.pi-gate-page img{height:30px;margin-bottom:18px}.pi-gate-page p{color:#4d4f55}
 .pi-gate-page a{color:#111114;font-weight:600}</style></head>
 <body><main class="pi-gate-page"><img src="/assets/img/pilot-logo-1-1.png" alt="Pilot India"><p>Fill in a few details to download <b>${name}</b>.</p>
 <p><a href="/">Back to pilotindia.com</a></p></main>
-<script>window.__PI_GATE_FILE=${JSON.stringify(file)};</script><script src="/assets/js/pi-lead.js?v=10"></script></body></html>`;
+<script>window.__PI_GATE_FILE=${JSON.stringify(file)};</script><script src="/assets/js/pi-lead.js?v=14"></script></body></html>`;
 }

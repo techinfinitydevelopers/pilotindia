@@ -99,6 +99,32 @@
   window.piDial = { mount: dialPicker, list: DIAL };
   try { window.dispatchEvent(new Event('pi-dial-ready')); } catch (e) { /* old browser */ }
 
+  // ---- tick-box dropdowns (popup and /get-catalogue): summary lists the picks; outside click or Escape closes
+  document.addEventListener('change', function (e) {
+    var dd = e.target.closest && e.target.closest('.pi-lead__dd');
+    if (!dd) return;
+    // "All Products" and the single products exclude each other
+    if (e.target.checked && e.target.name === 'products') {
+      var all = e.target.value === 'All Products';
+      Array.prototype.forEach.call(dd.querySelectorAll('input'), function (i) { if (i !== e.target && (all || i.value === 'All Products')) i.checked = false; });
+    }
+    var out = dd.querySelector('summary span'), picked = Array.prototype.map.call(dd.querySelectorAll('input:checked'), function (i) { return i.value; });
+    out.textContent = picked.join(', ') || out.getAttribute('data-ph');
+    dd.classList.toggle('has-pick', picked.length > 0);
+  });
+  document.addEventListener('toggle', function (e) {   // bring an opened list fully into view
+    var d = e.target;
+    if (d.open && d.classList && d.classList.contains('pi-lead__dd')) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, true);
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('.pi-lead__dd[open]'), function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    var d = e.key === 'Escape' && e.target.closest && e.target.closest('.pi-lead__dd[open]');
+    if (!d) return;
+    e.preventDefault(); e.stopPropagation(); d.open = false; d.querySelector('summary').focus();
+  }, true);
+
   // ---- the card
   var modal, form, errBox, lastFocus, target = '', dial;
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
@@ -122,6 +148,7 @@
       field('email', 'Gmail / Business Email', ICON.mail, '<input id="pi-lead-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="e.g. name@gmail.com">') +
       field('phone', 'Phone Number', '', '<span class="pi-lead__ic">' + ICON.phone + '</span><input id="pi-lead-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="98765 43210">') +
       field('company', 'Company Name', ICON.org, '<input id="pi-lead-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="e.g. Acme Engineering Services">', true) +
+      '<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="All Products"><span>All Products</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>' +
       '<label class="pi-lead__hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>' +
       '<div class="pi-lead__privacy"><p class="pi-lead__ptitle">' + ICON.shield + 'Privacy Policy &amp; Data Commitment</p>' +
       '<p>We value your privacy. The information provided (name, email, phone) will be used by Pilot India only to send you the catalogue and related product communication. We keep your details confidential and do not share them with third parties.</p></div>' +
@@ -157,7 +184,7 @@
     target = url;
     modal.querySelector('.pi-lead__file').textContent = niceName(url);
     setError('');
-    ['name', 'email', 'phone', 'company', 'consent'].forEach(function (k) { mark(k, ''); });
+    ['name', 'email', 'phone', 'company', 'interest', 'products', 'consent'].forEach(function (k) { mark(k, ''); });
     lastFocus = document.activeElement;
     modal.hidden = false;
     modal.classList.add('is-in');
@@ -185,6 +212,8 @@
       name: form.elements.name.value.trim(), email: form.elements.email.value.trim(),
       country: c.name, phone: (/^\+/.test(num) ? num : c.code + ' ' + num),
       company: form.elements.company.value.trim(), consent: form.elements.consent.checked,
+      interest: Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (i) { return i.value; }),
+      products: Array.prototype.map.call(form.querySelectorAll('input[name="products"]:checked'), function (i) { return i.value; }),
     };
   }
   function check(v) {
@@ -193,6 +222,8 @@
       name: v.name.length < 2 ? 'Please enter your name.' : '',
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? '' : 'Please enter a valid email address.',
       phone: /^[+\d][\d\s()+-]*$/.test(v.phone) && digits.length >= 7 && digits.length <= 15 ? '' : 'Please enter a valid phone number.',
+      interest: v.interest.length ? '' : 'Please choose what you are interested in.',
+      products: v.products.length ? '' : 'Please choose a product.',
       consent: v.consent ? '' : 'Please agree to the Privacy Policy to continue.',
     };
     var ok = true;
@@ -204,7 +235,7 @@
     e.preventDefault();
     setError('');
     var v = values();
-    if (!check(v)) { var bad = form.querySelector('.is-bad input, .is-bad select'); if (bad) bad.focus(); return; }
+    if (!check(v)) { var bad = form.querySelector('.is-bad .pi-lead__box input, .is-bad summary, .is-bad input[name=consent]'); if (bad) bad.focus(); return; }
     var btn = form.querySelector('.pi-lead__go'), label = btn.querySelector('span');
     btn.disabled = true; label.textContent = 'Please wait…';
     v.website = form.elements.website.value; v.file = target; v.page = location.pathname;

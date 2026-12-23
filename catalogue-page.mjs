@@ -9,7 +9,7 @@ export function qrPage(list) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download the Pilot India catalogue</title><meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/pilot-logo-1-1.png">
-<link rel="stylesheet" href="/assets/css/pi-lead.css?v=10">
+<link rel="stylesheet" href="/assets/css/pi-lead.css?v=16">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(--pi-font-body,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif);-webkit-font-smoothing:antialiased}
@@ -54,6 +54,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 <div class="pi-lead__field" data-f="email"><label for="qr-email">Gmail / Business Email <b aria-hidden="true">*</b></label><div class="pi-lead__box"><input id="qr-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="e.g. name@gmail.com"></div><em></em></div>
 <div class="pi-lead__field" data-f="phone"><label for="qr-phone">Phone Number <b aria-hidden="true">*</b></label><div class="pi-lead__box" id="qr-phone-box" style="position:relative"><input id="qr-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="98765 43210"></div><em></em></div>
 <div class="pi-lead__field" data-f="company"><label for="qr-company">Company Name <i>(Optional)</i></label><div class="pi-lead__box"><input id="qr-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="e.g. Acme Engineering Services"></div><em></em></div>
+<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="All Products"><span>All Products</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>
 <label class="pi-lead__hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <div class="pi-lead__field pi-lead__consent" data-f="consent"><label><input type="checkbox" name="consent"><span>I have read and agree to the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and consent to receiving the catalogue.</span></label><em></em></div>
 <p class="pi-lead__err" id="qr-err" role="alert" hidden></p>
@@ -64,7 +65,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 <p class="qr__back"><a href="/">pilotindia.com</a></p>
 </main>
 <script>window.__PI_NOAUTO=true;window.__PI_CATALOGUES=${json};</script>
-<script src="/assets/js/pi-lead.js?v=10"></script>
+<script src="/assets/js/pi-lead.js?v=14"></script>
 <script>
 (function () {
   var form = document.getElementById('qr-form'), done = document.getElementById('qr-done'), err = document.getElementById('qr-err'), dial;
@@ -99,6 +100,8 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
     var v = {
       name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), country: c.name,
       phone: /^\+/.test(num) ? num : c.code + ' ' + num, company: form.elements.company.value.trim(),
+      interest: Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (i) { return i.value; }),
+      products: Array.prototype.map.call(form.querySelectorAll('input[name="products"]:checked'), function (i) { return i.value; }),
       consent: form.elements.consent.checked, website: form.elements.website.value, file: 'QR catalogue page', page: '/get-catalogue'
     };
     var d = v.phone.replace(/\D/g, ''), ok = true;
@@ -106,10 +109,12 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
       name: v.name.length < 2 ? 'Please enter your name.' : '',
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? '' : 'Please enter a valid email address.',
       phone: /^[+\d][\d\s()+-]*$/.test(v.phone) && d.length >= 7 && d.length <= 15 ? '' : 'Please enter a valid phone number.',
+      interest: v.interest.length ? '' : 'Please choose what you are interested in.',
+      products: v.products.length ? '' : 'Please choose a product.',
       consent: v.consent ? '' : 'Please agree to the Privacy Policy to continue.'
     };
     Object.keys(m).forEach(function (k) { mark(k, m[k]); if (m[k]) ok = false; });
-    if (!ok) { var b = form.querySelector('.is-bad input'); if (b) b.focus(); return; }
+    if (!ok) { var b = form.querySelector('.is-bad .pi-lead__box input, .is-bad summary, .is-bad input[name=consent]'); if (b) b.focus(); return; }
     var btn = form.querySelector('.qr__go'), lab = btn.querySelector('span'); btn.disabled = true; lab.textContent = 'Please wait…';
     function fail(msg) { btn.disabled = false; lab.textContent = 'Get the catalogue'; err.textContent = msg; err.hidden = false; }
     fetch('/api/leads', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })

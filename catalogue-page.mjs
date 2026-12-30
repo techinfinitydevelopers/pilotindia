@@ -9,7 +9,7 @@ export function qrPage(list) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download the Pilot India catalogue</title><meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/pilot-logo-1-1.png">
-<link rel="stylesheet" href="/assets/css/pi-lead.css?v=16">
+<link rel="stylesheet" href="/assets/css/pi-lead.css?v=17">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(--pi-font-body,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif);-webkit-font-smoothing:antialiased}
@@ -31,6 +31,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 .qr__dl b{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.3}
 .qr__dl small{flex:none;color:#8b8b93;font-size:12.5px}
 .qr__dl--main{padding:18px;border:0;border-radius:999px;background:#111114;color:#fff;box-shadow:0 16px 30px -18px rgba(17,17,20,.8)}
+#qr-main .qr__dl+.qr__dl{margin-top:10px}
 .qr__dl--main:hover,.qr__dl--main:focus-visible{background:#111114;transform:translateY(-1px)}
 .qr__dl--main svg{color:#f58634}.qr__dl--main small{color:#c9c9d0}.qr__dl--main b{font-size:16px;padding-left:4px}
 .qr__more{margin:20px 0 0}
@@ -54,7 +55,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 <div class="pi-lead__field" data-f="email"><label for="qr-email">Gmail / Business Email <b aria-hidden="true">*</b></label><div class="pi-lead__box"><input id="qr-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="e.g. name@gmail.com"></div><em></em></div>
 <div class="pi-lead__field" data-f="phone"><label for="qr-phone">Phone Number <b aria-hidden="true">*</b></label><div class="pi-lead__box" id="qr-phone-box" style="position:relative"><input id="qr-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="98765 43210"></div><em></em></div>
 <div class="pi-lead__field" data-f="company"><label for="qr-company">Company Name <i>(Optional)</i></label><div class="pi-lead__box"><input id="qr-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="e.g. Acme Engineering Services"></div><em></em></div>
-<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="All Products"><span>All Products</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>
+<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="Spray Guns, Power Tools, Gas Welding Equipments"><span>Spray Guns, Power Tools, Gas Welding Equipments</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>
 <label class="pi-lead__hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <div class="pi-lead__field pi-lead__consent" data-f="consent"><label><input type="checkbox" name="consent"><span>I have read and agree to the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and consent to receiving the catalogue.</span></label><em></em></div>
 <p class="pi-lead__err" id="qr-err" role="alert" hidden></p>
@@ -65,7 +66,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
 <p class="qr__back"><a href="/">pilotindia.com</a></p>
 </main>
 <script>window.__PI_NOAUTO=true;window.__PI_CATALOGUES=${json};</script>
-<script src="/assets/js/pi-lead.js?v=14"></script>
+<script src="/assets/js/pi-lead.js?v=15"></script>
 <script>
 (function () {
   var form = document.getElementById('qr-form'), done = document.getElementById('qr-done'), err = document.getElementById('qr-err'), dial;
@@ -83,13 +84,16 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
   function row(c, main) {
     return '<a class="qr__dl' + (main ? ' qr__dl--main' : '') + '" href="' + esc(c.url) + '" download>' + DL + '<b>' + esc(c.name) + '</b><small>PDF · ' + c.mb + ' MB</small></a>';
   }
-  function show() {
+  function show(picked) {
     var all = window.__PI_CATALOGUES || [];
-    var main = all.filter(function (c) { return /pilot-india-catalogue-october-2026/i.test(c.url); })[0] || all[0];
-    var rest = all.filter(function (c) { return c !== main; });
-    document.getElementById('qr-main').innerHTML = main ? row(main, true) : '';
+    var want = (picked || []).map(function (p) { return (window.piCats || {})[p]; });
+    var top = all.filter(function (c) { return want.indexOf(c.url) >= 0; });
+    if (!top.length) top = [all.filter(function (c) { return /pilot-india-catalogue-october-2026/i.test(c.url); })[0] || all[0]].filter(Boolean);
+    var rest = all.filter(function (c) { return top.indexOf(c) < 0; });
+    document.getElementById('qr-main').innerHTML = top.map(function (c) { return row(c, true); }).join('');
     document.getElementById('qr-list').innerHTML = rest.map(function (c) { return '<li>' + row(c, false) + '</li>'; }).join('');
     document.getElementById('qr-more').hidden = !rest.length;
+    document.getElementById('qr-more').open = !(picked && picked.length);
     document.getElementById('qr-more-t').textContent = 'Other catalogues (' + rest.length + ')';
     form.hidden = true; done.hidden = false; window.scrollTo(0, 0);
   }
@@ -121,7 +125,7 @@ body{margin:0;min-height:100vh;background:#f7f5f1;color:#111114;font-family:var(
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, b: j }; }); })
       .then(function (r) {
         btn.disabled = false; lab.textContent = 'Get the catalogue';
-        if (r.b && r.b.ok) { show(); return; }
+        if (r.b && r.b.ok) { show(v.products); return; }
         if (r.b && r.b.errors) { Object.keys(r.b.errors).forEach(function (k) { mark(k, r.b.errors[k]); }); return; }
         fail(r.s === 429 ? 'Too many attempts. Please wait a minute and try again.' : (r.b && r.b.error) || 'Something went wrong. Please try again.');
       })

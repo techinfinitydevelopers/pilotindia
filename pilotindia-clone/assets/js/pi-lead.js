@@ -103,13 +103,8 @@
   document.addEventListener('change', function (e) {
     var dd = e.target.closest && e.target.closest('.pi-lead__dd');
     if (!dd) return;
-    // "All Products" and the single products exclude each other
-    if (e.target.checked && e.target.name === 'products') {
-      var all = e.target.value === 'All Products';
-      Array.prototype.forEach.call(dd.querySelectorAll('input'), function (i) { if (i !== e.target && (all || i.value === 'All Products')) i.checked = false; });
-    }
     var out = dd.querySelector('summary span'), picked = Array.prototype.map.call(dd.querySelectorAll('input:checked'), function (i) { return i.value; });
-    out.textContent = picked.join(', ') || out.getAttribute('data-ph');
+    out.textContent = picked.join(dd.querySelector('input').name === 'products' ? '; ' : ', ') || out.getAttribute('data-ph');
     dd.classList.toggle('has-pick', picked.length > 0);
   });
   document.addEventListener('toggle', function (e) {   // bring an opened list fully into view
@@ -124,6 +119,14 @@
     if (!d) return;
     e.preventDefault(); e.stopPropagation(); d.open = false; d.querySelector('summary').focus();
   }, true);
+
+  // the catalogue each "Product" choice downloads
+  var CATS = {
+    'Spray Guns, Power Tools, Gas Welding Equipments': '/assets/media/pilot-india-catalogue-october-2026.pdf',
+    'Airless Spray Systems': '/assets/media/pilot-airless-spray-systems-catalogue-october-2026.pdf',
+    'Office Products': '/assets/media/pilot-office-products-catalogue-december-2026.pdf'
+  };
+  window.piCats = CATS;
 
   // ---- the card
   var modal, form, errBox, lastFocus, target = '', dial;
@@ -148,7 +151,7 @@
       field('email', 'Gmail / Business Email', ICON.mail, '<input id="pi-lead-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="e.g. name@gmail.com">') +
       field('phone', 'Phone Number', '', '<span class="pi-lead__ic">' + ICON.phone + '</span><input id="pi-lead-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="98765 43210">') +
       field('company', 'Company Name', ICON.org, '<input id="pi-lead-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="e.g. Acme Engineering Services">', true) +
-      '<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="All Products"><span>All Products</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>' +
+      '<div class="pi-lead__field pi-lead__checks" data-f="interest"><p>Interested in <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Interested in"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="interest" value="Product Enquiry"><span>Product Enquiry</span></label><label><input type="checkbox" name="interest" value="Dealership"><span>Dealership</span></label></div></details><em></em></div><div class="pi-lead__field pi-lead__checks" data-f="products"><p>Product <b aria-hidden="true">*</b></p><details class="pi-lead__dd"><summary aria-label="Product"><span data-ph="Select">Select</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pi-lead__opts"><label><input type="checkbox" name="products" value="Spray Guns, Power Tools, Gas Welding Equipments"><span>Spray Guns, Power Tools, Gas Welding Equipments</span></label><label><input type="checkbox" name="products" value="Airless Spray Systems"><span>Airless Spray Systems</span></label><label><input type="checkbox" name="products" value="Office Products"><span>Office Products</span></label></div></details><em></em></div>' +
       '<label class="pi-lead__hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>' +
       '<div class="pi-lead__privacy"><p class="pi-lead__ptitle">' + ICON.shield + 'Privacy Policy &amp; Data Commitment</p>' +
       '<p>We value your privacy. The information provided (name, email, phone) will be used by Pilot India only to send you the catalogue and related product communication. We keep your details confidential and do not share them with third parties.</p></div>' +
@@ -185,6 +188,14 @@
     modal.querySelector('.pi-lead__file').textContent = niceName(url);
     setError('');
     ['name', 'email', 'phone', 'company', 'interest', 'products', 'consent'].forEach(function (k) { mark(k, ''); });
+    var old = modal.querySelector('.pi-lead__done');
+    if (old) old.remove();
+    form.hidden = false;
+    var path = new URL(url, location.href).pathname;
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=products]'), function (i) {
+      var hit = CATS[i.value] === path;
+      if (i.checked !== hit) { i.checked = hit; i.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
     lastFocus = document.activeElement;
     modal.hidden = false;
     modal.classList.add('is-in');
@@ -231,6 +242,25 @@
     return ok;
   }
 
+  // the ticked catalogues, plus the clicked file when it is not one of those three (a single product's own PDF)
+  function deliver(picked) {
+    var urls = picked.map(function (p) { return CATS[p]; });
+    var path = new URL(target, location.href).pathname;
+    var main = Object.keys(CATS).some(function (k) { return CATS[k] === path; });
+    if (!main) urls.unshift(target);
+    urls.forEach(function (u, i) { setTimeout(function () { download(u); }, i * 900); });
+    if (urls.length < 2) { close(); return; }
+    // some phones start only the first of several downloads, so each file is also listed to tap
+    var done = el('<div class="pi-lead__done" aria-live="polite"><p>Your downloads are starting. If a file did not arrive, tap it.</p></div>');
+    urls.forEach(function (u) {
+      var a = document.createElement('a');
+      a.href = new URL(u, location.href).href; a.download = fileName(a.href); a.textContent = niceName(a.href);
+      done.appendChild(a);
+    });
+    form.hidden = true;
+    form.parentNode.appendChild(done);
+  }
+
   function submit(e) {
     e.preventDefault();
     setError('');
@@ -243,7 +273,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); })
       .then(function (r) {
         btn.disabled = false; label.textContent = 'Download Catalogue';
-        if (r.body && r.body.ok) { var url = target; close(); download(url); return; }
+        if (r.body && r.body.ok) { deliver(v.products); return; }
         if (r.body && r.body.errors) { Object.keys(r.body.errors).forEach(function (k) { mark(k, r.body.errors[k]); }); return; }
         setError(r.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : (r.body && r.body.error) || 'Something went wrong. Please try again.');
       })

@@ -3380,3 +3380,6 @@ Left, with reasons: Elementor chunk 557 / text-editor 404 + console error on 7 p
 
 ## 2026-12-23 - Blog covers: blurred strips fixed
 - Cause: 16:9 covers in a 16:10 card, gap filled with a blurred copy. Cards (blogs list, related posts) now take the cover's own shape for ratios 1.45-1.85 (pi-blogs.js, pi-post.js). Not committed.
+
+## 2026-12-30 - Multiple catalogue download
+- Product dropdown = which catalogues to download (1-3): "Spray Guns, Power Tools, Gas Welding Equipments" (India Oct), Airless (Oct), Office (Dec). "All Products" renamed. Popup preticks the clicked catalogue; >1 file also lists links. QR page shows the picked ones first. pi-lead js ?v=15, css ?v=17. Not committed.

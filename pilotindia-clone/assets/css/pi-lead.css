@@ -118,6 +118,11 @@
 .pi-lead__checks input:focus-visible { outline: 2px solid var(--pi-accent, #f58634); outline-offset: 2px; }
 .pi-lead__checks p b { color: #dc2626; font-weight: 700; }
 .pi-lead__field.is-bad .pi-lead__dd { border-color: #dc2626; }
+.pi-lead__done { padding: 22px 28px 28px; overflow-y: auto; }
+.pi-lead__done p { margin: 0 0 14px !important; padding: 0 !important; color: #4d4f55; font-size: 14.5px; line-height: 1.55; }
+.pi-lead__done a { display: block; margin-bottom: 10px; padding: 14px 18px; border-radius: 14px; background: #111114; color: #fff !important; font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none !important; }
+.pi-lead__done a:hover, .pi-lead__done a:focus-visible { background: #2d2d2d; }
+.pi-lead__form[hidden] { display: none; }
 .pi-lead__consent label { display: flex; align-items: flex-start; gap: 12px; margin: 0; color: #4d4f55; font-size: 14px; font-weight: 400; line-height: 1.5; cursor: pointer; }
 .pi-lead__consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--pi-accent, #f58634); cursor: pointer; }
 .pi-lead__consent a { color: #111114; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
